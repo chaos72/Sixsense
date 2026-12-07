@@ -666,3 +666,56 @@ def test_v301_옛_허위_정확도_문구는_여전히_막힘():
 def test_v301_숫자만_금지어_검사가_정답을_아는_입력에서_작동():
     assert _number_only(["GBR ★", "4.54%", "4.92M", "1~7w", "−4.54%", "751.1 pt", "157억", "9배", "4.54%p", "8~21w", "B-3 갱신"]) \
         == ["4.54%", "4.92M", "−4.54%", "751.1 pt", "157억", "9배", "4.54%p"]
+
+
+# ───────────── v3.0.2 · 실제 뉴스가 인용한 'TrendForce' 를 옛 허위 출처 표시로 오인해 배포 차단 (2026-12-07 시험 실행) ─────────────
+def _strip_external(text: str, data: dict) -> str:
+    """screen-check.js 의 stripExternal 을 node 로 실행 — 브라우저 없이 시험."""
+    import subprocess
+    js = ("globalThis.window = {}; eval(require('fs').readFileSync(process.argv[1], 'utf8'));"
+          "const a = JSON.parse(process.argv[2]); process.stdout.write(JSON.stringify(window.stripExternal(a.text, a.data)));")
+    out = subprocess.run(["node", "-e", js, str(_SCREEN_CHECK), json.dumps({"text": text, "data": data})],
+                         capture_output=True, text=True, timeout=30)
+    assert out.returncode == 0, out.stderr[:300]
+    return json.loads(out.stdout)
+
+
+def _hits(text: str) -> list[str]:
+    return [w for w in _forbidden_list(_SCREEN_CHECK.read_text()) if w in text]
+
+
+_NEWS_DATA = {"news": [{"title": "D램 가격 상승 — TrendForce 보고서", "titleEn": "DRAM prices rise, TrendForce says",
+                        "source": "TrendForce", "summary": "조사기관 TrendForce 에 따르면 공급과잉 우려가 줄었다"}],
+              "events": [{"title": "수출 규제", "summary": "S&P Global 분석", "effects": [{"text": "Polymarket 확률 하락"}]}]}
+
+
+def test_v302_실제_뉴스가_인용한_이름은_금지어_검사에서_빠짐():
+    page = ("뉴스 · D램 가격 상승 — TrendForce 보고서 · DRAM prices rise, TrendForce says · TrendForce · "
+            "조사기관 TrendForce 에 따르면 공급과잉 우려가 줄었다 · 이벤트 · 수출 규제 · S&P Global 분석 · Polymarket 확률 하락")
+    assert _hits(page), "전제: 지우기 전엔 금지어가 걸려야 함"
+    assert _hits(_strip_external(page, _NEWS_DATA)) == []
+
+
+def _fake_source_hits(data: dict) -> list[str]:
+    import subprocess
+    js = ("globalThis.window = {}; eval(require('fs').readFileSync(process.argv[1], 'utf8'));"
+          "process.stdout.write(JSON.stringify(window.fakeSourceHits(JSON.parse(process.argv[2]))));")
+    out = subprocess.run(["node", "-e", js, str(_SCREEN_CHECK), json.dumps(data)], capture_output=True, text=True, timeout=30)
+    assert out.returncode == 0, out.stderr[:300]
+    return json.loads(out.stdout)
+
+
+def test_v302_옛_허위_출처_표시는_신호_데이터에서_여전히_막힘():
+    bad = {"signalsB": [{"id": "B-6", "source": "TrendForce"}], "signalsA": [{"id": "A-1", "source": "Yahoo Finance"}],
+           "macro": [{"id": "cu", "source": "LME Public"}], "news": _NEWS_DATA["news"]}
+    assert _fake_source_hits(bad) == ["B-6: TrendForce", "cu: LME Public"]
+    assert _fake_source_hits({"signalsA": [{"id": "A-1", "source": "Yahoo Finance"}], "news": _NEWS_DATA["news"]}) == []
+
+
+def test_v302_화면_코드에_옛_허위_출처_이름을_직접_쓰지_않음():
+    names = re.search(r"window\.FAKE_SOURCES = \[(.*?)\];", _SCREEN_CHECK.read_text(), re.S).group(1)
+    names = re.findall(r"'([^']*)'", names)
+    assert "TrendForce" in names, "목록을 못 읽음 — 시험이 헛돎"
+    screens = Path(__file__).resolve().parents[2] / "frontend" / "src" / "screens"
+    hits = [f"{f.name}: {n}" for f in screens.glob("*.jsx") for n in names if re.search(rf"\b{re.escape(n)}\b", f.read_text())]
+    assert not hits, hits
