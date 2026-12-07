@@ -70,3 +70,22 @@ def test_Gemini_클라이언트는_Gemini_모델과_구글_주소만():
     assert models and all(m.startswith("gemini-") for m in models), models
     urls = re.findall(r"https?://[^\s\"'{}]+", (PIPELINES / "gemini_client.py").read_text())
     assert urls and all(u.startswith("https://generativelanguage.googleapis.com/") for u in urls), urls
+
+
+# ───────────── v3.0.2 · 서버 운영체제 자동 변경으로 주간 작업 2주 멈춤 (2026-11-24·12-01) ─────────────
+# runs-on: ubuntu-latest 였던 탓에 GitHub 이 최신을 Ubuntu 26.04 로 바꾸자 따라갔고, 26.04 엔 Python 3.9 가 없어 실패했다.
+def _workflow() -> str:
+    return (REPO / ".github/workflows/refresh.yml").read_text()
+
+
+def test_주간_작업은_서버_운영체제를_고정해서_씀():
+    runs_on = re.findall(r"runs-on:\s*(\S+)", _workflow())
+    assert runs_on, "runs-on 을 못 찾음 — 시험이 헛돎"
+    assert not [r for r in runs_on if "latest" in r], f"'latest' 는 예고 없이 바뀜 — 버전을 고정할 것: {runs_on}"
+
+
+def test_주간_작업_준비_도구는_Node24_버전():
+    uses = re.findall(r"uses:\s*(actions/[\w-]+)@v(\d+)", _workflow())
+    assert uses, "준비 도구를 못 찾음 — 시험이 헛돎"
+    old = [f"{a}@v{v}" for a, v in uses if int(v) < 7]
+    assert not old, f"Node.js 20 용 옛 준비 도구 — v7 이상으로: {old}"

@@ -454,7 +454,7 @@ def main():
 // DO NOT EDIT MANUALLY — regenerate via: python3 pipelines/build_frontend_data.py
 // 데이터 소스: backend/data/historical/* + backend/data/validation/latest.json
 //             + backend/data/news/latest.json + backend/data/events/latest.json
-// 생성 시각: {datetime.utcnow().isoformat()}Z
+// 생성 시각: {datetime.now(timezone.utc).replace(tzinfo=None).isoformat()}Z
 // 뉴스/이벤트: {news_label}
 
 export const SIXSENSE_DATA = {json.dumps(payload, ensure_ascii=False, indent=2)};

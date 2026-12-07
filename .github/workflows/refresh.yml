@@ -18,16 +18,17 @@ concurrency:
 
 jobs:
   refresh:
-    runs-on: ubuntu-latest
+    # v3.0.2: 'ubuntu-latest' 는 GitHub 이 예고 없이 바꾼다(26.04 로 바뀌며 Python 3.9 가 사라져 2주 멈춤) → 버전 고정
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
       - name: 저장소 체크아웃
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
-      - name: Python 3.9 준비
-        uses: actions/setup-python@v5
+      - name: Python 3.12 준비
+        uses: actions/setup-python@v7
         with:
-          python-version: "3.9"
+          python-version: "3.12"
           cache: "pip"
           cache-dependency-path: backend/requirements.txt
 
@@ -70,7 +71,7 @@ jobs:
 
       # v2.6.1 재발 방지 — 새 데이터로 만든 화면 40개를 headless 브라우저로 검사, 실패하면 데이터를 배포하지 않음
       - name: Node 준비 (화면 검사용)
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: "npm"

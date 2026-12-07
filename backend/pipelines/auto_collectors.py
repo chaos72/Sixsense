@@ -555,7 +555,7 @@ def collect_A5_aws_spot():
     except ImportError:
         raise EnvironmentError("boto3 미설치: pip install boto3")
     ec2 = boto3.client("ec2", region_name="us-east-1")
-    end_dt = datetime.utcnow()
+    end_dt = datetime.now(timezone.utc).replace(tzinfo=None)   # utcnow() 와 같은 값 (3.12 사용 중단 예고 대체)
     start_dt = end_dt - timedelta(days=90)
     paginator = ec2.get_paginator("describe_spot_price_history")
     pages = paginator.paginate(
