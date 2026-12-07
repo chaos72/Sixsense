@@ -14,6 +14,7 @@ from pathlib import Path
 
 BACKEND = Path(__file__).resolve().parents[1]
 PIPELINES = BACKEND / "pipelines"
+SCREEN_CHECK = BACKEND.parent / "frontend" / "scripts" / "screen-check.js"   # 화면 검사 파일 (v3.0.2 — 파이프라인 밖도 시험)
 
 # (이름, 파일, 지금 코드, 되살릴 옛 버그 코드)
 MUTATIONS = [
@@ -72,6 +73,13 @@ MUTATIONS = [
     ("v2.6.3 피드를 대기 시간 제한 없는 옛 방식으로 받기", "auto_collectors.py",
      "            f = feeds.get_feed(url)          # 대기 시간 제한 있음 (v2.6.3)\n",
      "            import feedparser\n            f = feedparser.parse(url)\n"),
+    ("v3.0.1 화면 금지어에 숫자만 '4.54%' 되살림 (진짜 값 -4.54% 오탐)", "screen-check.js",
+     "'GBR ★', 'LSTM ★', 'HistGBR',", "'GBR ★', 'LSTM ★', '4.54%', 'HistGBR',"),
+    ("v3.0.2 뉴스·이벤트 글자를 빼지 않음 (실제 기사의 TrendForce 오탐)", "screen-check.js",
+     "  for (const s of strings) text = text.split(s).join(' ');\n", ""),
+    ("v3.0.2 옛 허위 출처 데이터 검사 제거", "screen-check.js",
+     ".flatMap((s) => window.FAKE_SOURCES.filter((n) => String(s.source || '').includes(n))",
+     ".flatMap((s) => [].filter((n) => String(s.source || '').includes(n))"),
     ("v2.3.1 신선도: 기준금리도 같은 값 검사", "build_frontend_data.py",
      "    if sid in NO_FROZEN_CHECK:\n        return None\n", ""),
 ]
@@ -83,7 +91,9 @@ def main() -> int:
         with tempfile.TemporaryDirectory() as tmp:
             copy = Path(tmp) / "pipelines"
             shutil.copytree(PIPELINES, copy, ignore=shutil.ignore_patterns("__pycache__"))
-            f = copy / fname
+            screen = Path(tmp) / "screen-check.js"
+            shutil.copy(SCREEN_CHECK, screen)
+            f = screen if fname == "screen-check.js" else copy / fname
             src = f.read_text()
             n = src.count(now)
             if n != 1:
@@ -93,7 +103,7 @@ def main() -> int:
                 continue
             f.write_text(src.replace(now, old))
             r = subprocess.run([sys.executable, "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider", str(BACKEND / "tests")],
-                               env={**os.environ, "SIXSENSE_PIPELINES": str(copy)},
+                               env={**os.environ, "SIXSENSE_PIPELINES": str(copy), "SIXSENSE_SCREEN_CHECK": str(screen)},
                                capture_output=True, text=True, cwd=BACKEND)
             if r.returncode != 0:
                 caught += 1

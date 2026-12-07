@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   refresh:
-    # v3.0.2: 'ubuntu-latest' 는 GitHub 이 예고 없이 바꾼다(26.04 로 바뀌며 Python 3.9 가 사라져 2주 멈춤) → 버전 고정.
+    # v3.0.2: 'ubuntu-latest' 는 GitHub 이 예고 없이 바꾼다(26.04 로 바뀌며 Python 3.9 가 사라져 11/24·12/1 연속 실패, 사이트 3주 멈춤) → 버전 고정.
     # 26.04 는 화면 검사 도구(Playwright chromium)를 아직 지원하지 않아(2026-12-07 시험 실행 실패) 24.04 — Python 3.12·chromium 모두 제공.
     runs-on: ubuntu-24.04
     timeout-minutes: 30

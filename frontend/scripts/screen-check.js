@@ -23,7 +23,8 @@ window.stripExternal = (text, D) => {
 // 실제 뉴스가 이 기관들을 인용할 수 있으므로 화면 글자가 아니라 신호·거시 데이터의 출처 필드에서 검사한다 (v3.0.2).
 window.FAKE_SOURCES = ['Polymarket', 'ICE', 'S&P Global', 'BOK API', 'LME Public', 'DRAMeXchange', 'TrendForce'];
 window.fakeSourceHits = (D) =>
-  [...((D && D.signalsA) || []), ...((D && D.signalsB) || []), ...((D && D.macro) || [])]
+  [...((D && D.signalsA) || []), ...((D && D.signalsB) || []), ...((D && D.macro) || []),
+   ...((D && D.collection && D.collection.groupA) || []), ...((D && D.collection && D.collection.groupB) || [])]   // S-014 수집 현황 출처 포함
     .flatMap((s) => window.FAKE_SOURCES.filter((n) => String(s.source || '').includes(n)).map((n) => `${s.id}: ${n}`));
 
 window.screenCheck = async (from = 0, to = Infinity) => {

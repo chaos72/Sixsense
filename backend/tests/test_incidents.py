@@ -4,6 +4,7 @@
 외부 API·Gemini 는 가짜 응답으로 대체 — 인터넷 없이 수 초 안에 끝난다.
 """
 import json
+import os
 import re
 import time
 from datetime import date, datetime, timezone
@@ -628,7 +629,9 @@ def test_v263_신호_피드는_느리지만_성공해도_시간_예산을_넘으
 
 
 # ───────────── v3.0.1 · 화면 검사 금지어 오탐 — 진짜 값 '-4.54%' 를 옛 허위 정확도로 잡아 10/10·10/13 배포가 막힘 ─────────────
-_SCREEN_CHECK = Path(__file__).resolve().parents[2] / "frontend" / "scripts" / "screen-check.js"
+# 돌연변이 시험(mutation_check.py)은 옛 버그를 되살린 복사본 경로를 SIXSENSE_SCREEN_CHECK 로 넘긴다
+_SCREEN_CHECK = Path(os.environ.get("SIXSENSE_SCREEN_CHECK")
+                     or Path(__file__).resolve().parents[2] / "frontend" / "scripts" / "screen-check.js")
 _OLD_FAKE_LINES = ["GBR ★ (1~7w · 4.54%)", "HistGBR (1~7w · 6.86%)", "LSTM ★ (8~21w · 9.19%)"]   # git 6f4a228 의 옛 화면 문구
 
 
@@ -719,3 +722,16 @@ def test_v302_화면_코드에_옛_허위_출처_이름을_직접_쓰지_않음(
     screens = Path(__file__).resolve().parents[2] / "frontend" / "src" / "screens"
     hits = [f"{f.name}: {n}" for f in screens.glob("*.jsx") for n in names if re.search(rf"\b{re.escape(n)}\b", f.read_text())]
     assert not hits, hits
+
+
+def test_v302_뉴스를_지운_뒤에도_우리_화면의_금지_문구는_잡힘():
+    """보호 유지 — 뉴스·이벤트 글자를 지워도, 우리 화면이 만든 옛 허위 문구('현재 계약가'·'GBR ★')는 그대로 남아 걸려야 한다."""
+    page = "현재 계약가 · GBR ★ (1~7w · 4.54%) · D램 가격 상승 — TrendForce 보고서 · 조사기관 TrendForce 에 따르면 공급과잉 우려가 줄었다"
+    hits = _hits(_strip_external(page, _NEWS_DATA))
+    assert "현재 계약가" in hits and "GBR ★" in hits and "1~7w" in hits, hits
+
+
+def test_v302_수집_현황_화면의_출처도_검사됨():
+    """S-014 수집 현황은 collection.groupA/groupB 의 출처를 보여 준다 — 신호 카드에 없는 A-2·B-2·B-3·B-4 도 여기서 보인다."""
+    data = {"collection": {"groupA": [{"id": "A-2", "source": "S&P Global"}], "groupB": [{"id": "B-4", "source": "GPR Index"}]}}
+    assert _fake_source_hits(data) == ["A-2: S&P Global"]
