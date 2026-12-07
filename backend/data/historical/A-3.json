@@ -2,9 +2,9 @@
   "signalId": "A-3",
   "source": "\uad00\uc138\uccad data.go.kr Itemtrade HS 854232 (\uba54\ubaa8\ub9ac) \uc6d4\uac04 \uc218\ucd9c (17\uac1c\uc6d4, USD)",
   "mode": "real",
-  "collectedAt": "2026-11-17",
+  "collectedAt": "2026-12-07",
   "rangeStart": "2025-06-16",
-  "rangeEnd": "2026-11-16",
+  "rangeEnd": "2026-12-07",
   "note": "Auto-collected via auto_collectors.py",
   "data": [
     {
@@ -305,6 +305,18 @@
     },
     {
       "week": "2026-11-16",
+      "value": 17958968289.0
+    },
+    {
+      "week": "2026-11-23",
+      "value": 17958968289.0
+    },
+    {
+      "week": "2026-11-30",
+      "value": 17958968289.0
+    },
+    {
+      "week": "2026-12-07",
       "value": 17958968289.0
     }
   ]
