@@ -1,6 +1,6 @@
 {
   "signalId": "B-2",
-  "source": "TechNews.tw + Digitimes + Google News RSS (996 entries, \ud0a4\uc6cc\ub4dc sentiment, 29\uc8fc)",
+  "source": "TechNews.tw + Digitimes + Google News RSS (971 entries, \ud0a4\uc6cc\ub4dc sentiment, 42\uc8fc)",
   "mode": "real",
   "collectedAt": "2026-12-08",
   "rangeStart": "2026-02-09",
@@ -156,7 +156,7 @@
     },
     {
       "week": "2026-12-07",
-      "value": -0.0191
+      "value": -0.0113
     }
   ]
 }

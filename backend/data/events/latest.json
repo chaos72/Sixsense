@@ -1,269 +1,112 @@
 {
   "collectedAt": "2026-12-08",
   "method": "Gemini LLM 분류",
-  "rawCount": 1080,
+  "rawCount": 1054,
   "pool": "EVENTS (글로벌 이벤트 + 국내 반도체 이벤트성, 기상이변 제외)",
   "events": [
     {
       "id": "ev-1",
       "type": "국내 반도체",
-      "region": "대만",
+      "region": "한국",
       "risk": "mid",
-      "title": "마이크론 대만 노조 무기한 단식 투쟁",
+      "title": "[모니터링] 한국 메모리 산업 이슈 추적 (파업/정전/화재)",
       "impact": "공급↓",
-      "date": "2026-12-01",
-      "summary": "마이크론 대만 공장 노조 리더들이 타오위안 시청 앞에서 무기한 단식 투쟁에 돌입했다. 사측과 성과급 합의가 있었음에도 시청이 새 교섭 노조를 인정하지 않고 있기 때문이다.",
+      "date": "2026-11-30",
+      "summary": "관련 헤드라인 미수집 (RSS 30일 윈도우 외) — 다음 주 수집 대기. (카테고리: 국내 반도체)",
       "effects": {
         "short": {
-          "tone": "neg",
-          "text": "단기 파업 및 생산 차질 우려 심화"
+          "tone": "neu",
+          "text": "(placeholder)"
         },
         "mid": {
           "tone": "neu",
-          "text": "협상 타결 시 생산 안정화 가능"
+          "text": "(placeholder)"
         },
         "long": {
           "tone": "neu",
-          "text": "장기적 공급 구조 변화 미미"
+          "text": "(placeholder)"
         }
       },
       "links": [],
-      "affects": [
-        "A-1",
-        "B-5"
-      ]
+      "affects": []
     },
     {
       "id": "ev-2",
       "type": "물리적 충돌",
-      "region": "글로벌",
+      "region": "중동",
       "risk": "mid",
-      "title": "지정학적 갈등 속 글로벌 공급망 재편",
-      "impact": "물류↑",
+      "title": "[모니터링] 중동 군사 긴장 추적",
+      "impact": "공급↓",
       "date": "2026-11-30",
-      "summary": "지정학적 리스크가 고조되면서 주요국들이 반도체 공급망을 자국 중심을 재편하고 있다. 물류 및 생산 거점 다변화 비용이 증가하는 추세다.",
+      "summary": "관련 헤드라인 미수집 (RSS 30일 윈도우 외) — 다음 주 수집 대기. (카테고리: 물리적 충돌)",
       "effects": {
         "short": {
           "tone": "neu",
-          "text": "단기 물류비용 상승 압박"
+          "text": "(placeholder)"
         },
         "mid": {
-          "tone": "neg",
-          "text": "중기적으로 중복 투자에 따른 비용 부담"
+          "tone": "neu",
+          "text": "(placeholder)"
         },
         "long": {
           "tone": "neu",
-          "text": "장기적 공급망 안정성 확보"
+          "text": "(placeholder)"
         }
       },
       "links": [],
-      "affects": [
-        "A-1",
-        "B-4"
-      ]
+      "affects": []
     },
     {
       "id": "ev-4",
       "type": "금융 위기",
       "region": "미국",
       "risk": "mid",
-      "title": "인플레이션 및 금리 압박 지속",
-      "impact": "수요↓",
-      "date": "2026-11-29",
-      "summary": "글로벌 금융 시장에서 인플레이션 압박과 금리 변동성이 상존하고 있다. 거시경제 불확실성이 IT 전방 수요 회복 속도에 변수로 작용하고 있다.",
+      "title": "[모니터링] Fed 금리 정책 추적",
+      "impact": "가격?",
+      "date": "2026-11-30",
+      "summary": "관련 헤드라인 미수집 (RSS 30일 윈도우 외) — 다음 주 수집 대기. (카테고리: 금융 위기)",
       "effects": {
         "short": {
           "tone": "neu",
-          "text": "소비 심리 회복 제한적"
+          "text": "(placeholder)"
         },
         "mid": {
           "tone": "neu",
-          "text": "금리 정책 변화에 따른 자금 흐름 변동"
+          "text": "(placeholder)"
         },
         "long": {
           "tone": "neu",
-          "text": "실물 경제 연동성 지속"
+          "text": "(placeholder)"
         }
       },
       "links": [],
-      "affects": [
-        "A-2",
-        "B-1"
-      ]
+      "affects": []
     },
     {
       "id": "ev-5",
       "type": "기타",
-      "region": "미국",
-      "risk": "high",
-      "title": "미 의회, 블랙웰 칩 대중국 18개월 금지 추진",
-      "impact": "수요↓",
-      "date": "2026-11-30",
-      "summary": "미국 의회가 더욱 강화된 수출 규정의 일환으로 블랙웰 AI 칩의 대중국 판매를 18개월간 금지하는 법안을 추진하고 있다. 첨단 반도체 패권 경쟁이 격화되고 있다.",
-      "effects": {
-        "short": {
-          "tone": "neg",
-          "text": "중국 향 첨단 칩 공급 전면 차단"
-        },
-        "mid": {
-          "tone": "neu",
-          "text": "우회로 탐색 및 암시장 거래 증가"
-        },
-        "long": {
-          "tone": "neu",
-          "text": "중국 자국산 대체재 개발 압박 가중"
-        }
-      },
-      "links": [],
-      "affects": [
-        "A-1",
-        "B-4"
-      ]
-    },
-    {
-      "id": "ev-6",
-      "type": "금융 위기",
-      "region": "대만",
+      "region": "글로벌",
       "risk": "low",
-      "title": "대만 증시, 반도체 투자 심리에 일주일간 11.7% 급등",
-      "impact": "수요↑",
+      "title": "[모니터링] 글로벌 무역 정책 추적",
+      "impact": "가격?",
       "date": "2026-11-30",
-      "summary": "대만 증시가 반도체 투자 자금이 광범위한 상승에서 선별적 종목 장세로 전환되면서 일주일 만에 11.7% 급등했다. 핵심 반도체 기업들에 자금이 집중되고 있다.",
-      "effects": {
-        "short": {
-          "tone": "pos",
-          "text": "반도체 관련 투자 유입 활성화"
-        },
-        "mid": {
-          "tone": "pos",
-          "text": "설비 투자 확대 여력 증대"
-        },
-        "long": {
-          "tone": "neu",
-          "text": "글로벌 경기 변동성에 따른 순환매 장세"
-        }
-      },
-      "links": [],
-      "affects": [
-        "A-1",
-        "B-2"
-      ]
-    },
-    {
-      "id": "ev-7",
-      "type": "기타",
-      "region": "중국",
-      "risk": "high",
-      "title": "중국, 미국의 첨단 AI 칩 접근 제한 강력 비난",
-      "impact": "수요↓",
-      "date": "2026-11-30",
-      "summary": "중국 정부가 미국의 첨단 AI 칩 접근 제한 조치에 대해 강력히 비난하며 반발했다. 기술 갈등이 심화되면서 공급망 분절 우려가 커지고 있다.",
+      "summary": "관련 헤드라인 미수집 (RSS 30일 윈도우 외) — 다음 주 수집 대기. (카테고리: 기타)",
       "effects": {
         "short": {
           "tone": "neu",
-          "text": "심리적 위축 및 외교적 마찰 지속"
-        },
-        "mid": {
-          "tone": "neg",
-          "text": "공급망 단절 심화 가능성"
-        },
-        "long": {
-          "tone": "neu",
-          "text": "기술 표준의 이원화 고착화"
-        }
-      },
-      "links": [],
-      "affects": [
-        "A-6",
-        "B-4"
-      ]
-    },
-    {
-      "id": "ev-8",
-      "type": "기타",
-      "region": "중국",
-      "risk": "mid",
-      "title": "중국, 대미 갈륨·게르마늄 수출 통제 유예 연장",
-      "impact": "공급↑",
-      "date": "2026-11-30",
-      "summary": "중국 정부가 갈륨, 게르마늄, 안티몬의 대미 수출 금지 조치 유예 기간을 내년 1월 27일까지 연장했다. 반도체 원재료 공급망의 단기적 불확실성이 완화되었다.",
-      "effects": {
-        "short": {
-          "tone": "pos",
-          "text": "원재료 수급 안정세 유지"
+          "text": "(placeholder)"
         },
         "mid": {
           "tone": "neu",
-          "text": "유예 종료 시점 전후 긴장 재발 가능성"
+          "text": "(placeholder)"
         },
         "long": {
           "tone": "neu",
-          "text": "자국 공급망 다변화 지속 추진"
+          "text": "(placeholder)"
         }
       },
       "links": [],
-      "affects": [
-        "A-6",
-        "B-4"
-      ]
-    },
-    {
-      "id": "ev-9",
-      "type": "기타",
-      "region": "중국",
-      "risk": "mid",
-      "title": "중국 내 페이퍼컴퍼니 엔비디아 칩 우회 매입 적발",
-      "impact": "수요↑",
-      "date": "2026-11-30",
-      "summary": "수출이 금지된 엔비디아 AI 칩을 매입하려던 두 개의 중국 기업이 서류상 회사이며 주소가 불분명한 것으로 조사됐다. 제재 대상 군수 공급업체와 연계된 정황이 드러났다.",
-      "effects": {
-        "short": {
-          "tone": "neu",
-          "text": "회색 시장을 통한 암묵적 수요 지속"
-        },
-        "mid": {
-          "tone": "neu",
-          "text": "미국의 규제망 강화 및 단속 확대"
-        },
-        "long": {
-          "tone": "neu",
-          "text": "장기적 글로벌 공급망 투명성 제고"
-        }
-      },
-      "links": [],
-      "affects": [
-        "A-6",
-        "B-4"
-      ]
-    },
-    {
-      "id": "ev-10",
-      "type": "기타",
-      "region": "미국",
-      "risk": "low",
-      "title": "신규 관세 정책서 대만 반도체 제외",
-      "impact": "공급↑",
-      "date": "2026-11-30",
-      "summary": "미국의 새로운 관세 조치에서 대만산 반도체가 제외되었다. 대만 반도체 산업과 애플 등 주요 고객사의 비용 부담이 한숨 돌리게 되었다.",
-      "effects": {
-        "short": {
-          "tone": "pos",
-          "text": "관세 리스크 해소로 출하 원활화"
-        },
-        "mid": {
-          "tone": "pos",
-          "text": "가격 경쟁력 유지에 긍정적"
-        },
-        "long": {
-          "tone": "neu",
-          "text": "향후 정책 변화 가능성 주시 필요"
-        }
-      },
-      "links": [],
-      "affects": [
-        "A-3",
-        "B-4"
-      ]
+      "affects": []
     }
   ]
 }
