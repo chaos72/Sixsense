@@ -1,7 +1,7 @@
 {
-  "collectedAt": "2026-12-07",
+  "collectedAt": "2026-12-08",
   "method": "Gemini LLM 분류",
-  "rawCount": 1012,
+  "rawCount": 0,
   "pool": "EVENTS (글로벌 이벤트 + 국내 반도체 이벤트성, 기상이변 제외)",
   "events": [
     {
@@ -11,7 +11,7 @@
       "risk": "mid",
       "title": "[모니터링] 한국 메모리 산업 이슈 추적 (파업/정전/화재)",
       "impact": "공급↓",
-      "date": "2026-11-30",
+      "date": "2026-05-18",
       "summary": "관련 헤드라인 미수집 (RSS 30일 윈도우 외) — 다음 주 수집 대기. (카테고리: 국내 반도체)",
       "effects": {
         "short": {
@@ -37,7 +37,7 @@
       "risk": "mid",
       "title": "[모니터링] 중동 군사 긴장 추적",
       "impact": "공급↓",
-      "date": "2026-11-30",
+      "date": "2026-05-18",
       "summary": "관련 헤드라인 미수집 (RSS 30일 윈도우 외) — 다음 주 수집 대기. (카테고리: 물리적 충돌)",
       "effects": {
         "short": {
@@ -63,7 +63,7 @@
       "risk": "mid",
       "title": "[모니터링] Fed 금리 정책 추적",
       "impact": "가격?",
-      "date": "2026-11-30",
+      "date": "2026-05-18",
       "summary": "관련 헤드라인 미수집 (RSS 30일 윈도우 외) — 다음 주 수집 대기. (카테고리: 금융 위기)",
       "effects": {
         "short": {
@@ -89,7 +89,137 @@
       "risk": "low",
       "title": "[모니터링] 글로벌 무역 정책 추적",
       "impact": "가격?",
-      "date": "2026-11-30",
+      "date": "2026-05-18",
+      "summary": "관련 헤드라인 미수집 (RSS 30일 윈도우 외) — 다음 주 수집 대기. (카테고리: 기타)",
+      "effects": {
+        "short": {
+          "tone": "neu",
+          "text": "(placeholder)"
+        },
+        "mid": {
+          "tone": "neu",
+          "text": "(placeholder)"
+        },
+        "long": {
+          "tone": "neu",
+          "text": "(placeholder)"
+        }
+      },
+      "links": [],
+      "affects": []
+    },
+    {
+      "id": "ev-6",
+      "type": "기타",
+      "region": "글로벌",
+      "risk": "low",
+      "title": "[모니터링] 글로벌 무역 정책 추적",
+      "impact": "가격?",
+      "date": "2026-05-18",
+      "summary": "관련 헤드라인 미수집 (RSS 30일 윈도우 외) — 다음 주 수집 대기. (카테고리: 기타)",
+      "effects": {
+        "short": {
+          "tone": "neu",
+          "text": "(placeholder)"
+        },
+        "mid": {
+          "tone": "neu",
+          "text": "(placeholder)"
+        },
+        "long": {
+          "tone": "neu",
+          "text": "(placeholder)"
+        }
+      },
+      "links": [],
+      "affects": []
+    },
+    {
+      "id": "ev-7",
+      "type": "기타",
+      "region": "글로벌",
+      "risk": "low",
+      "title": "[모니터링] 글로벌 무역 정책 추적",
+      "impact": "가격?",
+      "date": "2026-05-18",
+      "summary": "관련 헤드라인 미수집 (RSS 30일 윈도우 외) — 다음 주 수집 대기. (카테고리: 기타)",
+      "effects": {
+        "short": {
+          "tone": "neu",
+          "text": "(placeholder)"
+        },
+        "mid": {
+          "tone": "neu",
+          "text": "(placeholder)"
+        },
+        "long": {
+          "tone": "neu",
+          "text": "(placeholder)"
+        }
+      },
+      "links": [],
+      "affects": []
+    },
+    {
+      "id": "ev-8",
+      "type": "기타",
+      "region": "글로벌",
+      "risk": "low",
+      "title": "[모니터링] 글로벌 무역 정책 추적",
+      "impact": "가격?",
+      "date": "2026-05-18",
+      "summary": "관련 헤드라인 미수집 (RSS 30일 윈도우 외) — 다음 주 수집 대기. (카테고리: 기타)",
+      "effects": {
+        "short": {
+          "tone": "neu",
+          "text": "(placeholder)"
+        },
+        "mid": {
+          "tone": "neu",
+          "text": "(placeholder)"
+        },
+        "long": {
+          "tone": "neu",
+          "text": "(placeholder)"
+        }
+      },
+      "links": [],
+      "affects": []
+    },
+    {
+      "id": "ev-9",
+      "type": "기타",
+      "region": "글로벌",
+      "risk": "low",
+      "title": "[모니터링] 글로벌 무역 정책 추적",
+      "impact": "가격?",
+      "date": "2026-05-18",
+      "summary": "관련 헤드라인 미수집 (RSS 30일 윈도우 외) — 다음 주 수집 대기. (카테고리: 기타)",
+      "effects": {
+        "short": {
+          "tone": "neu",
+          "text": "(placeholder)"
+        },
+        "mid": {
+          "tone": "neu",
+          "text": "(placeholder)"
+        },
+        "long": {
+          "tone": "neu",
+          "text": "(placeholder)"
+        }
+      },
+      "links": [],
+      "affects": []
+    },
+    {
+      "id": "ev-10",
+      "type": "기타",
+      "region": "글로벌",
+      "risk": "low",
+      "title": "[모니터링] 글로벌 무역 정책 추적",
+      "impact": "가격?",
+      "date": "2026-05-18",
       "summary": "관련 헤드라인 미수집 (RSS 30일 윈도우 외) — 다음 주 수집 대기. (카테고리: 기타)",
       "effects": {
         "short": {

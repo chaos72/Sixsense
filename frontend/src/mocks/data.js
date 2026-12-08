@@ -2,365 +2,365 @@
 // DO NOT EDIT MANUALLY — regenerate via: python3 pipelines/build_frontend_data.py
 // 데이터 소스: backend/data/historical/* + backend/data/validation/latest.json
 //             + backend/data/news/latest.json + backend/data/events/latest.json
-// 생성 시각: 2026-12-07T08:21:01.335097Z
-// 뉴스/이벤트: news 10건 (Gemini LLM 분류, 2026-12-07) · events 4건 (기상이변 제외)
+// 생성 시각: 2026-12-08T01:01:27.403297Z
+// 뉴스/이벤트: news 10건 (Gemini LLM 분류, 2026-12-08) · events 9건 (기상이변 제외)
 
 export const SIXSENSE_DATA = {
   "meta": {
-    "current": 503.85,
-    "currentChange": "+11.6%",
+    "current": 480.72,
+    "currentChange": "-4.6%",
     "unitLabel": "메모리 3사 주가지수",
     "unitDesc": "MU 50% · SK하이닉스 30% · 삼성전자 20% 주가 가중, 2025-06-16 = 100",
     "unitShort": "pt",
     "proxyNote": "실제 DRAM 계약가가 아닌 대용 지표입니다.",
-    "updated": "2026-12-07 17:21 KST",
+    "updated": "2026-12-08 10:01 KST",
     "insight": {
-      "headline": "메모리 3사 주가지수 503.9pt 기록",
-      "summary": "메모리 3사 **주가지수**는 503.9pt로 1주간 11.6% 상승했으나 13주간 26.9% 하락했다. **관세청 메모리 수출**액은 17,958,968,289달러이며, **반도체 재고지수**는 119.2를 기록했다. 또한 DRAM 가격이 사상 최고치를 경신했고 삼성전자 수출이 2,000억 달러를 돌파한 가운데, 실적발표 뉴스 감성은 -0.50, HBM 뉴스 감성은 +0.80으로 나타났다. 미국 10년물 국채금리는 5.04를 기록 중이다.",
-      "tone": "neu",
+      "headline": "메모리 3사 주가 하락세 및 수집 지표 현황",
+      "summary": "메모리 3사 주가지수는 현재 480.7 pt로 1주 -4.6%, 4주 -8.6%, 13주 -30.7%의 **하락세**를 기록하고 있다. 수집된 신호 중 **반도체 재고지수**는 119.2이며, 관세청 메모리 수출액은 17,958,968,289 USD로 집계되었다. 거시경제 지표로 미국 10년물 국채금리가 5.03, USD/KRW 환율은 1315.91을 기록 중이며, Q3 글로벌 반도체 장비 매출 역대 최고 기록과 중국의 규제 시도 등 **뉴스 흐름**을 주시해야 한다.",
+      "tone": "neg",
       "keySignals": [
         "A-3",
         "A-4",
         "B-6"
       ],
       "model": "Gemini gemini-2.5-flash",
-      "generatedAt": "2026-12-07T08:21:00"
+      "generatedAt": "2026-12-08T01:01:25"
     }
   },
   "history": [
     {
       "week": -51,
-      "date": "2025-12-08",
-      "value": 200.81,
-      "type": "actual"
-    },
-    {
-      "week": -50,
       "date": "2025-12-15",
       "value": 207.16,
       "type": "actual"
     },
     {
-      "week": -49,
+      "week": -50,
       "date": "2025-12-22",
       "value": 224.46,
       "type": "actual"
     },
     {
-      "week": -48,
+      "week": -49,
       "date": "2025-12-29",
       "value": 249.82,
       "type": "actual"
     },
     {
-      "week": -47,
+      "week": -48,
       "date": "2026-01-05",
       "value": 273.17,
       "type": "actual"
     },
     {
-      "week": -46,
+      "week": -47,
       "date": "2026-01-12",
       "value": 285.04,
       "type": "actual"
     },
     {
-      "week": -45,
+      "week": -46,
       "date": "2026-01-19",
       "value": 302.33,
       "type": "actual"
     },
     {
-      "week": -44,
+      "week": -45,
       "date": "2026-01-26",
       "value": 327.89,
       "type": "actual"
     },
     {
-      "week": -43,
+      "week": -44,
       "date": "2026-02-02",
       "value": 310.91,
       "type": "actual"
     },
     {
-      "week": -42,
+      "week": -43,
       "date": "2026-02-09",
       "value": 330.16,
       "type": "actual"
     },
     {
-      "week": -41,
+      "week": -42,
       "date": "2026-02-16",
       "value": 347.89,
       "type": "actual"
     },
     {
-      "week": -40,
+      "week": -41,
       "date": "2026-02-23",
       "value": 363.44,
       "type": "actual"
     },
     {
-      "week": -39,
+      "week": -40,
       "date": "2026-03-02",
       "value": 320.92,
       "type": "actual"
     },
     {
-      "week": -38,
+      "week": -39,
       "date": "2026-03-09",
       "value": 340.29,
       "type": "actual"
     },
     {
-      "week": -37,
+      "week": -38,
       "date": "2026-03-16",
       "value": 355.65,
       "type": "actual"
     },
     {
-      "week": -36,
+      "week": -37,
       "date": "2026-03-23",
       "value": 313.95,
       "type": "actual"
     },
     {
-      "week": -35,
+      "week": -36,
       "date": "2026-03-30",
       "value": 313.0,
       "type": "actual"
     },
     {
-      "week": -34,
+      "week": -35,
       "date": "2026-04-06",
       "value": 359.27,
       "type": "actual"
     },
     {
-      "week": -33,
+      "week": -34,
       "date": "2026-04-13",
       "value": 388.37,
       "type": "actual"
     },
     {
-      "week": -32,
+      "week": -33,
       "date": "2026-04-20",
       "value": 417.37,
       "type": "actual"
     },
     {
-      "week": -31,
+      "week": -32,
       "date": "2026-04-27",
       "value": 443.57,
       "type": "actual"
     },
     {
-      "week": -30,
+      "week": -31,
       "date": "2026-05-04",
       "value": 589.17,
       "type": "actual"
     },
     {
-      "week": -29,
+      "week": -30,
       "date": "2026-05-11",
       "value": 596.41,
       "type": "actual"
     },
     {
-      "week": -28,
+      "week": -29,
       "date": "2026-05-18",
       "value": 628.7,
       "type": "actual"
     },
     {
-      "week": -27,
+      "week": -28,
       "date": "2026-05-25",
       "value": 771.69,
       "type": "actual"
     },
     {
-      "week": -26,
+      "week": -27,
       "date": "2026-06-01",
       "value": 701.74,
       "type": "actual"
     },
     {
-      "week": -25,
+      "week": -26,
       "date": "2026-06-08",
       "value": 756.47,
       "type": "actual"
     },
     {
-      "week": -24,
+      "week": -25,
       "date": "2026-06-15",
       "value": 900.37,
       "type": "actual"
     },
     {
-      "week": -23,
+      "week": -24,
       "date": "2026-06-22",
       "value": 884.2,
       "type": "actual"
     },
     {
-      "week": -22,
+      "week": -23,
       "date": "2026-06-29",
       "value": 781.75,
       "type": "actual"
     },
     {
-      "week": -21,
+      "week": -22,
       "date": "2026-07-06",
       "value": 746.43,
       "type": "actual"
     },
     {
-      "week": -20,
+      "week": -21,
       "date": "2026-07-13",
       "value": 644.16,
       "type": "actual"
     },
     {
-      "week": -19,
+      "week": -20,
       "date": "2026-07-20",
       "value": 661.75,
       "type": "actual"
     },
     {
-      "week": -18,
+      "week": -19,
       "date": "2026-07-27",
       "value": 621.72,
       "type": "actual"
     },
     {
-      "week": -17,
+      "week": -18,
       "date": "2026-08-03",
       "value": 598.64,
       "type": "actual"
     },
     {
-      "week": -16,
+      "week": -17,
       "date": "2026-08-10",
       "value": 677.36,
       "type": "actual"
     },
     {
-      "week": -15,
+      "week": -16,
       "date": "2026-08-17",
       "value": 687.66,
       "type": "actual"
     },
     {
-      "week": -14,
+      "week": -15,
       "date": "2026-08-24",
       "value": 656.71,
       "type": "actual"
     },
     {
-      "week": -13,
+      "week": -14,
       "date": "2026-08-31",
       "value": 689.38,
       "type": "actual"
     },
     {
-      "week": -12,
+      "week": -13,
       "date": "2026-09-07",
       "value": 693.27,
       "type": "actual"
     },
     {
-      "week": -11,
+      "week": -12,
       "date": "2026-09-14",
       "value": 715.42,
       "type": "actual"
     },
     {
-      "week": -10,
+      "week": -11,
       "date": "2026-09-21",
       "value": 751.14,
       "type": "actual"
     },
     {
-      "week": -9,
+      "week": -10,
       "date": "2026-09-28",
       "value": 742.5,
       "type": "actual"
     },
     {
-      "week": -8,
+      "week": -9,
       "date": "2026-10-05",
       "value": 700.55,
       "type": "actual"
     },
     {
-      "week": -7,
+      "week": -8,
       "date": "2026-10-12",
       "value": 576.44,
       "type": "actual"
     },
     {
-      "week": -6,
+      "week": -7,
       "date": "2026-10-19",
       "value": 576.5,
       "type": "actual"
     },
     {
-      "week": -5,
+      "week": -6,
       "date": "2026-10-26",
       "value": 599.06,
       "type": "actual"
     },
     {
-      "week": -4,
+      "week": -5,
       "date": "2026-11-02",
       "value": 474.69,
       "type": "actual"
     },
     {
-      "week": -3,
+      "week": -4,
       "date": "2026-11-09",
       "value": 526.04,
       "type": "actual"
     },
     {
-      "week": -2,
+      "week": -3,
       "date": "2026-11-16",
       "value": 431.97,
       "type": "actual"
     },
     {
-      "week": -1,
+      "week": -2,
       "date": "2026-11-23",
       "value": 451.48,
       "type": "actual"
     },
     {
-      "week": 0,
+      "week": -1,
       "date": "2026-11-30",
       "value": 503.85,
+      "type": "actual"
+    },
+    {
+      "week": 0,
+      "date": "2026-12-07",
+      "value": 480.72,
       "type": "actual"
     }
   ],
   "trend": {
-    "change1w": 11.6,
-    "change4w": 6.1,
-    "change13w": -26.9,
+    "change1w": -4.6,
+    "change4w": -8.6,
+    "change13w": -30.7,
     "high52": {
       "value": 900.37,
       "date": "2026-06-15"
     },
     "low52": {
-      "value": 200.81,
-      "date": "2025-12-08"
+      "value": 207.16,
+      "date": "2025-12-15"
     },
     "weeklyVol13w": 10.3
   },
   "validation": {
-    "runAt": "2026-12-07",
-    "dataWeeks": 77,
+    "runAt": "2026-12-08",
+    "dataWeeks": 78,
     "dataRange": [
       "2025-06-16",
-      "2026-11-30"
+      "2026-12-07"
     ],
     "target": "메모리 3사 주가지수 (MU 50% · SK하이닉스 30% · 삼성전자 20%, 2025-06-16 = 100)",
     "baseline": "단순 기준선 — 지난주 값이 그대로 유지된다고 가정",
@@ -371,8 +371,8 @@ export const SIXSENSE_DATA = {
       "월간·분기 발표 통계는 발표 지연 7주 반영 (그 시점에 실제로 알 수 있던 값만)"
     ],
     "current": {
-      "week": "2026-11-30",
-      "value": 503.85
+      "week": "2026-12-07",
+      "value": 480.72
     },
     "variants": [
       {
@@ -381,79 +381,79 @@ export const SIXSENSE_DATA = {
         "byHorizon": [
           {
             "h": 1,
-            "n": 49,
-            "modelMape": 24.22,
-            "naiveMape": 8.05,
-            "winRate": 18.4,
-            "dirAcc": 42.9
+            "n": 50,
+            "modelMape": 23.85,
+            "naiveMape": 7.98,
+            "winRate": 18.0,
+            "dirAcc": 42.0
           },
           {
             "h": 2,
-            "n": 47,
-            "modelMape": 28.52,
-            "naiveMape": 11.92,
-            "winRate": 12.8,
-            "dirAcc": 36.2
+            "n": 48,
+            "modelMape": 28.55,
+            "naiveMape": 11.8,
+            "winRate": 12.5,
+            "dirAcc": 35.4
           },
           {
             "h": 3,
-            "n": 45,
-            "modelMape": 31.63,
-            "naiveMape": 14.02,
-            "winRate": 15.6,
-            "dirAcc": 26.7
+            "n": 46,
+            "modelMape": 31.41,
+            "naiveMape": 13.93,
+            "winRate": 15.2,
+            "dirAcc": 26.1
           },
           {
             "h": 4,
-            "n": 43,
-            "modelMape": 33.95,
-            "naiveMape": 17.63,
-            "winRate": 18.6,
-            "dirAcc": 25.6
+            "n": 44,
+            "modelMape": 33.77,
+            "naiveMape": 17.44,
+            "winRate": 18.2,
+            "dirAcc": 25.0
           },
           {
             "h": 5,
-            "n": 41,
-            "modelMape": 35.75,
-            "naiveMape": 21.02,
-            "winRate": 19.5,
-            "dirAcc": 29.3
+            "n": 42,
+            "modelMape": 35.42,
+            "naiveMape": 20.55,
+            "winRate": 19.0,
+            "dirAcc": 31.0
           },
           {
             "h": 6,
-            "n": 39,
-            "modelMape": 36.32,
-            "naiveMape": 23.25,
-            "winRate": 28.2,
-            "dirAcc": 41.0
+            "n": 40,
+            "modelMape": 36.05,
+            "naiveMape": 23.28,
+            "winRate": 27.5,
+            "dirAcc": 40.0
           },
           {
             "h": 7,
-            "n": 37,
-            "modelMape": 36.4,
-            "naiveMape": 25.98,
-            "winRate": 35.1,
-            "dirAcc": 43.2
+            "n": 38,
+            "modelMape": 36.41,
+            "naiveMape": 25.82,
+            "winRate": 34.2,
+            "dirAcc": 42.1
           }
         ],
         "overall": {
-          "n": 301,
-          "modelMape": 32.03,
-          "naiveMape": 16.86,
-          "winRate": 20.6,
-          "dirAcc": 34.9,
-          "alwaysUpDirAcc": 60.1,
-          "underRate": 80.4,
-          "pValue": 0.994
+          "n": 308,
+          "modelMape": 31.84,
+          "naiveMape": 16.72,
+          "winRate": 20.1,
+          "dirAcc": 34.4,
+          "alwaysUpDirAcc": 59.7,
+          "underRate": 79.2,
+          "pValue": 0.995
         },
         "procurement": {
-          "n": 43,
+          "n": 44,
           "horizonWeeks": 4,
-          "alwaysNow": 556.84,
-          "model": 585.26,
-          "modelPct": 5.1,
-          "perfectPct": -7.85,
-          "waitRate": 88.4,
+          "alwaysNow": 556.14,
+          "model": 583.91,
+          "modelPct": 4.99,
+          "perfectPct": -7.87,
+          "waitRate": 86.4,
           "waitCount": 38,
           "waitCorrect": 10
         },
@@ -461,45 +461,45 @@ export const SIXSENSE_DATA = {
         "forecast": [
           {
             "h": 1,
-            "week": "2026-12-07",
-            "value": 507.06,
-            "changePct": 0.64
+            "week": "2026-12-14",
+            "value": 414.34,
+            "changePct": -13.81
           },
           {
             "h": 2,
-            "week": "2026-12-14",
-            "value": 462.95,
-            "changePct": -8.12
+            "week": "2026-12-21",
+            "value": 447.78,
+            "changePct": -6.85
           },
           {
             "h": 3,
-            "week": "2026-12-21",
-            "value": 381.62,
-            "changePct": -24.26
+            "week": "2026-12-28",
+            "value": 435.7,
+            "changePct": -9.37
           },
           {
             "h": 4,
-            "week": "2026-12-28",
-            "value": 436.32,
-            "changePct": -13.4
+            "week": "2027-01-04",
+            "value": 408.26,
+            "changePct": -15.07
           },
           {
             "h": 5,
-            "week": "2027-01-04",
-            "value": 481.25,
-            "changePct": -4.49
+            "week": "2027-01-11",
+            "value": 441.8,
+            "changePct": -8.1
           },
           {
             "h": 6,
-            "week": "2027-01-11",
-            "value": 511.61,
-            "changePct": 1.54
+            "week": "2027-01-18",
+            "value": 492.55,
+            "changePct": 2.46
           },
           {
             "h": 7,
-            "week": "2027-01-18",
-            "value": 463.15,
-            "changePct": -8.08
+            "week": "2027-01-25",
+            "value": 447.69,
+            "changePct": -6.87
           }
         ]
       },
@@ -509,125 +509,125 @@ export const SIXSENSE_DATA = {
         "byHorizon": [
           {
             "h": 1,
-            "n": 49,
-            "modelMape": 8.6,
-            "naiveMape": 8.05,
-            "winRate": 49.0,
-            "dirAcc": 53.1
+            "n": 50,
+            "modelMape": 8.62,
+            "naiveMape": 7.98,
+            "winRate": 48.0,
+            "dirAcc": 52.0
           },
           {
             "h": 2,
-            "n": 47,
-            "modelMape": 12.39,
-            "naiveMape": 11.92,
-            "winRate": 53.2,
-            "dirAcc": 63.8
+            "n": 48,
+            "modelMape": 12.47,
+            "naiveMape": 11.8,
+            "winRate": 52.1,
+            "dirAcc": 62.5
           },
           {
             "h": 3,
-            "n": 45,
-            "modelMape": 15.91,
-            "naiveMape": 14.02,
-            "winRate": 51.1,
-            "dirAcc": 64.4
+            "n": 46,
+            "modelMape": 15.89,
+            "naiveMape": 13.93,
+            "winRate": 50.0,
+            "dirAcc": 63.0
           },
           {
             "h": 4,
-            "n": 43,
-            "modelMape": 22.87,
-            "naiveMape": 17.63,
-            "winRate": 44.2,
-            "dirAcc": 69.8
+            "n": 44,
+            "modelMape": 22.53,
+            "naiveMape": 17.44,
+            "winRate": 45.5,
+            "dirAcc": 70.5
           },
           {
             "h": 5,
-            "n": 41,
-            "modelMape": 33.39,
-            "naiveMape": 21.02,
-            "winRate": 43.9,
-            "dirAcc": 63.4
+            "n": 42,
+            "modelMape": 32.77,
+            "naiveMape": 20.55,
+            "winRate": 42.9,
+            "dirAcc": 61.9
           },
           {
             "h": 6,
-            "n": 39,
-            "modelMape": 42.43,
-            "naiveMape": 23.25,
-            "winRate": 38.5,
-            "dirAcc": 56.4
+            "n": 40,
+            "modelMape": 41.85,
+            "naiveMape": 23.28,
+            "winRate": 40.0,
+            "dirAcc": 57.5
           },
           {
             "h": 7,
-            "n": 37,
-            "modelMape": 49.83,
-            "naiveMape": 25.98,
-            "winRate": 35.1,
-            "dirAcc": 56.8
+            "n": 38,
+            "modelMape": 49.42,
+            "naiveMape": 25.82,
+            "winRate": 34.2,
+            "dirAcc": 55.3
           }
         ],
         "overall": {
-          "n": 301,
-          "modelMape": 25.15,
-          "naiveMape": 16.86,
-          "winRate": 45.5,
-          "dirAcc": 61.1,
-          "alwaysUpDirAcc": 60.1,
-          "underRate": 35.2,
-          "pValue": 0.849
+          "n": 308,
+          "modelMape": 24.94,
+          "naiveMape": 16.72,
+          "winRate": 45.1,
+          "dirAcc": 60.4,
+          "alwaysUpDirAcc": 59.7,
+          "underRate": 35.4,
+          "pValue": 0.847
         },
         "procurement": {
-          "n": 43,
+          "n": 44,
           "horizonWeeks": 4,
-          "alwaysNow": 556.84,
-          "model": 550.72,
-          "modelPct": -1.1,
-          "perfectPct": -7.85,
-          "waitRate": 7.0,
-          "waitCount": 3,
-          "waitCorrect": 2
+          "alwaysNow": 556.14,
+          "model": 549.13,
+          "modelPct": -1.26,
+          "perfectPct": -7.87,
+          "waitRate": 9.1,
+          "waitCount": 4,
+          "waitCorrect": 3
         },
         "pass": false,
         "forecast": [
           {
             "h": 1,
-            "week": "2026-12-07",
-            "value": 524.35,
-            "changePct": 4.07
+            "week": "2026-12-14",
+            "value": 492.64,
+            "changePct": 2.48
           },
           {
             "h": 2,
-            "week": "2026-12-14",
-            "value": 486.9,
-            "changePct": -3.36
+            "week": "2026-12-21",
+            "value": 538.63,
+            "changePct": 12.05
           },
           {
             "h": 3,
-            "week": "2026-12-21",
-            "value": 475.02,
-            "changePct": -5.72
+            "week": "2026-12-28",
+            "value": 535.93,
+            "changePct": 11.49
           },
           {
             "h": 4,
-            "week": "2026-12-28",
-            "value": 492.35,
-            "changePct": -2.28
+            "week": "2027-01-04",
+            "value": 495.09,
+            "changePct": 2.99
           },
           {
             "h": 5,
-            "week": "2027-01-04",
-            "value": 467.92,
-            "changePct": -7.13
+            "week": "2027-01-11",
+            "value": 465.76,
+            "changePct": -3.11
           },
           {
             "h": 6,
-            "week": "2027-01-11",
-            "value": 495.14,
-            "changePct": -1.73
+            "week": "2027-01-18",
+            "value": 457.69,
+            "changePct": -4.79
           },
           {
             "h": 7,
-            "week": "2027-01-18",
-            "value": 445.27,
-            "changePct": -11.63
+            "week": "2027-01-25",
+            "value": 450.88,
+            "changePct": -6.21
           }
         ]
       }
@@ -636,7 +636,7 @@ export const SIXSENSE_DATA = {
     "verdict": "불합격",
     "explanation": {
       "status": "ok",
-      "text": "이번에 검증한 메모리 3사 주가지수 예측 AI 모델은 두 방식 모두 불합격 판정을 받았습니다. 두 방식 다 모델 평균오차가 기준선 평균오차인 16.9%보다 높았고, 4주 예측의 p값도 '앱이 쓰던 방식 (가격 수준 예측)'은 0.994, '개선 시도 (변화율 예측)'는 0.849로 기준치인 0.05를 넘지 못했기 때문입니다. 특히 '앱이 쓰던 방식 (가격 수준 예측)'은 예측이 실제보다 낮았던 비율이 80.4%에 달해 실제 가격보다 계속 낮게 예측하는 경향을 보였고, 오르내림 적중률도 34.9%로 항상 오른다 찍기 적중률인 60.1%보다 낮았습니다. 이번 분석에 사용된 데이터는 총 77주 분량뿐이며, 예측 대상이 실제 DRAM 가격이 아닌 주가 대용 지표라는 한계가 있습니다. 아울러 현재 '앱이 쓰던 방식 (가격 수준 예측)'은 4주 뒤 지수를 436.32 pt(-13.4%)로 예측한 반면, '개선 시도 (변화율 예측)'는 492.35 pt(-2.28%)로 예측하여 두 방식의 지금 4주 뒤 예측 결과가 서로 다릅니다.",
+      "text": "이번 메모리 3사 주가지수 예측 모델은 기존 방식과 개선 시도 모두 기준선 평균 오차 16.72%보다 높은 오차를 기록하고, 겹침 보정 p값도 각각 0.995와 0.847로 합격 기준인 0.05 미만을 충족하지 못해 불합격되었습니다. 먼저 '앱이 쓰던 방식 (가격 수준 예측)'은 예측이 실제보다 낮았던 비율이 79.2%에 달해 시장이 오를 때도 낮게 보았고, 오르내림 적중률(34.4%)도 항상 오른다 찍기 적중률(59.7%)보다 크게 떨어졌으며, '개선 시도 (변화율 예측)' 역시 오르내림 적중률은 60.4%로 올랐으나 평균오차가 24.94%로 여전히 기준선을 넘지 못했습니다. 이번 검증에 사용된 데이터는 총 78주 분량이며, 예측 대상도 실제 DRAM 가격이 아닌 주가 대용 지표라는 한계가 있습니다. 아울러 '앱이 쓰던 방식 (가격 수준 예측)'은 지금 4주 뒤 예측 변화율이 -15.07%(408.26 pt)인 반면, '개선 시도 (변화율 예측)'는 2.99%(495.09 pt)로 두 방식의 지금 4주 뒤 예측 방향이 서로 다르게 나타났습니다.",
       "model": "Gemini gemini-2.5-flash",
       "reason": null,
       "attempts": 1
@@ -647,25 +647,21 @@ export const SIXSENSE_DATA = {
       "id": "A-1",
       "name": "대만 파운드리 주가",
       "source": "Yahoo Finance: TSM",
-      "value": "-3.2%",
-      "num": -0.0325,
+      "value": "-14.3%",
+      "num": -0.1432,
       "tone": "neg",
       "desc": "TSMC 70%·UMC 30% 주가 (각각 2025-06-16=100 정규화, Yahoo Finance)",
       "spark": [
         1.0,
-        0.976,
-        0.772,
-        0.427,
-        0.652,
+        0.791,
+        0.438,
+        0.668,
         0.0,
-        0.279,
-        0.332
+        0.286,
+        0.34,
+        0.203
       ],
       "recent": [
-        {
-          "week": "2026-06-08",
-          "value": 220.9681
-        },
         {
           "week": "2026-06-15",
           "value": 242.7132
@@ -765,11 +761,15 @@ export const SIXSENSE_DATA = {
         {
           "week": "2026-11-30",
           "value": 170.5074
+        },
+        {
+          "week": "2026-12-07",
+          "value": 162.5332
         }
       ],
-      "asOf": "2026-11-30",
-      "collectedAt": "2026-12-07",
-      "dataSince": "2026-11-30",
+      "asOf": "2026-12-07",
+      "collectedAt": "2026-12-08",
+      "dataSince": "2026-12-07",
       "stale": false,
       "staleReason": null
     },
@@ -898,7 +898,7 @@ export const SIXSENSE_DATA = {
         }
       ],
       "asOf": "2026-12-07",
-      "collectedAt": "2026-12-07",
+      "collectedAt": "2026-12-08",
       "dataSince": "2026-10-05",
       "stale": false,
       "staleReason": null
@@ -1028,124 +1028,10 @@ export const SIXSENSE_DATA = {
         }
       ],
       "asOf": "2026-12-07",
-      "collectedAt": "2026-12-07",
+      "collectedAt": "2026-12-08",
       "dataSince": "2026-10-05",
       "stale": false,
       "staleReason": null
-    },
-    {
-      "id": "A-5",
-      "name": "AWS 스팟 가격",
-      "source": "AWS EC2 m6i.xlarge spot",
-      "value": "$0.12",
-      "num": 0.1175,
-      "tone": "neg",
-      "desc": "EC2 m6i.xlarge 스팟 시간당 USD (최근 90일)",
-      "spark": [
-        0.285,
-        0.409,
-        0.294,
-        1.0,
-        0.889,
-        0.608,
-        0.067,
-        0.0
-      ],
-      "recent": [
-        {
-          "week": "2026-06-22",
-          "value": 0.1039
-        },
-        {
-          "week": "2026-06-29",
-          "value": 0.1141
-        },
-        {
-          "week": "2026-07-06",
-          "value": 0.1336
-        },
-        {
-          "week": "2026-07-13",
-          "value": 0.1293
-        },
-        {
-          "week": "2026-07-20",
-          "value": 0.1209
-        },
-        {
-          "week": "2026-07-27",
-          "value": 0.1181
-        },
-        {
-          "week": "2026-08-03",
-          "value": 0.1128
-        },
-        {
-          "week": "2026-08-10",
-          "value": 0.117
-        },
-        {
-          "week": "2026-08-17",
-          "value": 0.1155
-        },
-        {
-          "week": "2026-08-24",
-          "value": 0.1162
-        },
-        {
-          "week": "2026-08-31",
-          "value": 0.1223
-        },
-        {
-          "week": "2026-09-07",
-          "value": 0.1289
-        },
-        {
-          "week": "2026-09-14",
-          "value": 0.133
-        },
-        {
-          "week": "2026-09-21",
-          "value": 0.1296
-        },
-        {
-          "week": "2026-09-28",
-          "value": 0.1234
-        },
-        {
-          "week": "2026-10-05",
-          "value": 0.126
-        },
-        {
-          "week": "2026-10-12",
-          "value": 0.1236
-        },
-        {
-          "week": "2026-10-19",
-          "value": 0.1383
-        },
-        {
-          "week": "2026-10-26",
-          "value": 0.136
-        },
-        {
-          "week": "2026-11-02",
-          "value": 0.1301
-        },
-        {
-          "week": "2026-11-09",
-          "value": 0.1189
-        },
-        {
-          "week": "2026-11-16",
-          "value": 0.1175
-        }
-      ],
-      "asOf": "2026-11-16",
-      "collectedAt": "2026-11-17",
-      "dataSince": "2026-11-16",
-      "stale": true,
-      "staleReason": "2026-11-17 이후 수집되지 않음"
     },
     {
       "id": "A-6",
@@ -1272,7 +1158,7 @@ export const SIXSENSE_DATA = {
         }
       ],
       "asOf": "2026-11-30",
-      "collectedAt": "2026-12-07",
+      "collectedAt": "2026-12-08",
       "dataSince": "2026-11-30",
       "stale": false,
       "staleReason": null
@@ -1402,7 +1288,7 @@ export const SIXSENSE_DATA = {
         }
       ],
       "asOf": "2026-11-30",
-      "collectedAt": "2026-12-07",
+      "collectedAt": "2026-12-08",
       "dataSince": "2026-11-30",
       "stale": false,
       "staleReason": null
@@ -1924,7 +1810,7 @@ export const SIXSENSE_DATA = {
         }
       ],
       "asOf": "2026-11-30",
-      "collectedAt": "2026-12-07",
+      "collectedAt": "2026-12-08",
       "dataSince": "2026-11-30",
       "stale": false,
       "staleReason": null
@@ -1932,15 +1818,15 @@ export const SIXSENSE_DATA = {
   ],
   "news": [
     {
-      "date": "2026-12-04",
-      "title": "DRAM 가격 사상 최고치 경신",
-      "titleEn": "DRAM Prices Hit Record High; Hong Kong Memory Stocks Surge, Samsung Electronics and SK Hynix Rally Together",
-      "source": "BigGo Finance",
-      "score": 0.95,
+      "date": "2026-12-07",
+      "title": "고속 인터커넥트 GPU 임대료 상승",
+      "titleEn": "AI 自我改進衝支出？馬斯克：高速互連 GPU 租價飆",
+      "source": "TechNews",
+      "score": 0.78,
       "tone": "pos",
-      "conf": 95,
+      "conf": 91,
       "hot": true,
-      "summary": "글로벌 DRAM 가격이 사상 최고치를 기록하면서 홍콩 메모리 주가가 급등했고, 삼성전자와 SK하이닉스 주가도 동반 상승했습니다. AI 반도체 붐 속에서 메모리 호황이 본격화되고 있습니다.",
+      "summary": "AI 기술 고도화에 따라 고속 인터커넥트 GPU에 대한 수요가 급증하며 임대 가격이 치솟고 있다. 이는 고성능 서버용 메모리(DRAM, HBM) 수요 강세로 이어진다.",
       "effects": {
         "short": {
           "tone": "pos",
@@ -1956,21 +1842,21 @@ export const SIXSENSE_DATA = {
         }
       },
       "linked": [
-        "A-4 관련",
+        "A-2 관련",
         "B-6 관련"
       ],
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5SZkhoMXNjQUhqWF9kSTJ4RUtTNWxMMkplOU01WHVCY3BXSlBNbzlnaUdpX2FseW9FRTlwdUg1dGh0SDFhT3N2cEJPRDJUbHdZdkRKVTY5SkhESlZBMjVJZWU1d0h0TGl5Z3JILVVuNGYzSFBQcXc?oc=5"
+      "link": "https://technews.tw/2026/12/07/ai-self-improvement-spending-musk-gpu-rental-prices-spike/"
     },
     {
-      "date": "2026-12-04",
-      "title": "삼성전자 수출 2,000억 달러 돌파",
-      "titleEn": "Samsung Electronics wins record $200 bil. export award amid AI memory boom",
-      "source": "The Korea Times",
-      "score": 0.85,
+      "date": "2026-12-07",
+      "title": "旺宏 11월 11월 11월 누적 167% 급증",
+      "titleEn": "旺宏 11 月營收年增達 226.5%，前 11 個月累計營收年增也達 167.5%",
+      "source": "TechNews",
+      "score": 0.72,
       "tone": "pos",
-      "conf": 96,
+      "conf": 90,
       "hot": true,
-      "summary": "AI 메모리 붐에 힘입어 삼성전자가 수출 2,000억 달러를 돌파하며 획기적인 수출 상을 수상했습니다. 한국 반도체 산업의 강력한 성장세를 증명합니다.",
+      "summary": "대만 메모리 반도체 기업 旺宏(Macronix)의 11월 월간 및 누적 매출이 전년 동기 대비 큰 폭으로 증가했다. 이는 전반적인 메모리 반도체 시장의 수요 회복세를 반영하는 지표다.",
       "effects": {
         "short": {
           "tone": "pos",
@@ -1987,20 +1873,170 @@ export const SIXSENSE_DATA = {
       },
       "linked": [
         "A-3 관련",
-        "B-6 관련"
+        "A-4 관련"
       ],
-      "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNT2JtRDJRRmo4ODQxWjZaRFJMaDc0cTFZamlFeldvdVhYMzlXUHdNYTJ0SWNLOGd2bmYzQldiQ2ZycU5VVEdmZzBfZjRzTUdFM00wSVdWMUJDV2dHWUhTaTJvMENGOGYwNjVHdURPZzlUaUdqc3MyMmxvSE1kNUxwTzhPM2ZqbXdxTVBqZkZnS2ZpajRCYmxaX0RmWmg1eFdxSW52QWQtWmtmWlVhTE1Icm40N3RZTWhoLV9RWDU5THdTeHJsbU5yZjNaMG5CZ9IBzgFBVV95cUxNT2JtRDJRRmo4ODQxWjZaRFJMaDc0cTFZamlFeldvdVhYMzlXUHdNYTJ0SWNLOGd2bmYzQldiQ2ZycU5VVEdmZzBfZjRzTUdFM00wSVdWMUJDV2dHWUhTaTJvMENGOGYwNjVHdURPZzlUaUdqc3MyMmxvSE1kNUxwTzhPM2ZqbXdxTVBqZkZnS2ZpajRCYmxaX0RmWmg1eFdxSW52QWQtWmtmWlVhTE1Icm40N3RZTWhoLV9RWDU5THdTeHJsbU5yZjNaMG5CZw?oc=5"
+      "link": "https://finance.technews.tw/2026/12/07/macronixs-november-revenue-surges-226-5-year-on-year/"
     },
     {
-      "date": "2026-11-15",
-      "title": "메모리 3사 가격 담합 소송 기각 거부",
-      "titleEn": "Judge denies motion to dismiss DRAM price-fixing lawsuit against Micron, Samsung, and SK hynix, finds evidence of DRAM collusion plausible after 500% price surge — says chipmakers acted like ‘hawks flying in formation - Tom's Hardware",
-      "source": "RSS",
-      "score": -0.7,
-      "tone": "neg",
-      "conf": 90,
+      "date": "2026-12-07",
+      "title": "Q3 글로벌 반도체 장비 매출 역대 최고",
+      "titleEn": "AI 旺、全球晶片設備銷售額破紀錄；台灣續超韓國",
+      "source": "TechNews",
+      "score": 0.7,
+      "tone": "pos",
+      "conf": 92,
       "hot": true,
-      "summary": "법원이 마이크론, 삼성전자, SK하이닉스를 상대로 한 DRAM 가격 담합 소송의 기각을 거부했습니다. 500% 가격 급등 과정에서 담합 증거가 타당하다고 판단했습니다.",
+      "summary": "AI 수요에 힘입어 3분기 전 세계 반도체 제조 장비 판매액이 사상 최고치를 경신했다. 메모리 및 파운드리 생태계의 설비 투자가 활발함을 보여준다.",
+      "effects": {
+        "short": {
+          "tone": "pos",
+          "text": "단기 분석"
+        },
+        "mid": {
+          "tone": "pos",
+          "text": "중기 분석"
+        },
+        "long": {
+          "tone": "pos",
+          "text": "장기 분석"
+        }
+      },
+      "linked": [
+        "A-2 관련",
+        "A-4 관련"
+      ],
+      "link": "https://technews.tw/2026/12/07/seaj-reports-third-quarter-2026-worldwide-semiconductor-equipment-figures/"
+    },
+    {
+      "date": "2026-12-08",
+      "title": "중국 3D NAND·DRAM 규제 시도",
+      "titleEn": "中國擬出手管制 3D NAND 核心技術，長江存儲 Xtacking 專利恐成韓廠新變數",
+      "source": "TechNews",
+      "score": 0.65,
+      "tone": "neg",
+      "conf": 88,
+      "hot": true,
+      "summary": "중국이 3D NAND와 DRAM 설계 기술을 수출 통제 범위에 포함하는 규제안을 검토 중이다. 이는 한국 메모리 반도체 기업들의 대중국 사업 및 공급망에 새로운 불확실성과 변수로 작용할 전망이다.",
+      "effects": {
+        "short": {
+          "tone": "neg",
+          "text": "단기 분석"
+        },
+        "mid": {
+          "tone": "neg",
+          "text": "중기 분석"
+        },
+        "long": {
+          "tone": "neg",
+          "text": "장기 분석"
+        }
+      },
+      "linked": [
+        "A-1 관련",
+        "A-3 관련"
+      ],
+      "link": "https://technews.tw/2026/12/08/china-plans-to-regulate-core-3d-nand-technology/"
+    },
+    {
+      "date": "2026-12-07",
+      "title": "마제스틱 랩스, 대규모 서버 주문 확보",
+      "titleEn": "挑戰輝達主導地位，AI 新創 Majestic Labs 斬獲逾 6 億美元伺服器訂單",
+      "source": "TechNews",
+      "score": 0.6,
+      "tone": "pos",
+      "conf": 88,
+      "hot": true,
+      "summary": "AI 신참 기업 마제스틱 랩스가 메모리 중심 설계의 제품으로 대규모 서버 주문을 따냈다. 서버용 메모리 시장의 기술적 다양성과 수요 성장을 뒷받침한다.",
+      "effects": {
+        "short": {
+          "tone": "pos",
+          "text": "단기 분석"
+        },
+        "mid": {
+          "tone": "pos",
+          "text": "중기 분석"
+        },
+        "long": {
+          "tone": "pos",
+          "text": "장기 분석"
+        }
+      },
+      "linked": [
+        "A-2 관련",
+        "B-6 관련"
+      ],
+      "link": "https://finance.technews.tw/2026/12/07/majestic-labs-ai-server-orders-nvidia-rival/"
+    },
+    {
+      "date": "2026-12-07",
+      "title": "아스테라랩스, 대만 연구소 및 실험실 확장",
+      "titleEn": "瞄準 AI 記憶體連接架構瓶頸，Astera Labs 擴增台北、新竹實驗室規模",
+      "source": "TechNews",
+      "score": 0.55,
+      "tone": "pos",
+      "conf": 87,
+      "hot": false,
+      "summary": "고속 연결 솔루션 기업 아스테라랩스가 AI 메모리 연결 병목 현상을 해결하기 위해 대만 랩 규모를 대폭 확장한다. AI 서버 및 HBM 생태계 확장에 기여할 것으로 보인다.",
+      "effects": {
+        "short": {
+          "tone": "pos",
+          "text": "단기 분석"
+        },
+        "mid": {
+          "tone": "pos",
+          "text": "중기 분석"
+        },
+        "long": {
+          "tone": "pos",
+          "text": "장기 분석"
+        }
+      },
+      "linked": [
+        "A-1 관련",
+        "B-6 관련"
+      ],
+      "link": "https://technews.tw/2026/12/07/memory-controller/"
+    },
+    {
+      "date": "2026-12-07",
+      "title": "야마무라: 중국 반도체 국산화 가속",
+      "titleEn": "野村：中國半導體國產化加速！2027 年 AI 晶片、HBM 與晶圓設備迎關鍵轉折",
+      "source": "TechNews",
+      "score": -0.5,
+      "tone": "neg",
+      "conf": 84,
+      "hot": false,
+      "summary": "미국의 대중국 제재 강화에 대응해 중국의 반도체 자급자족 노력이 속도를 내고 있다. 2027년 HBM 및 AI 칩 분야에서 중국 내 공급망 변화가 예상된다.",
+      "effects": {
+        "short": {
+          "tone": "neg",
+          "text": "단기 분석"
+        },
+        "mid": {
+          "tone": "neg",
+          "text": "중기 분석"
+        },
+        "long": {
+          "tone": "neg",
+          "text": "장기 분석"
+        }
+      },
+      "linked": [
+        "A-1 관련",
+        "B-4 관련"
+      ],
+      "link": "https://technews.tw/2026/12/07/chinas-semiconductor-localization-accelerates/"
+    },
+    {
+      "date": "2026-12-07",
+      "title": "미국계 증권사, 미국 마크론 다운그레이드",
+      "titleEn": "美光遭降評  傳統 DRAM 占比高恐轉為劣勢",
+      "source": "TechNews",
+      "score": -0.45,
+      "tone": "neg",
+      "conf": 85,
+      "hot": false,
+      "summary": "번스마인이 전통적 DRAM 비중이 높은 마이크론의 투자 등급을 하향 조정했다. AI 중심의 시장 재편 속에서 구형 제품 비중이 높은 기업에 부담이 될 수 있음을 시사한다.",
       "effects": {
         "short": {
           "tone": "neg",
@@ -2017,170 +2053,20 @@ export const SIXSENSE_DATA = {
       },
       "linked": [
         "B-1 관련",
-        "B-3 관련"
+        "B-6 관련"
       ],
-      "link": "https://news.google.com/rss/articles/CBMihANBVV95cUxNWF9LOG43blJKd2xmWmthTnNHZndKUHoxUjJQWlNnbmNDN2xXdGxOcFNoRjRRYUdrZ2hxSl9hWFgtMWMyT3dsbGRuQUhHeXFXcUQ2Y09jazdpTTBEY0NtUHhnVndVMjhzQVB0TXdnLWNmbktGRnR5SlhhZFd1MjlqT3doNUZBSXF5d0JQWV8tZGE2U0M4ZWpZNHhET0V3TDFHMDVkMFlsSlE3NWtyNGU4aWNUb1duM3ZYVjNQbnlITVF3Y1dINmlHc1RfWWZkeTJvWFBTWEZ0UHl1ZjNLQVJodTJGX0hhbDRsMmo2dzJPNzJXTDRTQm1iLUgwSS1IeDMtUUgyOXBvd1hRM0lCWG90WUIwbDA3dFUtTzVuNjdVdW13QlREZElRM2JPVnhueVNjRXBVTVE4WHhjaUVzMTRkNEdPWnJHSGlrNWF0cFh4aW5qZHptbnJGaHNEMUFYMlE3NWNKbkI5bV91UUZFdnVkb1dKanZ5dUNXVms0UWNucjFESWhE?oc=5"
+      "link": "https://finance.technews.tw/2026/12/07/microns-stock-set-to-fall-as-bernstein-warns-its-memory-chip-advantage-could-flip/"
     },
     {
-      "date": "2026-11-30",
-      "title": "2028년 램 가격 하락 전망",
-      "titleEn": "RAM prices could be cut in half in 2028 and even hit \"pre-AI pricing,\" analysts say, but Micron and SK Hynix warn the shortage isn't ending",
-      "source": "Windows Latest",
-      "score": -0.65,
-      "tone": "neg",
-      "conf": 85,
-      "hot": true,
-      "summary": "애널리스트들은 2028년 RAM 가격이 절반으로 떨어져 AI 이전 수준을 회복할 수 있다고 전망했습니다. 다만 마이크론과 SK하이닉스는 현재의 공급 부족이 쉽게 끝나지 않을 것이라고 경고했습니다.",
-      "effects": {
-        "short": {
-          "tone": "neg",
-          "text": "단기 분석"
-        },
-        "mid": {
-          "tone": "neg",
-          "text": "중기 분석"
-        },
-        "long": {
-          "tone": "neg",
-          "text": "장기 분석"
-        }
-      },
-      "linked": [
-        "A-4 관련",
-        "B-1 관련"
-      ],
-      "link": "https://news.google.com/rss/articles/CBMihwJBVV95cUxNTmdiQmVsS2dlS2drWWN1VG5FbG9wdmVVUUk5YnV5Y2ZfUzN5c0xBQkFwWXZQYS1yQkpXUEN2MTJ6Z0VTcG5DUXZHN2ZsT2FiR0pZOFNEQ0h4Qm5OaFE2eU9mWHpveDVkVWZCNHQwWE9mcF9JdmpHRFdtbi0weWFDSGF6M1MzQVNmMFoyOGtuYXpQMHVnd3NHUHIza1NmM3I0amNmMGhFQ3FzandmQWpFb3Z2aU5iM1NDRTVNeGxySUR6OTJoR2JhR25rQm52Y1FncWRfTlJuYm1jb1pHSWw5ZFQ0MmhQSU9mNzNrejA5djJJX1RXQUx6d3E0LVpVcmgyc21oYkVGQQ?oc=5"
-    },
-    {
-      "date": "2026-11-19",
-      "title": "JEDEC, 차세대 DDR6 표준 프리뷰",
-      "titleEn": "DDR6 RAM shrinks by 44% while delivering 4 times more bandwidth than DDR5 — JEDEC previews 12.8 GT/s modules with up to 1 terabyte of capacity per slot - Tom's Hardware",
-      "source": "RSS",
-      "score": 0.6,
-      "tone": "pos",
-      "conf": 92,
-      "hot": true,
-      "summary": "JEDEC이 공개한 DDR6 RAM은 DDR5 대비 크기가 44% 작아지고 4배 높은 대역폭을 제공하며 슬롯당 최대 1테라바이트 용량을 지원합니다.",
-      "effects": {
-        "short": {
-          "tone": "pos",
-          "text": "단기 분석"
-        },
-        "mid": {
-          "tone": "pos",
-          "text": "중기 분석"
-        },
-        "long": {
-          "tone": "pos",
-          "text": "장기 분석"
-        }
-      },
-      "linked": [
-        "B-6 관련",
-        "B-7 관련"
-      ],
-      "link": "https://news.google.com/rss/articles/CBMipAJBVV95cUxNMUhESkYzNkhjTXFsbTNtTi1ESjVRTlpIYzRiRTl3Y3JSeXUxNjRoYnp3cHNucldtUFB1bVNLTW9yRTFWVEhTMW5BTXgwRmpRMS1zUzNTYm42NG9jYWhNVVRvTEFrZ3VBd3VnMXZGVmpzaUNxMU9wZExfdHptRWExa2t1aVlsQ2lPTkRMcC1SZE1ORnd6OHBJRTRPb3ZXbVd4VGE2ck1jSW1ieG9rU01uRjB3clo4cmRSaURadUw2bExOVzBsSTJ3VVUxQllGek5ObTNod2JZa0RtZThxNmFxYTlTVld1bXNMQTJhYzRiMnBxUHdQLVBIdWNyZGVBQXNBMkhjeGVxWDFrUFVSbVduNUNRd1BucnJTYTRWcDJ1UkI1ZGli?oc=5"
-    },
-    {
-      "date": "2026-11-28",
-      "title": "트렌드포스 메모리 부족 조기 해소",
-      "titleEn": "Memory shortage could ease years earlier than RAM makers claim — TrendForce says RAM pricing will stabilize in 2027 and drop in 2028 - Tom's Hardware",
-      "source": "RSS",
-      "score": -0.55,
-      "tone": "neu",
-      "conf": 80,
-      "hot": false,
-      "summary": "트렌드포스는 메모리 공급 부족 현상이 제조사들의 주장보다 이른 2027년에 안정화되고 2028년부터 하락세로 돌아설 것이라고 전망했습니다.",
-      "effects": {
-        "short": {
-          "tone": "neu",
-          "text": "단기 분석"
-        },
-        "mid": {
-          "tone": "neu",
-          "text": "중기 분석"
-        },
-        "long": {
-          "tone": "neu",
-          "text": "장기 분석"
-        }
-      },
-      "linked": [
-        "A-4 관련",
-        "B-5 관련"
-      ],
-      "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxOSlFCTm5rWnR4TkJFMzdfQVBab0xmMlhnY2ZmZnhKYk1rZXNRTDhwc1pxZE9qa3VpelRGTzk5Q2EyVjdDQTFYOHRFOGN6aGxibUpyZFA0d0hKUFFHVkNOV01pWWtwYVk0UWV3dW1EN2FyR3RHRVplWDNsdS1ydTVZZ3VSRzlKQWxIaTVoZjR3LTNiMmtOXzY4Z2pHRWw0UzZxb2hzTFZudGNoT2xQSjdqR2k1U2NXRTVHOUZEUzNIbUF3b3JvbjlPaExYeVdBYTMxNXdWOUJCeWYtZGVPSzRXaVVodVk3QWNjZnVCOGdNN1JpLXFpMnBiemxnNUhtaDhUUVpNbHZiZ2dkdw?oc=5"
-    },
-    {
-      "date": "2026-11-18",
-      "title": "소비자용 낸드 스팟 가격 급락",
-      "titleEn": "SSDs, laptops, and phones may get cheaper as consumer NAND spot pricing drops 20% — Bank of America expects contract price drops, report cites oversupply in consumer market amid declining demand and growing Chinese competition - Tom's Hardware",
-      "source": "RSS",
-      "score": -0.5,
-      "tone": "neg",
-      "conf": 88,
-      "hot": false,
-      "summary": "소비자용 NAND 스팟 가격이 20% 하락하면서 SSD, 노트북, 스마트폰 가격이 저렴해질 전망입니다. 수요 둔화와 중국 경쟁 심화로 공급 과잉 조짐이 나타나고 있습니다.",
-      "effects": {
-        "short": {
-          "tone": "neg",
-          "text": "단기 분석"
-        },
-        "mid": {
-          "tone": "neg",
-          "text": "중기 분석"
-        },
-        "long": {
-          "tone": "neg",
-          "text": "장기 분석"
-        }
-      },
-      "linked": [
-        "A-4 관련",
-        "A-5 관련"
-      ],
-      "link": "https://news.google.com/rss/articles/CBMijANBVV95cUxNcWM3Q2ItVldHOGlxdGFsanlVbHNqMEIzX2xmQ0hfQ19lT0RXcmNCSjQ0TS1qdTNoUWJYVUJfTUIzd2s4dVgtWUxjTWlUZnJ0TlBXM19ab3VWZ0RRdVJaRURJM01MVXN3aE54UmJLanFOWHgwV0FCMHNhbGRCR1RDVThPOFd4dmxrWW44X2c5bWxNeEZpZHlQYTRYcVlzTjVHUGNxZS16Z2dqSjBITmtCMEgzYU5TelRPM1Z1ZzRGdTBRbmlHSGVUZFU1cWo5azlaZnVxV2JPYXE4bXo0YUZKdGVVMHpmbHNxOUNSUVVpN3ZpenBtNDYyMDc5SGk0R3hRQ1RsMGt6Qk9WRE1ZUHRLY3B0NlhnakkzVkpYaHpHdjE3NkVPS0hZUExIZ2hvWE5OajlINFBDX1pPSndkdXVjNUxXVG9mWkpRYVhiMmxabXE5djRJX1Y5eWFVeGIxRHF1ejhfV04yU0FFdzYtbS1YZWpuV1c2cHFxTTdmV1lZUDFuSkVQc3Jhd0NfN3c?oc=5"
-    },
-    {
-      "date": "2026-11-26",
-      "title": "ASML CEO, 전면적 반도체 수출 금지 경고",
-      "titleEn": "ASML CEO Warns Total Chip Export Ban Will Backfire And Push China To Triple Down On Domestic Rivals, “Don’t Completely Frustrate A Country”",
-      "source": "Wccftech",
-      "score": -0.45,
-      "tone": "neg",
-      "conf": 82,
-      "hot": false,
-      "summary": "ASML CEO는 전면적인 칩 수출 금지가 역효과를 낳아 중국이 자국 경쟁사들을 삼중으로 지원하게 만들 것이라고 경고했습니다.",
-      "effects": {
-        "short": {
-          "tone": "neg",
-          "text": "단기 분석"
-        },
-        "mid": {
-          "tone": "neg",
-          "text": "중기 분석"
-        },
-        "long": {
-          "tone": "neg",
-          "text": "장기 분석"
-        }
-      },
-      "linked": [
-        "A-1 관련",
-        "A-6 관련"
-      ],
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPcXpmNmkzVmgxekkxUVZWRjhkOERVYmVLTE44RktvSDN4RU8tOFhHRXgyYXNuUDM4WTFHeE1DN1hldnp3SlVTQXpSOEtXcGNHb3AzVUh1c0J6bWJFVkJsMGZvWGxYNWZVRkhGeXA2M3U0RmNPaEg3b3J6czY4UnJHU2VsbUJmdy15ZFZMeHhsLTRZYTQ4QlZrcjAzN3BKa2Rz0gGmAUFVX3lxTFBSY2dKX1ZjTWUxWkRMNTYzSy1xNnJrLWRCSlBvX2FJMzAxY3FxWHVFRVFsMVhXUzJWY1JHY2lhY0w0RDVxOUpGRU9EbXpCTm45RjhpSHJFZzk4QzFIaXRCU3NWNkd6MThSZm1OSjhvNDN5bzRxSzhQUUF1TDlyRlFXcjIyVTlPYjhxUGZuSUNpSklFWXVOZlhna196ZTM0dXZzSnZnQkE?oc=5"
-    },
-    {
-      "date": "2026-12-02",
-      "title": "AMD, 고가 RAM이 서버 메모리 확보에 기여",
-      "titleEn": "AMD CTO says high RAM prices ‘will free up more memory for servers’ as desktop PC market declines — warns of decline across its ‘entire set of SKUs’ due to memory shortage - Tom's Hardware",
-      "source": "RSS",
+      "date": "2026-12-07",
+      "title": "키오시아, 대규모 자사주 매입 및 미국 상장",
+      "titleEn": "鎧俠祭出最高 2.2 兆日圓庫藏股回購，同步啟動赴美上市計畫",
+      "source": "TechNews",
       "score": 0.4,
       "tone": "neu",
-      "conf": 75,
+      "conf": 86,
       "hot": false,
-      "summary": "데스크톱 PC 시장이 위축되는 가운데 AMD CTO는 높은 RAM 가격이 오히려 서버용 메모리 자원을 더 많이 확보해 줄 것이라고 언급했습니다.",
+      "summary": "일본 메모리 반도체 기업 키오시아가 대규모 자사주 매입과 함께 미국 증시 상장 절차에 돌입했다. 글로벌 메모리 산업의 투자 및 자본 유동성에 영향을 미칠 것이다.",
       "effects": {
         "short": {
           "tone": "neu",
@@ -2192,44 +2078,44 @@ export const SIXSENSE_DATA = {
         },
         "long": {
           "tone": "neu",
+          "text": "장기 분석"
+        }
+      },
+      "linked": [
+        "B-1 관련",
+        "B-5 관련"
+      ],
+      "link": "https://technews.tw/2026/12/07/kioxia-shares-surge-and-buyback/"
+    },
+    {
+      "date": "2026-12-07",
+      "title": "일부 AI GPU 임대 가격 급락",
+      "titleEn": "AI 算力需求降溫？輝達 GPU 租賃價格重挫四成，Neocloud 擴張面臨考驗",
+      "source": "TechNews",
+      "score": -0.35,
+      "tone": "neg",
+      "conf": 80,
+      "hot": false,
+      "summary": "일부 외신 보도에 따르면 AI 서버 렌트 가격이 일시적으로 조정을 받으며 네오클라우드 확장이 시험대에 올랐다. 단기적인 서버용 DRAM 수요에 혼조세를 줄 수 있다.",
+      "effects": {
+        "short": {
+          "tone": "neg",
+          "text": "단기 분석"
+        },
+        "mid": {
+          "tone": "neg",
+          "text": "중기 분석"
+        },
+        "long": {
+          "tone": "neg",
           "text": "장기 분석"
         }
       },
       "linked": [
         "A-2 관련",
-        "B-6 관련"
+        "B-1 관련"
       ],
-      "link": "https://news.google.com/rss/articles/CBMitwJBVV95cUxNUkM4ZVlEXzdoMFJaaG94QWphUkZKaDQzWlBPeW5RT3dnTng1S2E5ZDhfb1dLZmJMVDF0YVNQYkYxeGNLQlNjZlAxQUFCbjB3Zm1FX1Qtd1pDOW1QdUJGV0s1NWI3THk4V1h6NDY4NkJLeTM2V2I1ZDVvQmt0d29qUHF2cUs1dWhvU2hmOHNHZTZNSUJlZFFzeTdWWE95bkpsZEhQWTVTTFRqdVNxVXZCenFQUnBZa2VHVk5TREdob21TWU1CWldkUk82eWhDMVVSQ2xSckVtdjdxQ0lsUWU2UTJaUTFZQ29PSWFSaE8zc25fRGRJek9UekdVdGN0bmczQVVTSmh0RjY2YmlhMWJ4dXpNNU4tbjZWbTNKQkZrRVFCbnZfNXpXUVlmQVdLT3lBTUpzRDJvaw?oc=5"
-    },
-    {
-      "date": "2026-11-24",
-      "title": "중국, 대미 핵심광물 수출 면제 연장",
-      "titleEn": "China Extends Waiver on Gallium, Germanium, Antimony Export Bans to U.S. Through Jan. 27",
-      "source": "BigGo Finance",
-      "score": 0.35,
-      "tone": "neu",
-      "conf": 78,
-      "hot": false,
-      "summary": "중국이 갈륨, 게르마늄, 안티몬의 대미 수출 금지 조치 면제 기한을 내년 1월 27일까지 연장했습니다. 반도체 원료 공급망의 불확실성이 일부 완화되었습니다.",
-      "effects": {
-        "short": {
-          "tone": "neu",
-          "text": "단기 분석"
-        },
-        "mid": {
-          "tone": "neu",
-          "text": "중기 분석"
-        },
-        "long": {
-          "tone": "neu",
-          "text": "장기 분석"
-        }
-      },
-      "linked": [
-        "A-1 관련",
-        "A-7 관련"
-      ],
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5fbzRCenlfRnhNUkcxdkRUa3JEYzVhMTBmZ1E5YWRDaGJkdjk3Wm84OVBzUC1tRjRKMkNjVmtnb3VXRTQtX3R2MnZtWF9WQlNYajZFMC1tOGE3TkI3MWZuT29FX290eHQ2ZlU3aldaRG55bmNHelE?oc=5"
+      "link": "https://technews.tw/2026/12/07/demand-for-ai-computing-power-cools-down/"
     }
   ],
   "macro": [
@@ -2341,14 +2227,14 @@ export const SIXSENSE_DATA = {
         },
         {
           "week": "2026-11-30",
-          "value": 5.035
+          "value": 5.03
         }
       ],
       "stale": false,
       "staleReason": null,
       "dataSince": "2026-11-30",
       "name": "미국 10년물 국채금리",
-      "value": "5.04%",
+      "value": "5.03%",
       "change": "↑ 부정",
       "tone": "neg",
       "desc": "FRED DGS10 (10-Year Treasury Yield, 위험자산 선호도 지표)",
@@ -2359,7 +2245,7 @@ export const SIXSENSE_DATA = {
         5.03,
         5.05,
         4.91,
-        5.04
+        5.03
       ]
     },
     {
@@ -2751,14 +2637,10 @@ export const SIXSENSE_DATA = {
     },
     {
       "id": "krw",
-      "asOf": "2026-11-30",
+      "asOf": "2026-12-07",
       "source": "Yahoo Finance KRW=X",
       "unit": "원",
       "recent": [
-        {
-          "week": "2026-06-08",
-          "value": 1516.23
-        },
         {
           "week": "2026-06-15",
           "value": 1526.01
@@ -2858,6 +2740,10 @@ export const SIXSENSE_DATA = {
         {
           "week": "2026-11-30",
           "value": 1315.91
+        },
+        {
+          "week": "2026-12-07",
+          "value": 1315.91
         }
       ],
       "stale": false,
@@ -2869,12 +2755,12 @@ export const SIXSENSE_DATA = {
       "tone": "pos",
       "desc": "원화 약세 = 수입 원가↑ (Yahoo KRW=X)",
       "history": [
-        1322.23,
         1325.52,
         1362.7,
         1335.05,
         1344.31,
         1332.01,
+        1315.91,
         1315.91
       ]
     },
@@ -3016,7 +2902,7 @@ export const SIXSENSE_DATA = {
       "risk": "mid",
       "title": "[모니터링] 한국 메모리 산업 이슈 추적 (파업/정전/화재)",
       "impact": "공급↓",
-      "date": "2026-11-30",
+      "date": "2026-05-18",
       "summary": "관련 헤드라인 미수집 (RSS 30일 윈도우 외) — 다음 주 수집 대기. (카테고리: 국내 반도체)",
       "effects": {
         "short": {
@@ -3042,7 +2928,7 @@ export const SIXSENSE_DATA = {
       "risk": "mid",
       "title": "[모니터링] 중동 군사 긴장 추적",
       "impact": "공급↓",
-      "date": "2026-11-30",
+      "date": "2026-05-18",
       "summary": "관련 헤드라인 미수집 (RSS 30일 윈도우 외) — 다음 주 수집 대기. (카테고리: 물리적 충돌)",
       "effects": {
         "short": {
@@ -3068,7 +2954,7 @@ export const SIXSENSE_DATA = {
       "risk": "mid",
       "title": "[모니터링] Fed 금리 정책 추적",
       "impact": "가격?",
-      "date": "2026-11-30",
+      "date": "2026-05-18",
       "summary": "관련 헤드라인 미수집 (RSS 30일 윈도우 외) — 다음 주 수집 대기. (카테고리: 금융 위기)",
       "effects": {
         "short": {
@@ -3094,7 +2980,137 @@ export const SIXSENSE_DATA = {
       "risk": "low",
       "title": "[모니터링] 글로벌 무역 정책 추적",
       "impact": "가격?",
-      "date": "2026-11-30",
+      "date": "2026-05-18",
+      "summary": "관련 헤드라인 미수집 (RSS 30일 윈도우 외) — 다음 주 수집 대기. (카테고리: 기타)",
+      "effects": {
+        "short": {
+          "tone": "neu",
+          "text": "(placeholder)"
+        },
+        "mid": {
+          "tone": "neu",
+          "text": "(placeholder)"
+        },
+        "long": {
+          "tone": "neu",
+          "text": "(placeholder)"
+        }
+      },
+      "links": [],
+      "affects": []
+    },
+    {
+      "id": "ev-6",
+      "type": "기타",
+      "region": "글로벌",
+      "risk": "low",
+      "title": "[모니터링] 글로벌 무역 정책 추적",
+      "impact": "가격?",
+      "date": "2026-05-18",
+      "summary": "관련 헤드라인 미수집 (RSS 30일 윈도우 외) — 다음 주 수집 대기. (카테고리: 기타)",
+      "effects": {
+        "short": {
+          "tone": "neu",
+          "text": "(placeholder)"
+        },
+        "mid": {
+          "tone": "neu",
+          "text": "(placeholder)"
+        },
+        "long": {
+          "tone": "neu",
+          "text": "(placeholder)"
+        }
+      },
+      "links": [],
+      "affects": []
+    },
+    {
+      "id": "ev-7",
+      "type": "기타",
+      "region": "글로벌",
+      "risk": "low",
+      "title": "[모니터링] 글로벌 무역 정책 추적",
+      "impact": "가격?",
+      "date": "2026-05-18",
+      "summary": "관련 헤드라인 미수집 (RSS 30일 윈도우 외) — 다음 주 수집 대기. (카테고리: 기타)",
+      "effects": {
+        "short": {
+          "tone": "neu",
+          "text": "(placeholder)"
+        },
+        "mid": {
+          "tone": "neu",
+          "text": "(placeholder)"
+        },
+        "long": {
+          "tone": "neu",
+          "text": "(placeholder)"
+        }
+      },
+      "links": [],
+      "affects": []
+    },
+    {
+      "id": "ev-8",
+      "type": "기타",
+      "region": "글로벌",
+      "risk": "low",
+      "title": "[모니터링] 글로벌 무역 정책 추적",
+      "impact": "가격?",
+      "date": "2026-05-18",
+      "summary": "관련 헤드라인 미수집 (RSS 30일 윈도우 외) — 다음 주 수집 대기. (카테고리: 기타)",
+      "effects": {
+        "short": {
+          "tone": "neu",
+          "text": "(placeholder)"
+        },
+        "mid": {
+          "tone": "neu",
+          "text": "(placeholder)"
+        },
+        "long": {
+          "tone": "neu",
+          "text": "(placeholder)"
+        }
+      },
+      "links": [],
+      "affects": []
+    },
+    {
+      "id": "ev-9",
+      "type": "기타",
+      "region": "글로벌",
+      "risk": "low",
+      "title": "[모니터링] 글로벌 무역 정책 추적",
+      "impact": "가격?",
+      "date": "2026-05-18",
+      "summary": "관련 헤드라인 미수집 (RSS 30일 윈도우 외) — 다음 주 수집 대기. (카테고리: 기타)",
+      "effects": {
+        "short": {
+          "tone": "neu",
+          "text": "(placeholder)"
+        },
+        "mid": {
+          "tone": "neu",
+          "text": "(placeholder)"
+        },
+        "long": {
+          "tone": "neu",
+          "text": "(placeholder)"
+        }
+      },
+      "links": [],
+      "affects": []
+    },
+    {
+      "id": "ev-10",
+      "type": "기타",
+      "region": "글로벌",
+      "risk": "low",
+      "title": "[모니터링] 글로벌 무역 정책 추적",
+      "impact": "가격?",
+      "date": "2026-05-18",
       "summary": "관련 헤드라인 미수집 (RSS 30일 윈도우 외) — 다음 주 수집 대기. (카테고리: 기타)",
       "effects": {
         "short": {
@@ -3115,16 +3131,16 @@ export const SIXSENSE_DATA = {
     }
   ],
   "snapshotPast": {
-    "date": "2026-10-05",
-    "then": 700.55,
-    "now": 503.85,
-    "changePct": -28.1,
+    "date": "2026-10-12",
+    "then": 576.44,
+    "now": 480.72,
+    "changePct": -16.6,
     "signals": [
       {
         "id": "A-1",
         "name": "대만 파운드리 주가",
-        "then": "235.7",
-        "now": "170.5",
+        "then": "210.5",
+        "now": "162.5",
         "direction": "down"
       },
       {
@@ -3224,20 +3240,20 @@ export const SIXSENSE_DATA = {
     "summary": {
       "total": 14,
       "success": 12,
-      "stale": 1,
+      "stale": 0,
       "fail": 0,
-      "invalid": 1
+      "invalid": 2
     },
-    "week": "2026-12-07",
+    "week": "2026-12-08",
     "staleDays": 14,
     "groupA": [
       {
         "id": "A-1",
         "name": "대만 파운드리 주가",
         "source": "Yahoo Finance: TSM (70%) + UMC (30%), 각각 2025-06-1",
-        "time": "2026-12-07",
-        "weeks": 77,
-        "dataSince": "2026-11-30",
+        "time": "2026-12-08",
+        "weeks": 78,
+        "dataSince": "2026-12-07",
         "reason": null,
         "status": "ok"
       },
@@ -3255,7 +3271,7 @@ export const SIXSENSE_DATA = {
         "id": "A-3",
         "name": "관세청 메모리 수출",
         "source": "관세청 data.go.kr Itemtrade HS 854232 (메모리) 월간 수출 (17",
-        "time": "2026-12-07",
+        "time": "2026-12-08",
         "weeks": 78,
         "dataSince": "2026-10-05",
         "reason": null,
@@ -3265,7 +3281,7 @@ export const SIXSENSE_DATA = {
         "id": "A-4",
         "name": "반도체 재고지수",
         "source": "KOSIS 광업제조업동향조사 반도체 제조업(C261) 생산자제품 재고지수(원지수, 2020",
-        "time": "2026-12-07",
+        "time": "2026-12-08",
         "weeks": 78,
         "dataSince": "2026-10-05",
         "reason": null,
@@ -3278,14 +3294,14 @@ export const SIXSENSE_DATA = {
         "time": "2026-11-17",
         "weeks": 22,
         "dataSince": "2026-11-16",
-        "reason": "2026-11-17 이후 수집되지 않음",
-        "status": "stale"
+        "reason": "데이터 출처 AWS 계정 종료(무료 플랜 만료, 2026-11-17 이후 수집 불가) — 2026-11-16 주까지 기록만 보존",
+        "status": "invalid"
       },
       {
         "id": "A-6",
         "name": "대만 침공 예측시장",
         "source": "Manifold Markets 'Will China launch a full-scale i",
-        "time": "2026-12-07",
+        "time": "2026-12-08",
         "weeks": 62,
         "dataSince": "2026-11-30",
         "reason": null,
@@ -3295,7 +3311,7 @@ export const SIXSENSE_DATA = {
         "id": "A-7",
         "name": "구리 선물가",
         "source": "Yahoo Finance HG=F (COMEX Copper Futures, LME 대체)",
-        "time": "2026-12-07",
+        "time": "2026-12-08",
         "weeks": 77,
         "dataSince": "2026-11-30",
         "reason": null,
@@ -3327,7 +3343,7 @@ export const SIXSENSE_DATA = {
         "id": "B-3",
         "name": "HN 메모리가격 화제도",
         "source": "Hacker News Algolia ('memory chip price') — Reddit",
-        "time": "2026-12-07",
+        "time": "2026-12-08",
         "weeks": 67,
         "dataSince": "2026-11-23",
         "reason": null,
@@ -3337,7 +3353,7 @@ export const SIXSENSE_DATA = {
         "id": "B-4",
         "name": "지정학 리스크",
         "source": "Caldara & Iacoviello GPR Index (https://www.matteo",
-        "time": "2026-12-07",
+        "time": "2026-12-08",
         "weeks": 78,
         "dataSince": "2026-11-02",
         "reason": null,
@@ -3367,7 +3383,7 @@ export const SIXSENSE_DATA = {
         "id": "B-7",
         "name": "HN 메모리 화제도",
         "source": "Hacker News Algolia API (queries: 4건)",
-        "time": "2026-12-07",
+        "time": "2026-12-08",
         "weeks": 67,
         "dataSince": "2026-11-30",
         "reason": null,

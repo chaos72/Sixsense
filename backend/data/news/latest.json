@@ -1,20 +1,20 @@
 {
-  "collectedAt": "2026-12-07",
+  "collectedAt": "2026-12-08",
   "method": "Gemini LLM 분류",
   "lookbackDays": 30,
-  "rawCount": 787,
+  "rawCount": 111,
   "pool": "NEWS (DRAM/반도체 직접)",
   "news": [
     {
-      "date": "2026-12-04",
-      "title": "DRAM 가격 사상 최고치 경신",
-      "titleEn": "DRAM Prices Hit Record High; Hong Kong Memory Stocks Surge, Samsung Electronics and SK Hynix Rally Together",
-      "source": "BigGo Finance",
-      "score": 0.95,
+      "date": "2026-12-07",
+      "title": "고속 인터커넥트 GPU 임대료 상승",
+      "titleEn": "AI 自我改進衝支出？馬斯克：高速互連 GPU 租價飆",
+      "source": "TechNews",
+      "score": 0.78,
       "tone": "pos",
-      "conf": 95,
+      "conf": 91,
       "hot": true,
-      "summary": "글로벌 DRAM 가격이 사상 최고치를 기록하면서 홍콩 메모리 주가가 급등했고, 삼성전자와 SK하이닉스 주가도 동반 상승했습니다. AI 반도체 붐 속에서 메모리 호황이 본격화되고 있습니다.",
+      "summary": "AI 기술 고도화에 따라 고속 인터커넥트 GPU에 대한 수요가 급증하며 임대 가격이 치솟고 있다. 이는 고성능 서버용 메모리(DRAM, HBM) 수요 강세로 이어진다.",
       "effects": {
         "short": {
           "tone": "pos",
@@ -30,21 +30,21 @@
         }
       },
       "linked": [
-        "A-4 관련",
+        "A-2 관련",
         "B-6 관련"
       ],
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5SZkhoMXNjQUhqWF9kSTJ4RUtTNWxMMkplOU01WHVCY3BXSlBNbzlnaUdpX2FseW9FRTlwdUg1dGh0SDFhT3N2cEJPRDJUbHdZdkRKVTY5SkhESlZBMjVJZWU1d0h0TGl5Z3JILVVuNGYzSFBQcXc?oc=5"
+      "link": "https://technews.tw/2026/12/07/ai-self-improvement-spending-musk-gpu-rental-prices-spike/"
     },
     {
-      "date": "2026-12-04",
-      "title": "삼성전자 수출 2,000억 달러 돌파",
-      "titleEn": "Samsung Electronics wins record $200 bil. export award amid AI memory boom",
-      "source": "The Korea Times",
-      "score": 0.85,
+      "date": "2026-12-07",
+      "title": "旺宏 11월 11월 11월 누적 167% 급증",
+      "titleEn": "旺宏 11 月營收年增達 226.5%，前 11 個月累計營收年增也達 167.5%",
+      "source": "TechNews",
+      "score": 0.72,
       "tone": "pos",
-      "conf": 96,
+      "conf": 90,
       "hot": true,
-      "summary": "AI 메모리 붐에 힘입어 삼성전자가 수출 2,000억 달러를 돌파하며 획기적인 수출 상을 수상했습니다. 한국 반도체 산업의 강력한 성장세를 증명합니다.",
+      "summary": "대만 메모리 반도체 기업 旺宏(Macronix)의 11월 월간 및 누적 매출이 전년 동기 대비 큰 폭으로 증가했다. 이는 전반적인 메모리 반도체 시장의 수요 회복세를 반영하는 지표다.",
       "effects": {
         "short": {
           "tone": "pos",
@@ -61,20 +61,170 @@
       },
       "linked": [
         "A-3 관련",
-        "B-6 관련"
+        "A-4 관련"
       ],
-      "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNT2JtRDJRRmo4ODQxWjZaRFJMaDc0cTFZamlFeldvdVhYMzlXUHdNYTJ0SWNLOGd2bmYzQldiQ2ZycU5VVEdmZzBfZjRzTUdFM00wSVdWMUJDV2dHWUhTaTJvMENGOGYwNjVHdURPZzlUaUdqc3MyMmxvSE1kNUxwTzhPM2ZqbXdxTVBqZkZnS2ZpajRCYmxaX0RmWmg1eFdxSW52QWQtWmtmWlVhTE1Icm40N3RZTWhoLV9RWDU5THdTeHJsbU5yZjNaMG5CZ9IBzgFBVV95cUxNT2JtRDJRRmo4ODQxWjZaRFJMaDc0cTFZamlFeldvdVhYMzlXUHdNYTJ0SWNLOGd2bmYzQldiQ2ZycU5VVEdmZzBfZjRzTUdFM00wSVdWMUJDV2dHWUhTaTJvMENGOGYwNjVHdURPZzlUaUdqc3MyMmxvSE1kNUxwTzhPM2ZqbXdxTVBqZkZnS2ZpajRCYmxaX0RmWmg1eFdxSW52QWQtWmtmWlVhTE1Icm40N3RZTWhoLV9RWDU5THdTeHJsbU5yZjNaMG5CZw?oc=5"
+      "link": "https://finance.technews.tw/2026/12/07/macronixs-november-revenue-surges-226-5-year-on-year/"
     },
     {
-      "date": "2026-11-15",
-      "title": "메모리 3사 가격 담합 소송 기각 거부",
-      "titleEn": "Judge denies motion to dismiss DRAM price-fixing lawsuit against Micron, Samsung, and SK hynix, finds evidence of DRAM collusion plausible after 500% price surge — says chipmakers acted like ‘hawks flying in formation - Tom's Hardware",
-      "source": "RSS",
-      "score": -0.7,
-      "tone": "neg",
-      "conf": 90,
+      "date": "2026-12-07",
+      "title": "Q3 글로벌 반도체 장비 매출 역대 최고",
+      "titleEn": "AI 旺、全球晶片設備銷售額破紀錄；台灣續超韓國",
+      "source": "TechNews",
+      "score": 0.7,
+      "tone": "pos",
+      "conf": 92,
       "hot": true,
-      "summary": "법원이 마이크론, 삼성전자, SK하이닉스를 상대로 한 DRAM 가격 담합 소송의 기각을 거부했습니다. 500% 가격 급등 과정에서 담합 증거가 타당하다고 판단했습니다.",
+      "summary": "AI 수요에 힘입어 3분기 전 세계 반도체 제조 장비 판매액이 사상 최고치를 경신했다. 메모리 및 파운드리 생태계의 설비 투자가 활발함을 보여준다.",
+      "effects": {
+        "short": {
+          "tone": "pos",
+          "text": "단기 분석"
+        },
+        "mid": {
+          "tone": "pos",
+          "text": "중기 분석"
+        },
+        "long": {
+          "tone": "pos",
+          "text": "장기 분석"
+        }
+      },
+      "linked": [
+        "A-2 관련",
+        "A-4 관련"
+      ],
+      "link": "https://technews.tw/2026/12/07/seaj-reports-third-quarter-2026-worldwide-semiconductor-equipment-figures/"
+    },
+    {
+      "date": "2026-12-08",
+      "title": "중국 3D NAND·DRAM 규제 시도",
+      "titleEn": "中國擬出手管制 3D NAND 核心技術，長江存儲 Xtacking 專利恐成韓廠新變數",
+      "source": "TechNews",
+      "score": 0.65,
+      "tone": "neg",
+      "conf": 88,
+      "hot": true,
+      "summary": "중국이 3D NAND와 DRAM 설계 기술을 수출 통제 범위에 포함하는 규제안을 검토 중이다. 이는 한국 메모리 반도체 기업들의 대중국 사업 및 공급망에 새로운 불확실성과 변수로 작용할 전망이다.",
+      "effects": {
+        "short": {
+          "tone": "neg",
+          "text": "단기 분석"
+        },
+        "mid": {
+          "tone": "neg",
+          "text": "중기 분석"
+        },
+        "long": {
+          "tone": "neg",
+          "text": "장기 분석"
+        }
+      },
+      "linked": [
+        "A-1 관련",
+        "A-3 관련"
+      ],
+      "link": "https://technews.tw/2026/12/08/china-plans-to-regulate-core-3d-nand-technology/"
+    },
+    {
+      "date": "2026-12-07",
+      "title": "마제스틱 랩스, 대규모 서버 주문 확보",
+      "titleEn": "挑戰輝達主導地位，AI 新創 Majestic Labs 斬獲逾 6 億美元伺服器訂單",
+      "source": "TechNews",
+      "score": 0.6,
+      "tone": "pos",
+      "conf": 88,
+      "hot": true,
+      "summary": "AI 신참 기업 마제스틱 랩스가 메모리 중심 설계의 제품으로 대규모 서버 주문을 따냈다. 서버용 메모리 시장의 기술적 다양성과 수요 성장을 뒷받침한다.",
+      "effects": {
+        "short": {
+          "tone": "pos",
+          "text": "단기 분석"
+        },
+        "mid": {
+          "tone": "pos",
+          "text": "중기 분석"
+        },
+        "long": {
+          "tone": "pos",
+          "text": "장기 분석"
+        }
+      },
+      "linked": [
+        "A-2 관련",
+        "B-6 관련"
+      ],
+      "link": "https://finance.technews.tw/2026/12/07/majestic-labs-ai-server-orders-nvidia-rival/"
+    },
+    {
+      "date": "2026-12-07",
+      "title": "아스테라랩스, 대만 연구소 및 실험실 확장",
+      "titleEn": "瞄準 AI 記憶體連接架構瓶頸，Astera Labs 擴增台北、新竹實驗室規模",
+      "source": "TechNews",
+      "score": 0.55,
+      "tone": "pos",
+      "conf": 87,
+      "hot": false,
+      "summary": "고속 연결 솔루션 기업 아스테라랩스가 AI 메모리 연결 병목 현상을 해결하기 위해 대만 랩 규모를 대폭 확장한다. AI 서버 및 HBM 생태계 확장에 기여할 것으로 보인다.",
+      "effects": {
+        "short": {
+          "tone": "pos",
+          "text": "단기 분석"
+        },
+        "mid": {
+          "tone": "pos",
+          "text": "중기 분석"
+        },
+        "long": {
+          "tone": "pos",
+          "text": "장기 분석"
+        }
+      },
+      "linked": [
+        "A-1 관련",
+        "B-6 관련"
+      ],
+      "link": "https://technews.tw/2026/12/07/memory-controller/"
+    },
+    {
+      "date": "2026-12-07",
+      "title": "야마무라: 중국 반도체 국산화 가속",
+      "titleEn": "野村：中國半導體國產化加速！2027 年 AI 晶片、HBM 與晶圓設備迎關鍵轉折",
+      "source": "TechNews",
+      "score": -0.5,
+      "tone": "neg",
+      "conf": 84,
+      "hot": false,
+      "summary": "미국의 대중국 제재 강화에 대응해 중국의 반도체 자급자족 노력이 속도를 내고 있다. 2027년 HBM 및 AI 칩 분야에서 중국 내 공급망 변화가 예상된다.",
+      "effects": {
+        "short": {
+          "tone": "neg",
+          "text": "단기 분석"
+        },
+        "mid": {
+          "tone": "neg",
+          "text": "중기 분석"
+        },
+        "long": {
+          "tone": "neg",
+          "text": "장기 분석"
+        }
+      },
+      "linked": [
+        "A-1 관련",
+        "B-4 관련"
+      ],
+      "link": "https://technews.tw/2026/12/07/chinas-semiconductor-localization-accelerates/"
+    },
+    {
+      "date": "2026-12-07",
+      "title": "미국계 증권사, 미국 마크론 다운그레이드",
+      "titleEn": "美光遭降評  傳統 DRAM 占比高恐轉為劣勢",
+      "source": "TechNews",
+      "score": -0.45,
+      "tone": "neg",
+      "conf": 85,
+      "hot": false,
+      "summary": "번스마인이 전통적 DRAM 비중이 높은 마이크론의 투자 등급을 하향 조정했다. AI 중심의 시장 재편 속에서 구형 제품 비중이 높은 기업에 부담이 될 수 있음을 시사한다.",
       "effects": {
         "short": {
           "tone": "neg",
@@ -91,170 +241,20 @@
       },
       "linked": [
         "B-1 관련",
-        "B-3 관련"
+        "B-6 관련"
       ],
-      "link": "https://news.google.com/rss/articles/CBMihANBVV95cUxNWF9LOG43blJKd2xmWmthTnNHZndKUHoxUjJQWlNnbmNDN2xXdGxOcFNoRjRRYUdrZ2hxSl9hWFgtMWMyT3dsbGRuQUhHeXFXcUQ2Y09jazdpTTBEY0NtUHhnVndVMjhzQVB0TXdnLWNmbktGRnR5SlhhZFd1MjlqT3doNUZBSXF5d0JQWV8tZGE2U0M4ZWpZNHhET0V3TDFHMDVkMFlsSlE3NWtyNGU4aWNUb1duM3ZYVjNQbnlITVF3Y1dINmlHc1RfWWZkeTJvWFBTWEZ0UHl1ZjNLQVJodTJGX0hhbDRsMmo2dzJPNzJXTDRTQm1iLUgwSS1IeDMtUUgyOXBvd1hRM0lCWG90WUIwbDA3dFUtTzVuNjdVdW13QlREZElRM2JPVnhueVNjRXBVTVE4WHhjaUVzMTRkNEdPWnJHSGlrNWF0cFh4aW5qZHptbnJGaHNEMUFYMlE3NWNKbkI5bV91UUZFdnVkb1dKanZ5dUNXVms0UWNucjFESWhE?oc=5"
+      "link": "https://finance.technews.tw/2026/12/07/microns-stock-set-to-fall-as-bernstein-warns-its-memory-chip-advantage-could-flip/"
     },
     {
-      "date": "2026-11-30",
-      "title": "2028년 램 가격 하락 전망",
-      "titleEn": "RAM prices could be cut in half in 2028 and even hit \"pre-AI pricing,\" analysts say, but Micron and SK Hynix warn the shortage isn't ending",
-      "source": "Windows Latest",
-      "score": -0.65,
-      "tone": "neg",
-      "conf": 85,
-      "hot": true,
-      "summary": "애널리스트들은 2028년 RAM 가격이 절반으로 떨어져 AI 이전 수준을 회복할 수 있다고 전망했습니다. 다만 마이크론과 SK하이닉스는 현재의 공급 부족이 쉽게 끝나지 않을 것이라고 경고했습니다.",
-      "effects": {
-        "short": {
-          "tone": "neg",
-          "text": "단기 분석"
-        },
-        "mid": {
-          "tone": "neg",
-          "text": "중기 분석"
-        },
-        "long": {
-          "tone": "neg",
-          "text": "장기 분석"
-        }
-      },
-      "linked": [
-        "A-4 관련",
-        "B-1 관련"
-      ],
-      "link": "https://news.google.com/rss/articles/CBMihwJBVV95cUxNTmdiQmVsS2dlS2drWWN1VG5FbG9wdmVVUUk5YnV5Y2ZfUzN5c0xBQkFwWXZQYS1yQkpXUEN2MTJ6Z0VTcG5DUXZHN2ZsT2FiR0pZOFNEQ0h4Qm5OaFE2eU9mWHpveDVkVWZCNHQwWE9mcF9JdmpHRFdtbi0weWFDSGF6M1MzQVNmMFoyOGtuYXpQMHVnd3NHUHIza1NmM3I0amNmMGhFQ3FzandmQWpFb3Z2aU5iM1NDRTVNeGxySUR6OTJoR2JhR25rQm52Y1FncWRfTlJuYm1jb1pHSWw5ZFQ0MmhQSU9mNzNrejA5djJJX1RXQUx6d3E0LVpVcmgyc21oYkVGQQ?oc=5"
-    },
-    {
-      "date": "2026-11-19",
-      "title": "JEDEC, 차세대 DDR6 표준 프리뷰",
-      "titleEn": "DDR6 RAM shrinks by 44% while delivering 4 times more bandwidth than DDR5 — JEDEC previews 12.8 GT/s modules with up to 1 terabyte of capacity per slot - Tom's Hardware",
-      "source": "RSS",
-      "score": 0.6,
-      "tone": "pos",
-      "conf": 92,
-      "hot": true,
-      "summary": "JEDEC이 공개한 DDR6 RAM은 DDR5 대비 크기가 44% 작아지고 4배 높은 대역폭을 제공하며 슬롯당 최대 1테라바이트 용량을 지원합니다.",
-      "effects": {
-        "short": {
-          "tone": "pos",
-          "text": "단기 분석"
-        },
-        "mid": {
-          "tone": "pos",
-          "text": "중기 분석"
-        },
-        "long": {
-          "tone": "pos",
-          "text": "장기 분석"
-        }
-      },
-      "linked": [
-        "B-6 관련",
-        "B-7 관련"
-      ],
-      "link": "https://news.google.com/rss/articles/CBMipAJBVV95cUxNMUhESkYzNkhjTXFsbTNtTi1ESjVRTlpIYzRiRTl3Y3JSeXUxNjRoYnp3cHNucldtUFB1bVNLTW9yRTFWVEhTMW5BTXgwRmpRMS1zUzNTYm42NG9jYWhNVVRvTEFrZ3VBd3VnMXZGVmpzaUNxMU9wZExfdHptRWExa2t1aVlsQ2lPTkRMcC1SZE1ORnd6OHBJRTRPb3ZXbVd4VGE2ck1jSW1ieG9rU01uRjB3clo4cmRSaURadUw2bExOVzBsSTJ3VVUxQllGek5ObTNod2JZa0RtZThxNmFxYTlTVld1bXNMQTJhYzRiMnBxUHdQLVBIdWNyZGVBQXNBMkhjeGVxWDFrUFVSbVduNUNRd1BucnJTYTRWcDJ1UkI1ZGli?oc=5"
-    },
-    {
-      "date": "2026-11-28",
-      "title": "트렌드포스 메모리 부족 조기 해소",
-      "titleEn": "Memory shortage could ease years earlier than RAM makers claim — TrendForce says RAM pricing will stabilize in 2027 and drop in 2028 - Tom's Hardware",
-      "source": "RSS",
-      "score": -0.55,
-      "tone": "neu",
-      "conf": 80,
-      "hot": false,
-      "summary": "트렌드포스는 메모리 공급 부족 현상이 제조사들의 주장보다 이른 2027년에 안정화되고 2028년부터 하락세로 돌아설 것이라고 전망했습니다.",
-      "effects": {
-        "short": {
-          "tone": "neu",
-          "text": "단기 분석"
-        },
-        "mid": {
-          "tone": "neu",
-          "text": "중기 분석"
-        },
-        "long": {
-          "tone": "neu",
-          "text": "장기 분석"
-        }
-      },
-      "linked": [
-        "A-4 관련",
-        "B-5 관련"
-      ],
-      "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxOSlFCTm5rWnR4TkJFMzdfQVBab0xmMlhnY2ZmZnhKYk1rZXNRTDhwc1pxZE9qa3VpelRGTzk5Q2EyVjdDQTFYOHRFOGN6aGxibUpyZFA0d0hKUFFHVkNOV01pWWtwYVk0UWV3dW1EN2FyR3RHRVplWDNsdS1ydTVZZ3VSRzlKQWxIaTVoZjR3LTNiMmtOXzY4Z2pHRWw0UzZxb2hzTFZudGNoT2xQSjdqR2k1U2NXRTVHOUZEUzNIbUF3b3JvbjlPaExYeVdBYTMxNXdWOUJCeWYtZGVPSzRXaVVodVk3QWNjZnVCOGdNN1JpLXFpMnBiemxnNUhtaDhUUVpNbHZiZ2dkdw?oc=5"
-    },
-    {
-      "date": "2026-11-18",
-      "title": "소비자용 낸드 스팟 가격 급락",
-      "titleEn": "SSDs, laptops, and phones may get cheaper as consumer NAND spot pricing drops 20% — Bank of America expects contract price drops, report cites oversupply in consumer market amid declining demand and growing Chinese competition - Tom's Hardware",
-      "source": "RSS",
-      "score": -0.5,
-      "tone": "neg",
-      "conf": 88,
-      "hot": false,
-      "summary": "소비자용 NAND 스팟 가격이 20% 하락하면서 SSD, 노트북, 스마트폰 가격이 저렴해질 전망입니다. 수요 둔화와 중국 경쟁 심화로 공급 과잉 조짐이 나타나고 있습니다.",
-      "effects": {
-        "short": {
-          "tone": "neg",
-          "text": "단기 분석"
-        },
-        "mid": {
-          "tone": "neg",
-          "text": "중기 분석"
-        },
-        "long": {
-          "tone": "neg",
-          "text": "장기 분석"
-        }
-      },
-      "linked": [
-        "A-4 관련",
-        "A-5 관련"
-      ],
-      "link": "https://news.google.com/rss/articles/CBMijANBVV95cUxNcWM3Q2ItVldHOGlxdGFsanlVbHNqMEIzX2xmQ0hfQ19lT0RXcmNCSjQ0TS1qdTNoUWJYVUJfTUIzd2s4dVgtWUxjTWlUZnJ0TlBXM19ab3VWZ0RRdVJaRURJM01MVXN3aE54UmJLanFOWHgwV0FCMHNhbGRCR1RDVThPOFd4dmxrWW44X2c5bWxNeEZpZHlQYTRYcVlzTjVHUGNxZS16Z2dqSjBITmtCMEgzYU5TelRPM1Z1ZzRGdTBRbmlHSGVUZFU1cWo5azlaZnVxV2JPYXE4bXo0YUZKdGVVMHpmbHNxOUNSUVVpN3ZpenBtNDYyMDc5SGk0R3hRQ1RsMGt6Qk9WRE1ZUHRLY3B0NlhnakkzVkpYaHpHdjE3NkVPS0hZUExIZ2hvWE5OajlINFBDX1pPSndkdXVjNUxXVG9mWkpRYVhiMmxabXE5djRJX1Y5eWFVeGIxRHF1ejhfV04yU0FFdzYtbS1YZWpuV1c2cHFxTTdmV1lZUDFuSkVQc3Jhd0NfN3c?oc=5"
-    },
-    {
-      "date": "2026-11-26",
-      "title": "ASML CEO, 전면적 반도체 수출 금지 경고",
-      "titleEn": "ASML CEO Warns Total Chip Export Ban Will Backfire And Push China To Triple Down On Domestic Rivals, “Don’t Completely Frustrate A Country”",
-      "source": "Wccftech",
-      "score": -0.45,
-      "tone": "neg",
-      "conf": 82,
-      "hot": false,
-      "summary": "ASML CEO는 전면적인 칩 수출 금지가 역효과를 낳아 중국이 자국 경쟁사들을 삼중으로 지원하게 만들 것이라고 경고했습니다.",
-      "effects": {
-        "short": {
-          "tone": "neg",
-          "text": "단기 분석"
-        },
-        "mid": {
-          "tone": "neg",
-          "text": "중기 분석"
-        },
-        "long": {
-          "tone": "neg",
-          "text": "장기 분석"
-        }
-      },
-      "linked": [
-        "A-1 관련",
-        "A-6 관련"
-      ],
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPcXpmNmkzVmgxekkxUVZWRjhkOERVYmVLTE44RktvSDN4RU8tOFhHRXgyYXNuUDM4WTFHeE1DN1hldnp3SlVTQXpSOEtXcGNHb3AzVUh1c0J6bWJFVkJsMGZvWGxYNWZVRkhGeXA2M3U0RmNPaEg3b3J6czY4UnJHU2VsbUJmdy15ZFZMeHhsLTRZYTQ4QlZrcjAzN3BKa2Rz0gGmAUFVX3lxTFBSY2dKX1ZjTWUxWkRMNTYzSy1xNnJrLWRCSlBvX2FJMzAxY3FxWHVFRVFsMVhXUzJWY1JHY2lhY0w0RDVxOUpGRU9EbXpCTm45RjhpSHJFZzk4QzFIaXRCU3NWNkd6MThSZm1OSjhvNDN5bzRxSzhQUUF1TDlyRlFXcjIyVTlPYjhxUGZuSUNpSklFWXVOZlhna196ZTM0dXZzSnZnQkE?oc=5"
-    },
-    {
-      "date": "2026-12-02",
-      "title": "AMD, 고가 RAM이 서버 메모리 확보에 기여",
-      "titleEn": "AMD CTO says high RAM prices ‘will free up more memory for servers’ as desktop PC market declines — warns of decline across its ‘entire set of SKUs’ due to memory shortage - Tom's Hardware",
-      "source": "RSS",
+      "date": "2026-12-07",
+      "title": "키오시아, 대규모 자사주 매입 및 미국 상장",
+      "titleEn": "鎧俠祭出最高 2.2 兆日圓庫藏股回購，同步啟動赴美上市計畫",
+      "source": "TechNews",
       "score": 0.4,
       "tone": "neu",
-      "conf": 75,
+      "conf": 86,
       "hot": false,
-      "summary": "데스크톱 PC 시장이 위축되는 가운데 AMD CTO는 높은 RAM 가격이 오히려 서버용 메모리 자원을 더 많이 확보해 줄 것이라고 언급했습니다.",
+      "summary": "일본 메모리 반도체 기업 키오시아가 대규모 자사주 매입과 함께 미국 증시 상장 절차에 돌입했다. 글로벌 메모리 산업의 투자 및 자본 유동성에 영향을 미칠 것이다.",
       "effects": {
         "short": {
           "tone": "neu",
@@ -266,44 +266,44 @@
         },
         "long": {
           "tone": "neu",
+          "text": "장기 분석"
+        }
+      },
+      "linked": [
+        "B-1 관련",
+        "B-5 관련"
+      ],
+      "link": "https://technews.tw/2026/12/07/kioxia-shares-surge-and-buyback/"
+    },
+    {
+      "date": "2026-12-07",
+      "title": "일부 AI GPU 임대 가격 급락",
+      "titleEn": "AI 算力需求降溫？輝達 GPU 租賃價格重挫四成，Neocloud 擴張面臨考驗",
+      "source": "TechNews",
+      "score": -0.35,
+      "tone": "neg",
+      "conf": 80,
+      "hot": false,
+      "summary": "일부 외신 보도에 따르면 AI 서버 렌트 가격이 일시적으로 조정을 받으며 네오클라우드 확장이 시험대에 올랐다. 단기적인 서버용 DRAM 수요에 혼조세를 줄 수 있다.",
+      "effects": {
+        "short": {
+          "tone": "neg",
+          "text": "단기 분석"
+        },
+        "mid": {
+          "tone": "neg",
+          "text": "중기 분석"
+        },
+        "long": {
+          "tone": "neg",
           "text": "장기 분석"
         }
       },
       "linked": [
         "A-2 관련",
-        "B-6 관련"
+        "B-1 관련"
       ],
-      "link": "https://news.google.com/rss/articles/CBMitwJBVV95cUxNUkM4ZVlEXzdoMFJaaG94QWphUkZKaDQzWlBPeW5RT3dnTng1S2E5ZDhfb1dLZmJMVDF0YVNQYkYxeGNLQlNjZlAxQUFCbjB3Zm1FX1Qtd1pDOW1QdUJGV0s1NWI3THk4V1h6NDY4NkJLeTM2V2I1ZDVvQmt0d29qUHF2cUs1dWhvU2hmOHNHZTZNSUJlZFFzeTdWWE95bkpsZEhQWTVTTFRqdVNxVXZCenFQUnBZa2VHVk5TREdob21TWU1CWldkUk82eWhDMVVSQ2xSckVtdjdxQ0lsUWU2UTJaUTFZQ29PSWFSaE8zc25fRGRJek9UekdVdGN0bmczQVVTSmh0RjY2YmlhMWJ4dXpNNU4tbjZWbTNKQkZrRVFCbnZfNXpXUVlmQVdLT3lBTUpzRDJvaw?oc=5"
-    },
-    {
-      "date": "2026-11-24",
-      "title": "중국, 대미 핵심광물 수출 면제 연장",
-      "titleEn": "China Extends Waiver on Gallium, Germanium, Antimony Export Bans to U.S. Through Jan. 27",
-      "source": "BigGo Finance",
-      "score": 0.35,
-      "tone": "neu",
-      "conf": 78,
-      "hot": false,
-      "summary": "중국이 갈륨, 게르마늄, 안티몬의 대미 수출 금지 조치 면제 기한을 내년 1월 27일까지 연장했습니다. 반도체 원료 공급망의 불확실성이 일부 완화되었습니다.",
-      "effects": {
-        "short": {
-          "tone": "neu",
-          "text": "단기 분석"
-        },
-        "mid": {
-          "tone": "neu",
-          "text": "중기 분석"
-        },
-        "long": {
-          "tone": "neu",
-          "text": "장기 분석"
-        }
-      },
-      "linked": [
-        "A-1 관련",
-        "A-7 관련"
-      ],
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5fbzRCenlfRnhNUkcxdkRUa3JEYzVhMTBmZ1E5YWRDaGJkdjk3Wm84OVBzUC1tRjRKMkNjVmtnb3VXRTQtX3R2MnZtWF9WQlNYajZFMC1tOGE3TkI3MWZuT29FX290eHQ2ZlU3aldaRG55bmNHelE?oc=5"
+      "link": "https://technews.tw/2026/12/07/demand-for-ai-computing-power-cools-down/"
     }
   ]
 }
