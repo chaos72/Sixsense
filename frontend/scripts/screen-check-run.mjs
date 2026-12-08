@@ -1,4 +1,4 @@
-// 화면 40개 자동 검사 실행기 (v2.6.1 재발 방지 장치 3) — 사람 없이 돌아간다.
+// 화면 약 40개(뉴스·이벤트 수에 따라 37~42개) 자동 검사 실행기 (v2.6.1 재발 방지 장치 3) — 사람 없이 돌아간다.
 // 개발 서버를 띄우고 headless 브라우저에서 scripts/screen-check.js 를 그대로 실행한다(시간 제한 없이 한 번에).
 // 사용: (frontend 폴더에서) node scripts/screen-check-run.mjs     → 통과 0, 실패 1
 import { spawn } from 'node:child_process'
