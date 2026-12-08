@@ -103,7 +103,7 @@ def write_signal(sid: str, data: list[dict], source: str, mode: str = "real",
 # 가계부처럼: 지난 주 칸은 마감, 진행 중인 주 칸만 계속 적는다.
 # Yahoo·FRED·공식 통계는 기관의 수정 발표를 반영해야 하므로 대상이 아니다.
 # ──────────────────────────────────────────────────────────────────────────────
-FREEZE_SIGNALS = {"A-5", "A-6", "B-1", "B-2", "B-3", "B-5", "B-6", "B-7"}
+FREEZE_SIGNALS = {"A-6", "B-1", "B-2", "B-3", "B-5", "B-6", "B-7"}   # (A-5 는 v3.1 에서 제외 — 수집기 없음)
 
 
 def _last_completed_week() -> str:

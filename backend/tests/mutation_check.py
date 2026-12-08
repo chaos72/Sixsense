@@ -80,6 +80,8 @@ MUTATIONS = [
     ("v3.0.2 옛 허위 출처 데이터 검사 제거", "screen-check.js",
      ".flatMap((s) => window.FAKE_SOURCES.filter((n) => String(s.source || '').includes(n))",
      ".flatMap((s) => [].filter((n) => String(s.source || '').includes(n))"),
+    ("v3.1 A-5 제외 해제 (닫힌 AWS 계정의 멈춘 값이 화면·검증에 다시 섞임)", "build_frontend_data.py",
+     '    "A-5": "데이터 출처 AWS 계정 종료', '    "A-5-off": "데이터 출처 AWS 계정 종료'),
     ("v2.3.1 신선도: 기준금리도 같은 값 검사", "build_frontend_data.py",
      "    if sid in NO_FROZEN_CHECK:\n        return None\n", ""),
 ]

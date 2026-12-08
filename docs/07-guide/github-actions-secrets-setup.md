@@ -29,9 +29,8 @@ GitHub의 **Secrets(암호화 금고)** 에 딱 한 번 등록해야 합니다. 
 | 5 | `KCS_API_KEY` | A-3 관세청 수출 | `.env` 동일 이름 값 |
 | 6 | `KOSIS_API_KEY` | A-4 재고/출하 지수 | `.env` 동일 이름 값 |
 | 7 | `KOSIS_FULL_URL` | A-4 재고/출하 지수 | `.env` 동일 이름 값 |
-| 8 | `AWS_ACCESS_KEY_ID` | **A-5 AWS Spot(최중요)** | `.env` 동일 이름 값 |
-| 9 | `AWS_SECRET_ACCESS_KEY` | **A-5 AWS Spot(최중요)** | `.env` 동일 이름 값 |
-| 10 | `AWS_REGION` | A-5 AWS Spot | `.env` 동일 이름 값 (예: `us-east-1`) |
+
+> (v3.1, 2026-12-08) 예전 8~10번 `AWS_ACCESS_KEY_ID`·`AWS_SECRET_ACCESS_KEY`·`AWS_REGION` 은 A-5 제외로 **더 이상 쓰지 않음** — 등록하지 않아도 되고, 이미 있으면 삭제해도 된다.
 
 > 참고: B-2(대만 뉴스 감성)는 구글클라우드 인증이 복잡하고 화면에서 이미 제거된 신호라
 > 공용 주방에서는 건너뜁니다(기존 값 유지). 나머지 신호는 정상 갱신됩니다.
