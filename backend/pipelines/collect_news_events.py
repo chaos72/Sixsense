@@ -484,10 +484,12 @@ def fetch_entries(rss_urls: list[str] | None = None) -> list[dict]:
             print(f"  ⚠️  피드 시간 예산 {FEED_BUDGET}초 초과로 남은 {len(rss_urls) - n}개 건너뜀")
             break
         try:
-            f = feeds.get_feed(url)          # 대기 시간 제한 있음 (v2.6.3)
+            f = feeds.get_feed(url, deadline=started + FEED_BUDGET)   # 대기 시간 제한·예산 안에서만 재시도
             status = f.get("status") or 200
-            if status >= 400:
-                rejected[status] = rejected.get(status, 0) + 1
+            broken = f.get("bozo") and not f.entries     # 정상 응답이지만 내용이 깨진 경우(차단 안내 페이지 등) — 신호 쪽 판정과 같게
+            if status >= 400 or broken:
+                key = status if status >= 400 else "읽기 실패"
+                rejected[key] = rejected.get(key, 0) + 1
                 time.sleep(feeds.pause_for(url, 0.15))
                 continue
             for e in f.entries:
@@ -529,7 +531,7 @@ def fetch_entries(rss_urls: list[str] | None = None) -> list[dict]:
         time.sleep(feeds.pause_for(url, 0.15))   # 구글 뉴스끼리는 간격 (v3.2)
 
     if rejected:
-        detail = ", ".join(f"{k}×{v}" for k, v in sorted(rejected.items(), key=lambda kv: -kv[1]))
+        detail = ", ".join(f"{k}×{v}" for k, v in sorted(rejected.items(), key=lambda kv: (-kv[1], str(kv[0]))))
         print(f"  ⚠️  피드 {len(rss_urls)}개 중 거부·실패 {sum(rejected.values())}개: {detail}")
     else:
         print(f"  ✅ 피드 {len(rss_urls)}개 모두 받음")

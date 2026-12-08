@@ -37,6 +37,8 @@ window.screenCheck = async (from = 0, to = Infinity) => {
   (D.events || []).forEach((_, i) => urls.push(`?screen=S-001&modal=S-011&eventIdx=${i}`));
   // v3.2 — 데이터가 오래되면 뜨는 경고 띠: 날짜를 생성 후 20일로 바꾼 화면(개발 서버 전용 ?now=)에서는 보여야 한다
   const staleNow = new Date(Date.parse(D.meta.updatedAt) + 20 * 86400000).toISOString().slice(0, 10);
+  // 나머지 화면은 '생성 다음 날'로 고정 — 실제 오늘 날짜(데이터가 묵었는지)에 따라 검사 결과가 바뀌지 않게 (v3.2 검토 반영)
+  const freshNow = new Date(Date.parse(D.meta.updatedAt) + 86400000).toISOString();
   urls.push(`?screen=S-001&now=${staleNow}`, `?screen=S-012&now=${staleNow}`);
   // 과거에 화면에 있었던 가짜·허위 표시 — 다시 나타나면 안 됨
   const forbidden = ['현재 계약가', 'DDR5 8Gb', '/ GB', '/GB', 'CLAUDE', 'Claude', '신뢰 81', '신뢰 74', '예측가', 'HITL',
@@ -55,7 +57,7 @@ window.screenCheck = async (from = 0, to = Infinity) => {
       f.style.cssText = `position:fixed;left:-5000px;width:${w}px;height:860px`;
       document.body.appendChild(f);
       const errs = [];
-      await new Promise((r) => { f.onload = r; f.src = '/' + q; });
+      await new Promise((r) => { f.onload = r; f.src = '/' + (q.includes('now=') ? q : `${q}&now=${freshNow}`); });
       const oe = f.contentWindow.console.error;
       f.contentWindow.console.error = (...a) => { errs.push(a.map(String).join(' ').slice(0, 100)); oe.apply(f.contentWindow.console, a); };
       await new Promise((r) => setTimeout(r, 700));

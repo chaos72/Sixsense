@@ -41,7 +41,7 @@ coverage/
 *.bak~
 
 # Python (Phase 5 backend)
-.venv/
+.venv*/
 __pycache__/
 *.pyc
 *.pyo

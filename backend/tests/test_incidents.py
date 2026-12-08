@@ -60,7 +60,7 @@ def test_v25_실패한_주는_다음_실행에서_채워지고_그_뒤엔_고정
 def test_v25_전부_마감되면_Gemini를_부르지_않음(ac, write_signal_file, monkeypatch):
     write_signal_file("B-6", _rows([("2026-09-14", 0.5)]), finalThrough="2026-12-28")
     entry = {"published_parsed": time.struct_time((2026, 9, 15, 0, 0, 0, 1, 258, 0)), "title": "HBM demand", "summary": ""}
-    monkeypatch.setattr(ac.feeds, "get_feed", lambda url: _feed([entry]))
+    monkeypatch.setattr(ac.feeds, "get_feed", lambda url, **k: _feed([entry]))
     monkeypatch.setattr(ac.time, "sleep", lambda s: None)
     monkeypatch.setattr(ac, "START_D", date(2026, 1, 1))
     calls = []
@@ -72,7 +72,7 @@ def test_v25_전부_마감되면_Gemini를_부르지_않음(ac, write_signal_fil
 def test_v232_Gemini가_전부_실패하면_키워드로_채우지_않고_파일_유지(ac, write_signal_file, monkeypatch):
     before = write_signal_file("B-6", _rows([("2026-09-14", 0.5)]), finalThrough="2026-09-07")
     entry = {"published_parsed": time.struct_time((2026, 9, 15, 0, 0, 0, 1, 258, 0)), "title": "HBM growth surge", "summary": ""}
-    monkeypatch.setattr(ac.feeds, "get_feed", lambda url: _feed([entry]))
+    monkeypatch.setattr(ac.feeds, "get_feed", lambda url, **k: _feed([entry]))
     monkeypatch.setattr(ac.time, "sleep", lambda s: None)
     monkeypatch.setattr(ac, "START_D", date(2026, 1, 1))
 
@@ -414,7 +414,7 @@ def test_v262_B2_피드_하나라도_연결_실패면_저장하지_않고_기존
     old = write_signal_file("B-2", _rows([("2026-09-14", 0.1)]), finalThrough="2026-09-07")
     urls = []
 
-    def flaky(url):
+    def flaky(url, **k):
         urls.append(url)
         return _feed([], status=None) if len(urls) == 3 else _feed([_news_entry()])   # 3번째 피드만 연결 실패
     monkeypatch.setattr(ac.feeds, "get_feed", flaky)
@@ -426,7 +426,7 @@ def test_v262_B2_피드_하나라도_연결_실패면_저장하지_않고_기존
 
 
 def test_v262_B2_경고_표시만_있고_기사가_있는_피드는_정상(ac, monkeypatch):
-    monkeypatch.setattr(ac.feeds, "get_feed", lambda url: _feed([_news_entry()], bozo=True))   # Digitimes 실측과 같은 모양
+    monkeypatch.setattr(ac.feeds, "get_feed", lambda url, **k: _feed([_news_entry()], bozo=True))   # Digitimes 실측과 같은 모양
     monkeypatch.setattr(ac.time, "sleep", lambda s: None)
     monkeypatch.setattr(ac, "START_D", date(2026, 1, 1))
     assert ac.run_one("B-2")["status"] == "ok"
@@ -436,7 +436,7 @@ def test_v262_B6_공통_수집기도_피드_하나라도_실패면_전체_실패
     old = write_signal_file("B-6", _rows([("2026-09-14", 0.5)]), finalThrough="2026-09-07")
     urls = []
 
-    def flaky(url):
+    def flaky(url, **k):
         urls.append(url)
         return _feed([], status=500) if len(urls) == 2 else _feed([_news_entry()])
     monkeypatch.setattr(ac.feeds, "get_feed", flaky)
@@ -547,7 +547,7 @@ def test_v263_상대_주소_링크는_최종_주소_기준으로_풀림():
 def test_v263_신호_피드는_첫_실패에서_바로_멈춤(ac, monkeypatch):
     calls = []
 
-    def fake(url):
+    def fake(url, **k):
         calls.append(url)
         if len(calls) == 2:
             raise requests.exceptions.ReadTimeout("모의 시간 초과")
@@ -564,7 +564,7 @@ def test_v263_뉴스_목록은_시간_예산을_넘으면_남은_피드를_건�
     today = date.today()
     clock = {"t": 0.0}
 
-    def fake(url):
+    def fake(url, **k):
         clock["t"] += 200.0                                 # 피드 하나에 200초 걸린 것으로
         return _feed([{"published_parsed": time.struct_time((today.year, today.month, today.day, 0, 0, 0, 0, 1, 0)),
                        "title": f"Samsung HBM memory {url[-1]} - Reuters", "summary": "", "link": "https://x"}])
@@ -585,7 +585,7 @@ def test_v263_B2_피드_시간_초과면_저장하지_않고_기존_값_유지(a
     old = write_signal_file("B-2", _rows([("2026-09-14", 0.1)]), finalThrough="2026-09-07")
     urls = []
 
-    def slow(url):
+    def slow(url, **k):
         urls.append(url)
         if len(urls) == 2:
             raise requests.exceptions.ReadTimeout("모의 시간 초과")
@@ -604,7 +604,7 @@ def test_v263_뉴스_목록은_피드_하나가_시간_초과돼도_나머지를
     good = {"published_parsed": time.struct_time((today.year, today.month, today.day, 0, 0, 0, 0, 1, 0)),
             "title": "Samsung HBM memory supply - Reuters", "summary": "", "link": "https://x"}
 
-    def fake(url):
+    def fake(url, **k):
         if "slow" in url:
             raise requests.exceptions.ReadTimeout("모의 시간 초과")
         return _feed([good])
@@ -617,7 +617,7 @@ def test_v263_뉴스_목록은_피드_하나가_시간_초과돼도_나머지를
 def test_v263_신호_피드는_느리지만_성공해도_시간_예산을_넘으면_전체_실패(ac, monkeypatch):
     clock = {"t": 0.0}
 
-    def slow_ok(url):
+    def slow_ok(url, **k):
         clock["t"] += 59.0                                  # 제한(60초) 직전까지 걸리지만 성공하는 피드
         return _feed([_news_entry()])
     monkeypatch.setattr(ac.feeds, "get_feed", slow_ok)
@@ -768,7 +768,7 @@ def _resp(status, headers=None, entries=None):
 def test_v32_요청_과다_거부면_잠깐_기다렸다_한_번_다시_시도(monkeypatch):
     import feeds
     seq, waits = [_resp(429), _resp(200, entries=[_news_entry()])], []
-    monkeypatch.setattr(feeds, "_get_once", lambda url: seq.pop(0))
+    monkeypatch.setattr(feeds, "_get_once", lambda url, **k: seq.pop(0))
     monkeypatch.setattr(feeds.time, "sleep", lambda s: waits.append(s))
     f = feeds.get_feed("https://news.google.com/rss/search?q=x")
     assert f.get("status") == 200 and waits == [feeds.RETRY_WAIT_DEFAULT] and not seq
@@ -777,7 +777,7 @@ def test_v32_요청_과다_거부면_잠깐_기다렸다_한_번_다시_시도(m
 def test_v32_서버가_알려준_대기_시간도_상한을_넘지_않음(monkeypatch):
     import feeds
     seq, waits = [_resp(503, {"retry-after": "600"}), _resp(503)], []
-    monkeypatch.setattr(feeds, "_get_once", lambda url: seq.pop(0))
+    monkeypatch.setattr(feeds, "_get_once", lambda url, **k: seq.pop(0))
     monkeypatch.setattr(feeds.time, "sleep", lambda s: waits.append(s))
     f = feeds.get_feed("https://example.com/feed")
     assert f.get("status") == 503 and waits == [feeds.RETRY_WAIT_MAX]      # 다시 시도는 1번뿐, 그래도 거부면 그대로 돌려줌
@@ -790,7 +790,7 @@ def test_v32_구글_뉴스끼리는_요청_간격을_둔다():
 
 
 def test_v32_신호_피드_실패_문구는_이유가_먼저(ac, monkeypatch):
-    monkeypatch.setattr(ac.feeds, "get_feed", lambda url: _feed([], status=429))
+    monkeypatch.setattr(ac.feeds, "get_feed", lambda url, **k: _feed([], status=429))
     monkeypatch.setattr(ac.time, "sleep", lambda s: None)
     with pytest.raises(requests.exceptions.ConnectionError) as e:
         ac._fetch_feeds(["https://news.google.com/rss/search?q=" + "x" * 80], "B-2", pause=0)
@@ -803,7 +803,7 @@ def test_v32_뉴스_목록은_거부된_피드를_응답_코드별로_기록(mon
     today = date.today()
     ok = {"published_parsed": time.struct_time((today.year, today.month, today.day, 0, 0, 0, 0, 1, 0)),
           "title": "Samsung HBM memory supply - Reuters", "summary": "", "link": "https://x"}
-    monkeypatch.setattr(cne.feeds, "get_feed", lambda url: _feed([], status=429) if "bad" in url else _feed([ok]))
+    monkeypatch.setattr(cne.feeds, "get_feed", lambda url, **k: _feed([], status=429) if "bad" in url else _feed([ok]))
     monkeypatch.setattr(cne.time, "sleep", lambda s: None)
     got = cne.fetch_entries(["https://bad.example/1", "https://bad.example/2", "https://ok.example/1"])
     out = capsys.readouterr().out
@@ -811,7 +811,9 @@ def test_v32_뉴스_목록은_거부된_피드를_응답_코드별로_기록(mon
 
 
 # ───────────── v3.2 · 정기 실행이 2주 연속 실패했는데 아무도 몰랐음 (2026-11-24·12-01) → 화면에 "N일째 갱신 안 됨" 경고 ─────────────
-_STALENESS = Path(__file__).resolve().parents[2] / "frontend" / "src" / "utils" / "staleness.js"
+# 돌연변이 시험이 옛 버그를 되살린 복사본 경로를 SIXSENSE_STALENESS 로 넘긴다
+_STALENESS = Path(os.environ.get("SIXSENSE_STALENESS")
+                  or Path(__file__).resolve().parents[2] / "frontend" / "src" / "utils" / "staleness.js")
 
 
 def _stale_info(updated_at, now_iso):
@@ -824,8 +826,10 @@ def _stale_info(updated_at, now_iso):
     return json.loads(out.stdout)
 
 
-def test_v32_갱신_후_7일은_경고_없음_9일이면_경고():
+def test_v32_갱신_후_8일까지는_경고_없음_8일이_지나면_경고():
     assert _stale_info("2026-12-08T01:01:00Z", "2026-12-15T01:00:00Z") == {"stale": False, "days": 6}
+    assert _stale_info("2026-12-08T01:01:00Z", "2026-12-16T01:00:00Z") == {"stale": False, "days": 7}   # 8일 직전
+    assert _stale_info("2026-12-08T01:01:00Z", "2026-12-16T02:00:00Z") == {"stale": True, "days": 8}    # 8일 + 1시간
     assert _stale_info("2026-12-08T01:01:00Z", "2026-12-17T02:00:00Z") == {"stale": True, "days": 9}
 
 
@@ -836,3 +840,32 @@ def test_v32_생성_시각이_없으면_경고():
 def test_v32_화면_데이터에_기계용_생성_시각이_있음():
     from data_checks import check_frontend_data
     assert not [p for p in check_frontend_data() if "updatedAt" in p], check_frontend_data()
+
+
+def test_v32_대기_시간을_날짜_형식으로_알려줘도_해석(monkeypatch):
+    import feeds
+    from email.utils import format_datetime
+    from datetime import timedelta as _td
+    now = datetime(2026, 12, 8, 2, 0, 0, tzinfo=timezone.utc)
+    monkeypatch.setattr(feeds, "_utcnow", lambda: now)
+    assert feeds._retry_wait({"headers": {"retry-after": format_datetime(now + _td(seconds=7), usegmt=True)}}) == 7
+    assert feeds._retry_wait({"headers": {"retry-after": format_datetime(now + _td(hours=1), usegmt=True)}}) == feeds.RETRY_WAIT_MAX
+    assert feeds._retry_wait({"headers": {"retry-after": "아무말"}}) == feeds.RETRY_WAIT_DEFAULT
+
+
+def test_v32_남은_시간_예산이_모자라면_다시_시도하지_않음(monkeypatch):
+    import feeds
+    seq, waits = [_resp(429), _resp(200)], []
+    monkeypatch.setattr(feeds, "_get_once", lambda url, **k: seq.pop(0))
+    monkeypatch.setattr(feeds.time, "sleep", lambda s: waits.append(s))
+    monkeypatch.setattr(feeds.time, "monotonic", lambda: 1000.0)
+    f = feeds.get_feed("https://news.google.com/rss/search?q=x", deadline=1000.0 + 30)   # 대기 20초 + 받기 60초 > 30초
+    assert f.get("status") == 429 and waits == [] and len(seq) == 1
+
+
+def test_v32_뉴스_목록은_내용이_깨진_정상_응답도_실패로_셈(monkeypatch, capsys):
+    import collect_news_events as cne
+    monkeypatch.setattr(cne.feeds, "get_feed", lambda url, **k: _feed([], status=200, bozo=True))
+    monkeypatch.setattr(cne.time, "sleep", lambda s: None)
+    cne.fetch_entries(["https://x.example/1"])
+    assert "읽기 실패×1" in capsys.readouterr().out

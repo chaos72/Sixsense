@@ -577,7 +577,7 @@ def _fetch_feeds(urls: list[str], label: str, pause: float) -> list:
             raise requests.exceptions.ConnectionError(
                 f"{label} 피드 받기 시간 예산 {SIGNAL_FEED_BUDGET}초 초과({i - 1}/{len(urls)}개에서) — 기존 값 유지")
         try:
-            f = feeds.get_feed(url)          # 대기 시간 제한 있음 (v2.6.3)
+            f = feeds.get_feed(url, deadline=started + SIGNAL_FEED_BUDGET)   # 대기 시간 제한·예산 안에서만 재시도
             why = _feed_failed(f)
         except Exception as e:
             why = f"{type(e).__name__}: {str(e)[:40]}"

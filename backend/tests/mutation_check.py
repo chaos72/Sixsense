@@ -15,6 +15,7 @@ from pathlib import Path
 BACKEND = Path(__file__).resolve().parents[1]
 PIPELINES = BACKEND / "pipelines"
 SCREEN_CHECK = BACKEND.parent / "frontend" / "scripts" / "screen-check.js"   # 화면 검사 파일 (v3.0.2 — 파이프라인 밖도 시험)
+STALENESS = BACKEND.parent / "frontend" / "src" / "utils" / "staleness.js"      # 갱신 지연 경고 계산 (v3.2)
 
 # (이름, 파일, 지금 코드, 되살릴 옛 버그 코드)
 MUTATIONS = [
@@ -71,7 +72,7 @@ MUTATIONS = [
     ("v2.6.3 뉴스 목록 시간 예산 제거 (느린 피드 여러 개가 작업 한도 초과)", "collect_news_events.py",
      "        if time.monotonic() - started > FEED_BUDGET:\n", "        if False:\n"),
     ("v2.6.3 피드를 대기 시간 제한 없는 옛 방식으로 받기", "auto_collectors.py",
-     "            f = feeds.get_feed(url)          # 대기 시간 제한 있음 (v2.6.3)\n",
+     "            f = feeds.get_feed(url, deadline=started + SIGNAL_FEED_BUDGET)   # 대기 시간 제한·예산 안에서만 재시도\n",
      "            import feedparser\n            f = feedparser.parse(url)\n"),
     ("v3.0.1 화면 금지어에 숫자만 '4.54%' 되살림 (진짜 값 -4.54% 오탐)", "screen-check.js",
      "'GBR ★', 'LSTM ★', 'HistGBR',", "'GBR ★', 'LSTM ★', '4.54%', 'HistGBR',"),
@@ -86,6 +87,10 @@ MUTATIONS = [
      "    if f.get(\"status\") in RETRY_STATUSES:\n", "    if False:\n"),
     ("v3.2 구글 뉴스 요청 간격 제거 (몰아서 요청 → 거부)", "feeds.py",
      '    return max(default, GOOGLE_PAUSE) if "news.google.com" in url else default\n', "    return default\n"),
+    ("v3.2 갱신 지연 경고가 절대 안 뜸 (정기 실행 실패를 아무도 모름)", "staleness.js",
+     "  return { stale: elapsed > limitDays * DAY_MS,", "  return { stale: false,"),
+    ("v3.2 남은 시간 예산을 보지 않고 다시 시도 (작업 한도 초과 위험)", "feeds.py",
+     "        if deadline is None or time.monotonic() + wait + TOTAL_TIMEOUT <= deadline:\n", "        if True:\n"),
     ("v2.3.1 신선도: 기준금리도 같은 값 검사", "build_frontend_data.py",
      "    if sid in NO_FROZEN_CHECK:\n        return None\n", ""),
 ]
@@ -99,7 +104,9 @@ def main() -> int:
             shutil.copytree(PIPELINES, copy, ignore=shutil.ignore_patterns("__pycache__"))
             screen = Path(tmp) / "screen-check.js"
             shutil.copy(SCREEN_CHECK, screen)
-            f = screen if fname == "screen-check.js" else copy / fname
+            stale = Path(tmp) / "staleness.js"
+            shutil.copy(STALENESS, stale)
+            f = {"screen-check.js": screen, "staleness.js": stale}.get(fname, copy / fname)
             src = f.read_text()
             n = src.count(now)
             if n != 1:
@@ -109,7 +116,7 @@ def main() -> int:
                 continue
             f.write_text(src.replace(now, old))
             r = subprocess.run([sys.executable, "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider", str(BACKEND / "tests")],
-                               env={**os.environ, "SIXSENSE_PIPELINES": str(copy), "SIXSENSE_SCREEN_CHECK": str(screen)},
+                               env={**os.environ, "SIXSENSE_PIPELINES": str(copy), "SIXSENSE_SCREEN_CHECK": str(screen), "SIXSENSE_STALENESS": str(stale)},
                                capture_output=True, text=True, cwd=BACKEND)
             if r.returncode != 0:
                 caught += 1
