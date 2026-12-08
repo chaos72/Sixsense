@@ -763,14 +763,19 @@ def _make_placeholder(cat: str, fallback_date: str = "2026-05-18") -> dict:
     }
 
 
+SHOWN_EVENT_CATS = ("국내 반도체", "물리적 충돌", "금융 위기", "기타")   # 화면에 나가는 이벤트 분류 (기상이변 제외)
+
+
 def diversify_events(events: list[dict], target: int = 10, extra: list[dict] | None = None) -> list[dict]:
     """USER-REQUESTED EXTENSION (#9) — 5 카테고리 항상 1건 이상 보장 + 라운드-로빈.
     1단계: 5 카테고리 각 1건 (없으면 placeholder)
     2단계: 라운드-로빈으로 target까지 채움 (실데이터 우선)"""
     risk_order = {"high": 0, "mid": 1, "low": 2}
-    by_cat: dict[str, list[dict]] = {
-        "국내 반도체": [], "물리적 충돌": [], "기상이변": [], "금융 위기": [], "기타": [],
-    }
+    # v3.2.1 — '기상이변'은 화면에서 빼는 분류(사용자 요청 v1.2). 예전엔 분류를 맞춘 '뒤에' 빼서, AI 이벤트가 모두 날씨인 주에
+    # 실제 기사가 전부 빠지고 자리 채움만 남았다(12/7·12/8 실행). 맞추기 '전에' 빼고 자리 채움도 만들지 않는다.
+    events = [e for e in events if e.get("type") != "기상이변"]
+    extra = [e for e in (extra or []) if e.get("type") != "기상이변"]
+    by_cat: dict[str, list[dict]] = {c: [] for c in SHOWN_EVENT_CATS}
     for e in events:
         cat = e["type"] if e["type"] in by_cat else "기타"
         by_cat[cat].append(e)
@@ -786,7 +791,7 @@ def diversify_events(events: list[dict], target: int = 10, extra: list[dict] | N
     out: list[dict] = []
 
     # 1단계: 5 카테고리 각 1건 강제 보장 (없으면 placeholder)
-    for cat in ("국내 반도체", "물리적 충돌", "기상이변", "금융 위기", "기타"):
+    for cat in SHOWN_EVENT_CATS:
         if by_cat[cat]:
             out.append(by_cat[cat].pop(0))
         elif ex_cat[cat]:
@@ -796,13 +801,13 @@ def diversify_events(events: list[dict], target: int = 10, extra: list[dict] | N
 
     # 2단계: 라운드-로빈으로 target까지 채움 (실데이터만)
     while len(out) < target and any(by_cat.values()):
-        for cat in ("국내 반도체", "물리적 충돌", "기상이변", "금융 위기", "기타"):
+        for cat in SHOWN_EVENT_CATS:
             if by_cat[cat] and len(out) < target:
                 out.append(by_cat[cat].pop(0))
 
     # 2-b단계: 그래도 모자라면 예비 실제 기사로 (v3.2.1)
     while len(out) < target and any(ex_cat.values()):
-        for cat in ("국내 반도체", "물리적 충돌", "기상이변", "금융 위기", "기타"):
+        for cat in SHOWN_EVENT_CATS:
             if ex_cat[cat] and len(out) < target:
                 out.append(ex_cat[cat].pop(0))
     # (옛 3단계 '기타 자리 채움을 반복해 10건 맞추기'는 같은 문구가 화면에 여러 번 나와 제거 — v3.2.1)
@@ -998,11 +1003,17 @@ def merge_news_only(enriched_news: list[dict], pool: list[dict]) -> list[dict]:
     """enriched news → news[] (events 분리 없음)."""
     out = []
     dropped = []
+    dup = []
+    used = set()
     for item in enriched_news:
         idx = _as_index(item.get("idx"))   # LLM 이 번호를 "3" 처럼 글자로 줄 때도 처리 (v2.5)
         if not (0 <= idx < len(pool)):
             dropped.append(item.get("idx"))
             continue
+        if idx in used:                    # 같은 기사가 뉴스에 두 번 나오지 않게 (v3.2.1)
+            dup.append(item.get("idx"))
+            continue
+        used.add(idx)
         src = pool[idx]
         tone = (item.get("tone") or "neu").lower()
         if tone not in {"pos", "neu", "neg"}:
@@ -1034,7 +1045,7 @@ def merge_news_only(enriched_news: list[dict], pool: list[dict]) -> list[dict]:
             "linked": [f"{s} 관련" for s in (item.get("linked") or [])[:3]],
             "link": src.get("link", ""),
         })
-    _report_dropped("뉴스", dropped, len(enriched_news), len(pool))
+    _report_dropped("뉴스", dropped, len(enriched_news), len(pool), dup)
     out.sort(key=lambda n: -abs(n["score"]))
     return out[:10]
 
@@ -1057,18 +1068,17 @@ def real_events(events: list[dict]) -> int:
 def choose_events(enriched_events: list[dict], pool: list[dict]) -> tuple[list[dict], str]:
     """AI 이벤트를 기사와 연결하고, 실제 기사가 0건이면 키워드 방식으로 대체 (v3.2.1).
     v2.6 은 `if events:` 로 판단했는데 분류별 자리 채움 때문에 결과가 0건이 되지 않아 대체가 작동하지 않았다."""
-    events, n_llm = merge_events_only(enriched_events, pool) if enriched_events else ([], 0)
+    events, n_llm, n_spare = merge_events_only(enriched_events, pool) if enriched_events else ([], 0, 0)
     if n_llm:
-        added = real_events(events) - min(n_llm, real_events(events))
-        return events, "Gemini LLM 분류" + (f" + 키워드 보충 {added}건" if added else "")
+        return events, "Gemini LLM 분류" + (f" + 키워드 보충 {n_spare}건" if n_spare else "")
     if enriched_events:
-        print(f"  ⚠️ Gemini 이벤트 {len(enriched_events)}건을 하나도 기사와 연결하지 못함 "
+        print(f"  ⚠️ Gemini 이벤트 {len(enriched_events)}건 중 화면에 쓸 기사 0건(기사와 연결하지 못함·날씨 분류) "
               f"(받은 번호 예: {[str(it.get('idx')) for it in enriched_events[:3]]}) → 키워드 방식으로 대체")
     _, events = heuristic_fallback(pool)
     return events, "키워드 휴리스틱"
 
 
-def merge_events_only(enriched_events: list[dict], pool: list[dict]) -> tuple[list[dict], int]:
+def merge_events_only(enriched_events: list[dict], pool: list[dict]) -> tuple[list[dict], int, int]:
     """enriched events → events[] (5 카테고리 강제 + diversify)."""
     ALLOWED = {"국내 반도체", "물리적 충돌", "기상이변", "금융 위기", "기타"}
     raw = []
@@ -1116,8 +1126,14 @@ def merge_events_only(enriched_events: list[dict], pool: list[dict]) -> tuple[li
             "links": [], "affects": item.get("linked") or [],
         })
     _report_dropped("이벤트", dropped, len(enriched_events), len(pool), dup)
+    n_weather = sum(1 for e in raw if e["type"] == "기상이변")
+    if n_weather:
+        print(f"  ⚠️ Gemini 이벤트 {len(raw)}건 중 날씨(기상이변) 분류 {n_weather}건 — 화면 제외 분류라 뺌")
     spare = _keyword_events([e for i, e in enumerate(pool) if i not in used])   # AI 가 고르지 않은 후보 (v3.2.1)
-    return diversify_events(raw, target=10, extra=spare), len(raw)
+    out = diversify_events(raw, target=10, extra=spare)
+    llm_ids, spare_ids = {id(e) for e in raw}, {id(e) for e in spare}
+    # 화면에 실제로 남은 AI 기사·예비 기사 수 (날씨·자리 채움 제외)
+    return out, sum(id(e) in llm_ids for e in out), sum(id(e) in spare_ids for e in out)
 
 
 def heuristic_news_only(entries: list[dict]) -> list[dict]:
@@ -1286,13 +1302,17 @@ def main():
     }
     OUT_NEWS.write_text(json.dumps(payload_news, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"  ✅ {OUT_NEWS.relative_to(ROOT)} ({len(news)}건, {method_news})")
-    n_real = real_events(events)
-    if n_real == 0 and OUT_EVENTS.exists():
-        # 실제 기사 이벤트가 하나도 없으면 자리 채움으로 덮어쓰지 않는다 — 화면에 가짜 이벤트가 실리는 것 방지 (v3.2.1)
-        print(f"  ⚠️ 실제 기사 이벤트 0건(자리 채움만 {len(events)}건) — 기존 이벤트 파일 유지")
-    else:
-        OUT_EVENTS.write_text(json.dumps(payload_events, ensure_ascii=False, indent=2), encoding="utf-8")
-        print(f"  ✅ {OUT_EVENTS.relative_to(ROOT)} ({len(events)}건 · 실제 기사 {n_real}건, {method_events})")
+    if save_events(payload_events, events, OUT_EVENTS):
+        print(f"  ✅ {OUT_EVENTS.relative_to(ROOT)} ({len(events)}건 · 실제 기사 {real_events(events)}건, {method_events})")
+
+
+def save_events(payload: dict, events: list[dict], path: Path) -> bool:
+    """실제 기사 이벤트가 하나도 없으면 자리 채움으로 기존 파일을 덮어쓰지 않는다 — 화면에 가짜 이벤트 방지 (v3.2.1)."""
+    if real_events(events) == 0 and path.exists():
+        print(f"  ⚠️ 실제 기사 이벤트 0건(자리 채움만 {len(events)}건) — 기존 이벤트 파일 유지 (이벤트 목록은 지난번 그대로)")
+        return False
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    return True
 
 
 if __name__ == "__main__":

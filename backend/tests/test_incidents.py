@@ -913,7 +913,7 @@ def test_v321_모자란_자리는_실제_기사로_먼저_채우고_같은_문�
     titles = [e["title"] for e in events]
     assert len(titles) == len(set(titles)), titles                 # 같은 문구 반복 없음
     ph = [e for e in events if e.get("placeholder")]
-    assert {e["type"] for e in ph} == {"국내 반도체", "기상이변", "금융 위기"}   # 후보가 없는 분류만
+    assert {e["type"] for e in ph} == {"국내 반도체", "금융 위기"}   # 후보가 없는 분류만 (날씨는 화면 제외라 자리 채움도 없음)
     assert any(e["type"] == "물리적 충돌" and not e.get("placeholder") for e in events)   # 빈 분류를 실제 기사로
     assert "키워드 보충" in method
 
@@ -953,3 +953,40 @@ def test_v321_데이터_검사_이벤트가_자리채움뿐이면_문제(tmp_pat
     assert [p for p in check_frontend_data(_front_js(tmp_path, ph)) if "자리 채움" in p]
     ok = ph + [{"title": "미 의회, 대중국 블랙웰 칩 판매 금지 추진"}]
     assert not [p for p in check_frontend_data(_front_js(tmp_path, ok)) if "자리 채움" in p]
+
+
+def test_v321_AI_이벤트가_모두_날씨면_날씨를_먼저_빼고_실제_기사로(capsys):
+    """12/7 08:22·12/8 03:25 실행: AI 이벤트가 모두 '기상이변' → 분류 맞추기 뒤에 날씨를 빼는 규칙 때문에 자리 채움 4건만 남음.
+    (독립 검토가 git 기록의 ev-1·2·4·5 패턴으로 찾아냄 — 처음엔 '번호 연결 실패'로 잘못 단정)"""
+    import collect_news_events as cne
+    items = [dict(it, type="기상이변") for it in _ev_items(range(1, 11))]
+    events, method = cne.choose_events(items, _ev_pool())
+    assert not [e for e in events if e["type"] == "기상이변"]          # 날씨는 분류 맞추기 전에 빠져야 함
+    assert cne.real_events(events) >= 5 and method == "키워드 휴리스틱"
+    assert "날씨" in capsys.readouterr().out
+
+
+def test_v321_키워드_보충_건수는_화면에_남은_예비_기사_수():
+    import collect_news_events as cne
+    items = _ev_items([1, 2, 3]) + [dict(it, type="기상이변") for it in _ev_items([4, 5, 6, 7])]
+    events, method = cne.choose_events(items, _ev_pool())
+    assert not [e for e in events if e["type"] == "기상이변"]          # 날씨는 화면에 남지 않으므로 세지도 않는다
+    n_spare = cne.real_events(events) - sum(e["title"].startswith("한국어 제목") for e in events)
+    assert method == f"Gemini LLM 분류 + 키워드 보충 {n_spare}건" and n_spare > 0
+
+
+def test_v321_뉴스도_같은_번호를_두_번_주면_한_번만(capsys):
+    import collect_news_events as cne
+    news = cne.merge_news_only(_ev_items([3, 3, 4]), _ev_pool())
+    assert len(news) == len({n["link"] for n in news}) == 2
+    assert "같은 번호 중복 1건" in capsys.readouterr().out
+
+
+def test_v321_실제_이벤트가_0건이면_기존_파일을_덮어쓰지_않음(tmp_path):
+    import collect_news_events as cne
+    f = tmp_path / "events.json"
+    f.write_text('{"events": ["옛 실제 기사"]}')
+    ph = [cne._make_placeholder("기타", "2026-12-01")]
+    assert cne.save_events({"events": ph}, ph, f) is False and "옛 실제 기사" in f.read_text()
+    real = [{"title": "미 의회, 블랙웰 칩 판매 금지 추진"}]
+    assert cne.save_events({"events": real}, real, f) is True and "블랙웰" in f.read_text()
