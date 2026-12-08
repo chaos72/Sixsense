@@ -185,9 +185,10 @@ EVENT_CATEGORIES = {
     },
     "기상이변": {
         "keywords": [
-            "earthquake", "magnitude", "typhoon", "tsunami", "hurricane",
+            "earthquake", "typhoon", "tsunami", "hurricane",
             "flood", "wildfire", "volcano", "cyclone",
-            "지진", "태풍", "쓰나미", "허리케인", "홍수", "화산", "규모",
+            "지진", "태풍", "쓰나미", "허리케인", "홍수", "화산",
+            # v3.2.1 — '규모'·'magnitude' 는 숫자가 붙을 때만 지진 (아래 QUAKE_SCALE). 글자만으로는 '투자 규모'도 날씨가 됐다
         ],
         "default_risk": "mid",
     },
@@ -233,6 +234,8 @@ def classify_category(text: str) -> tuple[str, str]:
                 return "국내 반도체", "high"
 
     # 2~4순위: 기존 word-boundary 매칭
+    if QUAKE_SCALE.search(low):
+        return "기상이변", EVENT_CATEGORIES["기상이변"]["default_risk"]
     for cat in ("기상이변", "금융 위기", "물리적 충돌"):
         spec = EVENT_CATEGORIES[cat]
         for kw in spec["keywords"]:
@@ -763,13 +766,16 @@ def _make_placeholder(cat: str, fallback_date: str = "2026-05-18") -> dict:
     }
 
 
+# 지진 규모 표기 (예: 'Magnitude 7.1', '규모 6.5') — 한 자리 숫자(+소수)이고 뒤에 숫자·금액 단위가 없을 때만 (v3.2.1).
+# '투자 규모 10조 원'·'규모 5조' 는 해당 없음
+QUAKE_SCALE = re.compile(r"(magnitude|규모)\s*\d(\.\d)?(?![\d.조억만천원%,])")
 SHOWN_EVENT_CATS = ("국내 반도체", "물리적 충돌", "금융 위기", "기타")   # 화면에 나가는 이벤트 분류 (기상이변 제외)
 
 
 def diversify_events(events: list[dict], target: int = 10, extra: list[dict] | None = None) -> list[dict]:
-    """USER-REQUESTED EXTENSION (#9) — 5 카테고리 항상 1건 이상 보장 + 라운드-로빈.
-    1단계: 5 카테고리 각 1건 (없으면 placeholder)
-    2단계: 라운드-로빈으로 target까지 채움 (실데이터 우선)"""
+    """USER-REQUESTED EXTENSION (#9) — 화면 분류(SHOWN_EVENT_CATS 4개, 기상이변 제외) 각 1건 이상 + 라운드-로빈.
+    1단계: 분류마다 1건 (AI 결과 → 예비 실제 기사 → 없으면 자리 채움 1건)
+    2단계: 라운드-로빈으로 target까지 (AI 결과 → 예비 실제 기사). 자리 채움 반복은 하지 않음 (v3.2.1)"""
     risk_order = {"high": 0, "mid": 1, "low": 2}
     # v3.2.1 — '기상이변'은 화면에서 빼는 분류(사용자 요청 v1.2). 예전엔 분류를 맞춘 '뒤에' 빼서, AI 이벤트가 모두 날씨인 주에
     # 실제 기사가 전부 빠지고 자리 채움만 남았다(12/7·12/8 실행). 맞추기 '전에' 빼고 자리 채움도 만들지 않는다.
@@ -790,7 +796,7 @@ def diversify_events(events: list[dict], target: int = 10, extra: list[dict] | N
     fallback_date = events[0]["date"] if events else "2026-05-18"
     out: list[dict] = []
 
-    # 1단계: 5 카테고리 각 1건 강제 보장 (없으면 placeholder)
+    # 1단계: 화면 분류마다 1건 보장 (없으면 자리 채움)
     for cat in SHOWN_EVENT_CATS:
         if by_cat[cat]:
             out.append(by_cat[cat].pop(0))
@@ -1085,6 +1091,7 @@ def merge_events_only(enriched_events: list[dict], pool: list[dict]) -> tuple[li
     dropped = []
     dup = []
     used = set()
+    weather_by = {True: 0, False: 0}
     for item in enriched_events:
         idx = _as_index(item.get("idx"))   # LLM 이 번호를 "3" 처럼 글자로 줄 때도 처리 (v2.5)
         if not (0 <= idx < len(pool)):
@@ -1099,6 +1106,7 @@ def merge_events_only(enriched_events: list[dict], pool: list[dict]) -> tuple[li
         if tone not in {"pos", "neu", "neg"}:
             tone = "neu"
         ev_type = item.get("type", "")
+        by_ai = ev_type in ALLOWED          # AI 가 준 분류인지, 키워드로 다시 분류했는지 (기록용, v3.2.1)
         if ev_type not in ALLOWED:
             ev_type, _ = classify_category(src["title"] + " " + src["summary"])
         ev_region = item.get("region") or classify_region(src["title"] + " " + src["summary"])
@@ -1125,10 +1133,12 @@ def merge_events_only(enriched_events: list[dict], pool: list[dict]) -> tuple[li
             },
             "links": [], "affects": item.get("linked") or [],
         })
+        if ev_type == "기상이변":
+            weather_by[by_ai] += 1
     _report_dropped("이벤트", dropped, len(enriched_events), len(pool), dup)
-    n_weather = sum(1 for e in raw if e["type"] == "기상이변")
-    if n_weather:
-        print(f"  ⚠️ Gemini 이벤트 {len(raw)}건 중 날씨(기상이변) 분류 {n_weather}건 — 화면 제외 분류라 뺌")
+    if any(weather_by.values()):
+        print(f"  ⚠️ Gemini 이벤트 {len(raw)}건 중 날씨(기상이변) {sum(weather_by.values())}건 — 화면 제외 분류라 뺌 "
+              f"(AI 분류 {weather_by[True]}건 · 키워드 재분류 {weather_by[False]}건)")
     spare = _keyword_events([e for i, e in enumerate(pool) if i not in used])   # AI 가 고르지 않은 후보 (v3.2.1)
     out = diversify_events(raw, target=10, extra=spare)
     llm_ids, spare_ids = {id(e) for e in raw}, {id(e) for e in spare}

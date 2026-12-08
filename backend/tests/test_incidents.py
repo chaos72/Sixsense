@@ -990,3 +990,22 @@ def test_v321_실제_이벤트가_0건이면_기존_파일을_덮어쓰지_않�
     assert cne.save_events({"events": ph}, ph, f) is False and "옛 실제 기사" in f.read_text()
     real = [{"title": "미 의회, 블랙웰 칩 판매 금지 추진"}]
     assert cne.save_events({"events": real}, real, f) is True and "블랙웰" in f.read_text()
+
+
+@pytest.mark.parametrize("text,exp", [
+    ("삼성전자 투자 규모 10조 원 확대", "기타"), ("Fed rate hike magnitude surprises markets", "금융 위기"),
+    ("규모 6.5 지진 발생", "기상이변"), ("Magnitude 7.1 earthquake hits Taiwan", "기상이변"), ("대만 규모7 강진", "기상이변"), ("반도체 투자 규모 5조 원", "기타")])
+def test_v321_키워드_분류기가_규모를_무조건_지진으로_보지_않음(text, exp):
+    """재검토에서 재현: '규모'·'magnitude' 글자만 있으면 날씨로 분류 → 경제 기사가 날씨로 빠질 수 있음(12/7·12/8 원인 후보)."""
+    import collect_news_events as cne
+    assert cne.classify_category(text)[0] == exp
+
+
+def test_v321_날씨_기록은_AI_분류와_키워드_재분류를_구분(capsys):
+    import collect_news_events as cne
+    items = [dict(it, type="기상이변") for it in _ev_items([1, 2])] + [dict(it, type="??") for it in _ev_items([3])]
+    pool = _ev_pool()
+    pool[2] = dict(pool[2], title="Magnitude 7.1 earthquake hits Taiwan", summary="quake")
+    cne.choose_events(items, pool)
+    out = capsys.readouterr().out
+    assert "AI 분류 2건" in out and "키워드 재분류 1건" in out

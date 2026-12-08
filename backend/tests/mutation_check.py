@@ -102,6 +102,8 @@ MUTATIONS = [
      "        if idx in used:                    # 같은 기사가 뉴스에 두 번 나오지 않게 (v3.2.1)\n", "        if False:\n"),
     ("v3.2.1 실제 이벤트 0건인데 기존 파일을 자리 채움으로 덮어씀", "collect_news_events.py",
      "    if real_events(events) == 0 and path.exists():\n", "    if False:\n"),
+    ("v3.2.1 키워드 분류기가 '규모' 글자만으로 지진 판정 (투자 규모 기사가 날씨로 빠짐)", "collect_news_events.py",
+     '            "지진", "태풍", "쓰나미", "허리케인", "홍수", "화산",\n', '            "지진", "태풍", "쓰나미", "허리케인", "홍수", "화산", "규모",\n'),
     ("v3.2.1 빈 분류를 실제 후보 기사로 채우지 않음 (자리 채움이 실제 기사 자리를 차지)", "collect_news_events.py",
      "        elif ex_cat[cat]:\n", "        elif False:\n"),
     ("v2.3.1 신선도: 기준금리도 같은 값 검사", "build_frontend_data.py",
