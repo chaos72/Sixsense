@@ -105,38 +105,38 @@
         {
           "h": 1,
           "week": "2026-12-14",
-          "value": 414.34,
-          "changePct": -13.81
+          "value": 412.39,
+          "changePct": -14.21
         },
         {
           "h": 2,
           "week": "2026-12-21",
-          "value": 447.78,
-          "changePct": -6.85
+          "value": 435.42,
+          "changePct": -9.42
         },
         {
           "h": 3,
           "week": "2026-12-28",
-          "value": 435.7,
-          "changePct": -9.37
+          "value": 431.25,
+          "changePct": -10.29
         },
         {
           "h": 4,
           "week": "2027-01-04",
-          "value": 408.26,
-          "changePct": -15.07
+          "value": 415.03,
+          "changePct": -13.67
         },
         {
           "h": 5,
           "week": "2027-01-11",
-          "value": 441.8,
-          "changePct": -8.1
+          "value": 476.11,
+          "changePct": -0.96
         },
         {
           "h": 6,
           "week": "2027-01-18",
-          "value": 492.55,
-          "changePct": 2.46
+          "value": 493.84,
+          "changePct": 2.73
         },
         {
           "h": 7,
@@ -233,44 +233,44 @@
         {
           "h": 1,
           "week": "2026-12-14",
-          "value": 492.64,
-          "changePct": 2.48
+          "value": 490.19,
+          "changePct": 1.97
         },
         {
           "h": 2,
           "week": "2026-12-21",
-          "value": 538.63,
-          "changePct": 12.05
+          "value": 519.14,
+          "changePct": 7.99
         },
         {
           "h": 3,
           "week": "2026-12-28",
-          "value": 535.93,
-          "changePct": 11.49
+          "value": 530.89,
+          "changePct": 10.44
         },
         {
           "h": 4,
           "week": "2027-01-04",
-          "value": 495.09,
-          "changePct": 2.99
+          "value": 513.46,
+          "changePct": 6.81
         },
         {
           "h": 5,
           "week": "2027-01-11",
-          "value": 465.76,
-          "changePct": -3.11
+          "value": 472.97,
+          "changePct": -1.61
         },
         {
           "h": 6,
           "week": "2027-01-18",
-          "value": 457.69,
-          "changePct": -4.79
+          "value": 457.55,
+          "changePct": -4.82
         },
         {
           "h": 7,
           "week": "2027-01-25",
-          "value": 450.88,
-          "changePct": -6.21
+          "value": 457.42,
+          "changePct": -4.85
         }
       ]
     }
