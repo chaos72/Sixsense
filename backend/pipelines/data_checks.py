@@ -113,6 +113,9 @@ def check_frontend_data(path: Path = FRONT) -> list[str]:
         if re.search(rf"(?<![A-Za-z]){bad}(?![A-Za-z])", body):
             problems.append(f"화면 데이터에 {bad} 포함")
     d = json.loads(body)
+    ua = (d.get("meta") or {}).get("updatedAt")   # 화면의 'N일째 갱신 안 됨' 경고가 쓰는 생성 시각 (v3.2)
+    if not ua or not re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", str(ua)):
+        problems.append(f"화면 데이터에 기계용 생성 시각(meta.updatedAt) 없음·형식 오류: {ua!r}")
     v = d.get("validation")
     hist = d.get("history") or []
     if v and hist:

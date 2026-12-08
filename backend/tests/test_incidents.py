@@ -756,3 +756,83 @@ def test_v31_A5_옛_기록은_지우지_않음():
     repo = Path(__file__).resolve().parents[2]
     rows = json.loads((repo / "backend/data/historical/A-5.json").read_text())["data"]
     assert len(rows) >= 22 and rows[-1]["week"] == "2026-11-16", (len(rows), rows[-1])
+
+
+# ───────────── v3.2 · 구글 뉴스가 미국 서버 요청을 거부 — 뉴스 111건·이벤트 0건으로 조용히 줄고 신호 4개 실패 (2026-12-08) ─────────────
+def _resp(status, headers=None, entries=None):
+    obj = _feed(entries or [], status=status)
+    obj.headers = headers or {}
+    return obj
+
+
+def test_v32_요청_과다_거부면_잠깐_기다렸다_한_번_다시_시도(monkeypatch):
+    import feeds
+    seq, waits = [_resp(429), _resp(200, entries=[_news_entry()])], []
+    monkeypatch.setattr(feeds, "_get_once", lambda url: seq.pop(0))
+    monkeypatch.setattr(feeds.time, "sleep", lambda s: waits.append(s))
+    f = feeds.get_feed("https://news.google.com/rss/search?q=x")
+    assert f.get("status") == 200 and waits == [feeds.RETRY_WAIT_DEFAULT] and not seq
+
+
+def test_v32_서버가_알려준_대기_시간도_상한을_넘지_않음(monkeypatch):
+    import feeds
+    seq, waits = [_resp(503, {"retry-after": "600"}), _resp(503)], []
+    monkeypatch.setattr(feeds, "_get_once", lambda url: seq.pop(0))
+    monkeypatch.setattr(feeds.time, "sleep", lambda s: waits.append(s))
+    f = feeds.get_feed("https://example.com/feed")
+    assert f.get("status") == 503 and waits == [feeds.RETRY_WAIT_MAX]      # 다시 시도는 1번뿐, 그래도 거부면 그대로 돌려줌
+
+
+def test_v32_구글_뉴스끼리는_요청_간격을_둔다():
+    import feeds
+    assert feeds.pause_for("https://news.google.com/rss/search?q=x", 0.2) >= 1.0
+    assert feeds.pause_for("https://technews.tw/feed/", 0.2) == 0.2
+
+
+def test_v32_신호_피드_실패_문구는_이유가_먼저(ac, monkeypatch):
+    monkeypatch.setattr(ac.feeds, "get_feed", lambda url: _feed([], status=429))
+    monkeypatch.setattr(ac.time, "sleep", lambda s: None)
+    with pytest.raises(requests.exceptions.ConnectionError) as e:
+        ac._fetch_feeds(["https://news.google.com/rss/search?q=" + "x" * 80], "B-2", pause=0)
+    msg = str(e.value)
+    assert "429" in msg[:60], msg                   # 출력이 잘려도 이유는 보이게
+
+
+def test_v32_뉴스_목록은_거부된_피드를_응답_코드별로_기록(monkeypatch, capsys):
+    import collect_news_events as cne
+    today = date.today()
+    ok = {"published_parsed": time.struct_time((today.year, today.month, today.day, 0, 0, 0, 0, 1, 0)),
+          "title": "Samsung HBM memory supply - Reuters", "summary": "", "link": "https://x"}
+    monkeypatch.setattr(cne.feeds, "get_feed", lambda url: _feed([], status=429) if "bad" in url else _feed([ok]))
+    monkeypatch.setattr(cne.time, "sleep", lambda s: None)
+    got = cne.fetch_entries(["https://bad.example/1", "https://bad.example/2", "https://ok.example/1"])
+    out = capsys.readouterr().out
+    assert len(got) == 1 and "3개 중" in out and "429×2" in out, out
+
+
+# ───────────── v3.2 · 정기 실행이 2주 연속 실패했는데 아무도 몰랐음 (2026-11-24·12-01) → 화면에 "N일째 갱신 안 됨" 경고 ─────────────
+_STALENESS = Path(__file__).resolve().parents[2] / "frontend" / "src" / "utils" / "staleness.js"
+
+
+def _stale_info(updated_at, now_iso):
+    import subprocess
+    js = ("import(process.argv[1]).then(m => process.stdout.write(JSON.stringify("
+          "m.staleInfo(process.argv[2] === 'null' ? null : process.argv[2], Date.parse(process.argv[3])))))")
+    out = subprocess.run(["node", "-e", js, _STALENESS.as_uri(), str(updated_at), now_iso],
+                         capture_output=True, text=True, timeout=30)
+    assert out.returncode == 0, out.stderr[:300]
+    return json.loads(out.stdout)
+
+
+def test_v32_갱신_후_7일은_경고_없음_9일이면_경고():
+    assert _stale_info("2026-12-08T01:01:00Z", "2026-12-15T01:00:00Z") == {"stale": False, "days": 6}
+    assert _stale_info("2026-12-08T01:01:00Z", "2026-12-17T02:00:00Z") == {"stale": True, "days": 9}
+
+
+def test_v32_생성_시각이_없으면_경고():
+    assert _stale_info(None, "2026-12-08T00:00:00Z")["stale"] is True
+
+
+def test_v32_화면_데이터에_기계용_생성_시각이_있음():
+    from data_checks import check_frontend_data
+    assert not [p for p in check_frontend_data() if "updatedAt" in p], check_frontend_data()

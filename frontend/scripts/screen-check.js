@@ -35,6 +35,9 @@ window.screenCheck = async (from = 0, to = Infinity) => {
   D.signalsB.forEach((s) => urls.push(`?screen=S-001&modal=S-004&tab=${s.id}`));
   (D.news || []).forEach((_, i) => urls.push(`?screen=S-001&modal=S-007&newsIdx=${i}`));
   (D.events || []).forEach((_, i) => urls.push(`?screen=S-001&modal=S-011&eventIdx=${i}`));
+  // v3.2 — 데이터가 오래되면 뜨는 경고 띠: 날짜를 생성 후 20일로 바꾼 화면(개발 서버 전용 ?now=)에서는 보여야 한다
+  const staleNow = new Date(Date.parse(D.meta.updatedAt) + 20 * 86400000).toISOString().slice(0, 10);
+  urls.push(`?screen=S-001&now=${staleNow}`, `?screen=S-012&now=${staleNow}`);
   // 과거에 화면에 있었던 가짜·허위 표시 — 다시 나타나면 안 됨
   const forbidden = ['현재 계약가', 'DDR5 8Gb', '/ GB', '/GB', 'CLAUDE', 'Claude', '신뢰 81', '신뢰 74', '예측가', 'HITL',
     '저장 & 재학습', 'Graph RAG', '구리 선행', '재학습 시 오차', '가중치 상향', '100% 성공', '재시도 3회', 'Red Alert', '공급과잉',
@@ -62,7 +65,9 @@ window.screenCheck = async (from = 0, to = Infinity) => {
         const hits = forbidden.filter((x) => own.includes(x));
         const nan = [...d.querySelectorAll('svg *')].some((el) => [...el.attributes].some((a) => /NaN/.test(a.value)));
         const noModal = q.includes('modal=') && !d.querySelector('.modal');
-        if (hits.length || errs.length || nan || noModal || t.length < 200) bad.push({ q, hits, errs, nan, noModal });
+        const banner = !!d.querySelector('.stale-banner'), wantBanner = q.includes('now=');
+        if (hits.length || errs.length || nan || noModal || t.length < 200 || banner !== wantBanner)
+          bad.push({ q, hits, errs, nan, noModal, ...(banner !== wantBanner ? { staleBanner: banner ? '평소인데 경고가 뜸' : '오래됐는데 경고가 없음' } : {}) });
         if ((t.includes('AI 예측') || t.includes('4주 뒤 예측')) && !t.includes('불합격')) fcNoFail.push(q);
       } else {
         const mb = d.querySelector('.modal-body');

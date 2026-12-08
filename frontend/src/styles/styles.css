@@ -1327,3 +1327,17 @@ a.inline:hover { text-decoration-color: var(--text); }
 @media (max-width: 767px) {
   table.tbl, table.model-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 }
+
+/* v3.2 — 데이터가 8일 넘게 갱신되지 않으면 모든 화면 위에 뜨는 경고 띠 */
+.stale-banner {
+  margin: 8px 16px 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #fff4cc;
+  color: #5c4400;
+  border: 1px solid #e6c35c;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+[data-theme="dark"] .stale-banner { background: #3a2f0b; color: #ffe08a; border-color: #8a6d1d; }

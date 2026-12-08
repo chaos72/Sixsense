@@ -438,6 +438,7 @@ def main():
             "proxyNote": PROXY_NOTE,
             # 실제 생성 시각(한국 시간) — 이전엔 "06:00 KST" 고정이라 수동 실행·UTC 월요일 실행 때 틀렸음 (v2.5)
             "updated": datetime.now(timezone(timedelta(hours=9))).strftime("%Y-%m-%d %H:%M KST"),
+            "updatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),   # 화면 'N일째 갱신 안 됨' 경고용 (v3.2)
             "insight": load_insight(),
         },
         "history": history,

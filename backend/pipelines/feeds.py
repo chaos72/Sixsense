@@ -11,6 +11,7 @@ auto_collectors(B-2·B-1·B-5·B-6)와 collect_news_events(화면 뉴스 목록)
 from __future__ import annotations
 
 import threading
+import time
 
 import feedparser
 import requests
@@ -18,6 +19,11 @@ import requests
 CONNECT_TIMEOUT = 10   # 연결까지 (작업 줄 안쪽 제한)
 READ_TIMEOUT = 30      # 응답 조각 사이 간격 (작업 줄 안쪽 제한)
 TOTAL_TIMEOUT = 60     # 피드 하나 전체 — 이 시간이 지나면 결과를 기다리지 않는다
+# v3.2: 2026-12-08 구글 뉴스가 미국 서버 요청을 대거 거부(뉴스 111건·이벤트 0건) — 거부면 잠깐 쉬었다 1번만 다시, 구글끼리는 간격
+RETRY_STATUSES = {429, 500, 502, 503, 504}   # 요청 과다·서버 일시 오류
+RETRY_WAIT_DEFAULT = 20   # 서버가 대기 시간을 안 알려주면
+RETRY_WAIT_MAX = 30       # 알려줘도 이보다 오래는 안 기다림
+GOOGLE_PAUSE = 1.0        # 구글 뉴스 요청 사이 간격(초)
 
 
 def _download(url: str):
@@ -30,9 +36,28 @@ def _download(url: str):
     return f
 
 
+def pause_for(url: str, default: float) -> float:
+    """다음 요청 전 쉴 시간 — 구글 뉴스는 몰아서 요청하면 거부하므로 간격을 둔다."""
+    return max(default, GOOGLE_PAUSE) if "news.google.com" in url else default
+
+
+def _retry_wait(f) -> float:
+    ra = str((f.get("headers") or {}).get("retry-after", "")).strip()
+    return min(float(ra), RETRY_WAIT_MAX) if ra.isdigit() else RETRY_WAIT_DEFAULT
+
+
 def get_feed(url: str):
     """피드 하나를 받아 해석한 결과(FeedParserDict). 결과의 status 는 최종 응답 코드.
+    요청 과다(429)·서버 일시 오류(5xx)면 잠깐 기다렸다 1번만 다시 시도하고, 그래도 거부면 그 결과를 그대로 돌려준다(판정은 부르는 쪽).
     연결 실패·시간 초과는 requests 오류(RequestException)로 올린다."""
+    f = _get_once(url)
+    if f.get("status") in RETRY_STATUSES:
+        time.sleep(_retry_wait(f))
+        f = _get_once(url)
+    return f
+
+
+def _get_once(url: str):
     box: dict = {}
 
     def work():

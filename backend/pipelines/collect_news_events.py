@@ -477,6 +477,7 @@ def fetch_entries(rss_urls: list[str] | None = None) -> list[dict]:
     entries = []
 
     started = time.monotonic()
+    rejected: dict = {}   # 거부·실패한 피드 수 (응답 코드·오류 종류별) — 조용한 품질 저하를 기록에 남긴다 (v3.2)
     for n, url in enumerate(rss_urls):
         if time.monotonic() - started > FEED_BUDGET:
             # 느린 피드가 여러 개면 주간 작업 한도(30분)를 넘길 수 있다 → 남은 피드는 건너뛰고 받은 기사로 계속 (v2.6.3)
@@ -484,6 +485,11 @@ def fetch_entries(rss_urls: list[str] | None = None) -> list[dict]:
             break
         try:
             f = feeds.get_feed(url)          # 대기 시간 제한 있음 (v2.6.3)
+            status = f.get("status") or 200
+            if status >= 400:
+                rejected[status] = rejected.get(status, 0) + 1
+                time.sleep(feeds.pause_for(url, 0.15))
+                continue
             for e in f.entries:
                 pub = e.get("published_parsed") or e.get("updated_parsed")
                 if not pub:
@@ -518,9 +524,15 @@ def fetch_entries(rss_urls: list[str] | None = None) -> list[dict]:
                     "link": e.get("link", ""),
                 })
         except Exception as exc:
+            rejected[type(exc).__name__] = rejected.get(type(exc).__name__, 0) + 1
             print(f"  ⚠️  {url[:60]}: {str(exc)[:80]}")
-        time.sleep(0.15)
+        time.sleep(feeds.pause_for(url, 0.15))   # 구글 뉴스끼리는 간격 (v3.2)
 
+    if rejected:
+        detail = ", ".join(f"{k}×{v}" for k, v in sorted(rejected.items(), key=lambda kv: -kv[1]))
+        print(f"  ⚠️  피드 {len(rss_urls)}개 중 거부·실패 {sum(rejected.values())}개: {detail}")
+    else:
+        print(f"  ✅ 피드 {len(rss_urls)}개 모두 받음")
     return entries
 
 

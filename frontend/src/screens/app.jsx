@@ -5,6 +5,7 @@ import { S003, S004, S007, S009, S011 } from './modals.jsx'
 import { PageHead, S006, S008, S010, S012, S014 } from './pages.jsx'
 import { TweaksPanel, TweakSection, TweakRadio, useTweaks } from './tweaks-panel.jsx'
 import { SIXSENSE_DATA } from '../mocks/data.js'
+import { staleInfo } from '../utils/staleness.js'
 // USER-REQUESTED EXTENSION (#16) — topbar 마지막 갱신 동적 계산
 
 // Main app — routing, tweaks, layout shell
@@ -89,6 +90,7 @@ function App() {
   return (
     <div className="app">
       <Topbar pageLabel={pageLabel} pageId={route.page} onHome={goMain} t={t} setTweak={setTweak} />
+      <StaleBanner />
       
       {route.page === "S-001" && <Dashboard onNav={onNav} />}
       {route.page === "S-006" && <S006 onClose={goMain} onNav={onNav} />}
@@ -171,6 +173,24 @@ function MobileTabBar({ current, onNav, onHome }) {
         );
       })}
     </nav>
+  );
+}
+
+// v3.2 — 데이터가 오래되면(정기 실행 실패 등) 모든 화면 위에 경고. 평소엔 아무것도 그리지 않는다.
+// 확인용: 개발 서버에서만 ?now=2026-12-30 으로 '지금' 날짜를 바꿔 볼 수 있다(실제 사이트에는 영향 없음).
+function StaleBanner() {
+  let now = Date.now();
+  if (import.meta.env.DEV) {
+    const q = new URL(window.location.href).searchParams.get("now");
+    if (q && Number.isFinite(Date.parse(q))) now = Date.parse(q);
+  }
+  const { stale, days } = staleInfo(SIXSENSE_DATA.meta.updatedAt, now);
+  if (!stale) return null;
+  return (
+    <div className="stale-banner" role="alert">
+      ⚠️ 데이터가 {days == null ? "오래" : `${days}일째`} 갱신되지 않았습니다 (마지막 갱신 {SIXSENSE_DATA.meta.updated}).
+      {" "}매주 화요일 자동 갱신이 실패했을 수 있습니다 — 대시보드 아래 '수동 갱신 실행'을 눌러 보세요.
+    </div>
   );
 }
 

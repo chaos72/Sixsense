@@ -583,9 +583,9 @@ def _fetch_feeds(urls: list[str], label: str, pause: float) -> list:
             why = f"{type(e).__name__}: {str(e)[:40]}"
         if why:
             raise requests.exceptions.ConnectionError(
-                f"{label} 피드 {i}/{len(urls)}번째 받기 실패 — 일부만으로 저장하지 않음, 기존 값 유지: {url[:45]}… {why}")
+                f"{label} 피드 {i}/{len(urls)}번째 받기 실패({why}) — 일부만으로 저장하지 않음, 기존 값 유지: {url[:45]}…")
         got.append(f)
-        time.sleep(pause)
+        time.sleep(feeds.pause_for(url, pause))   # 구글 뉴스끼리는 간격 (v3.2)
     return got
 
 
@@ -1049,7 +1049,7 @@ def main():
             first_line = r["reason"].split("\n")[0]
             print(f"  ⏸  {sid:5} 설정 필요 | {first_line[:60]}")
         else:
-            print(f"  ❌ {sid:5} 실패     | {r['reason'][:60]}")
+            print(f"  ❌ {sid:5} 실패     | {r['reason'][:200]}")   # 이유가 잘리지 않게 (v3.2)
     print()
 
 

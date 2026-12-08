@@ -2,7 +2,7 @@
 // DO NOT EDIT MANUALLY — regenerate via: python3 pipelines/build_frontend_data.py
 // 데이터 소스: backend/data/historical/* + backend/data/validation/latest.json
 //             + backend/data/news/latest.json + backend/data/events/latest.json
-// 생성 시각: 2026-12-08T01:01:27.403297Z
+// 생성 시각: 2026-12-08T02:01:13.259460Z
 // 뉴스/이벤트: news 10건 (Gemini LLM 분류, 2026-12-08) · events 9건 (기상이변 제외)
 
 export const SIXSENSE_DATA = {
@@ -13,7 +13,8 @@ export const SIXSENSE_DATA = {
     "unitDesc": "MU 50% · SK하이닉스 30% · 삼성전자 20% 주가 가중, 2025-06-16 = 100",
     "unitShort": "pt",
     "proxyNote": "실제 DRAM 계약가가 아닌 대용 지표입니다.",
-    "updated": "2026-12-08 10:01 KST",
+    "updated": "2026-12-08 11:01 KST",
+    "updatedAt": "2026-12-08T02:01:13Z",
     "insight": {
       "headline": "메모리 3사 주가 하락세 및 수집 지표 현황",
       "summary": "메모리 3사 주가지수는 현재 480.7 pt로 1주 -4.6%, 4주 -8.6%, 13주 -30.7%의 **하락세**를 기록하고 있다. 수집된 신호 중 **반도체 재고지수**는 119.2이며, 관세청 메모리 수출액은 17,958,968,289 USD로 집계되었다. 거시경제 지표로 미국 10년물 국채금리가 5.03, USD/KRW 환율은 1315.91을 기록 중이며, Q3 글로벌 반도체 장비 매출 역대 최고 기록과 중국의 규제 시도 등 **뉴스 흐름**을 주시해야 한다.",

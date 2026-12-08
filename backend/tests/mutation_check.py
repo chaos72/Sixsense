@@ -82,6 +82,10 @@ MUTATIONS = [
      ".flatMap((s) => [].filter((n) => String(s.source || '').includes(n))"),
     ("v3.1 A-5 제외 해제 (닫힌 AWS 계정의 멈춘 값이 화면·검증에 다시 섞임)", "build_frontend_data.py",
      '    "A-5": "데이터 출처 AWS 계정 종료', '    "A-5-off": "데이터 출처 AWS 계정 종료'),
+    ("v3.2 요청 과다(429) 거부 시 다시 시도 제거", "feeds.py",
+     "    if f.get(\"status\") in RETRY_STATUSES:\n", "    if False:\n"),
+    ("v3.2 구글 뉴스 요청 간격 제거 (몰아서 요청 → 거부)", "feeds.py",
+     '    return max(default, GOOGLE_PAUSE) if "news.google.com" in url else default\n', "    return default\n"),
     ("v2.3.1 신선도: 기준금리도 같은 값 검사", "build_frontend_data.py",
      "    if sid in NO_FROZEN_CHECK:\n        return None\n", ""),
 ]
