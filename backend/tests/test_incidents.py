@@ -899,9 +899,23 @@ def test_v321_AI_이벤트_번호가_모두_틀리면_자리채움_대신_실제
 def test_v321_번호_일부만_틀리면_나머지는_AI_결과_그대로(capsys):
     import collect_news_events as cne
     events, method = cne.choose_events(_ev_items([1, 2, 3, 4, 5, 6, 7, 99, 98, 97]), _ev_pool())
-    assert method == "Gemini LLM 분류"
-    assert cne.real_events(events) == 7
+    assert method.startswith("Gemini LLM 분류")
+    assert sum(e["title"].startswith("한국어 제목") for e in events) == 7     # AI 결과 7건은 그대로
     assert "번호 해석 실패 3건" in capsys.readouterr().out
+
+
+def test_v321_모자란_자리는_실제_기사로_먼저_채우고_같은_문구를_반복하지_않음():
+    """12/8 실행: AI 가 이벤트 5건(모두 '기타')만 줌 → 자리 채움 5건(같은 문구 2건 중복)이 실제 기사 4건과 섞임.
+    사용자 결정: 빈 자리는 AI 가 고르지 않은 실제 후보 기사(키워드 분류)로 먼저 채우고, 정말 후보가 없는 분류만 자리 채움 1건."""
+    import collect_news_events as cne
+    items = [dict(it, type="기타") for it in _ev_items([1, 2, 3, 4, 5])]
+    events, method = cne.choose_events(items, _ev_pool())         # 후보는 모두 '물리적 충돌' 성격(미사일·군사)
+    titles = [e["title"] for e in events]
+    assert len(titles) == len(set(titles)), titles                 # 같은 문구 반복 없음
+    ph = [e for e in events if e.get("placeholder")]
+    assert {e["type"] for e in ph} == {"국내 반도체", "기상이변", "금융 위기"}   # 후보가 없는 분류만
+    assert any(e["type"] == "물리적 충돌" and not e.get("placeholder") for e in events)   # 빈 분류를 실제 기사로
+    assert "키워드 보충" in method
 
 
 def test_v321_자리채움은_표시가_있고_미수집이라고_쓰지_않음():

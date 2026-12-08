@@ -763,7 +763,7 @@ def _make_placeholder(cat: str, fallback_date: str = "2026-05-18") -> dict:
     }
 
 
-def diversify_events(events: list[dict], target: int = 10) -> list[dict]:
+def diversify_events(events: list[dict], target: int = 10, extra: list[dict] | None = None) -> list[dict]:
     """USER-REQUESTED EXTENSION (#9) — 5 카테고리 항상 1건 이상 보장 + 라운드-로빈.
     1단계: 5 카테고리 각 1건 (없으면 placeholder)
     2단계: 라운드-로빈으로 target까지 채움 (실데이터 우선)"""
@@ -776,6 +776,11 @@ def diversify_events(events: list[dict], target: int = 10) -> list[dict]:
         by_cat[cat].append(e)
     for cat in by_cat:
         by_cat[cat].sort(key=lambda e: (risk_order.get(e["risk"], 3), -hash(e["date"]) % 1000))
+    # v3.2.1 (사용자 결정) — AI 가 고르지 않은 실제 후보 기사(키워드 분류). 빈 자리는 이것으로 먼저 채운다
+    ex_cat: dict[str, list[dict]] = {c: [] for c in by_cat}
+    for e in extra or []:
+        if not e.get("placeholder"):
+            ex_cat[e["type"] if e["type"] in ex_cat else "기타"].append(e)
 
     fallback_date = events[0]["date"] if events else "2026-05-18"
     out: list[dict] = []
@@ -784,6 +789,8 @@ def diversify_events(events: list[dict], target: int = 10) -> list[dict]:
     for cat in ("국내 반도체", "물리적 충돌", "기상이변", "금융 위기", "기타"):
         if by_cat[cat]:
             out.append(by_cat[cat].pop(0))
+        elif ex_cat[cat]:
+            out.append(ex_cat[cat].pop(0))
         else:
             out.append(_make_placeholder(cat, fallback_date))
 
@@ -793,9 +800,12 @@ def diversify_events(events: list[dict], target: int = 10) -> list[dict]:
             if by_cat[cat] and len(out) < target:
                 out.append(by_cat[cat].pop(0))
 
-    # 3단계: 여전히 부족하면 기타 placeholder 추가
-    while len(out) < target:
-        out.append(_make_placeholder("기타", fallback_date))
+    # 2-b단계: 그래도 모자라면 예비 실제 기사로 (v3.2.1)
+    while len(out) < target and any(ex_cat.values()):
+        for cat in ("국내 반도체", "물리적 충돌", "기상이변", "금융 위기", "기타"):
+            if ex_cat[cat] and len(out) < target:
+                out.append(ex_cat[cat].pop(0))
+    # (옛 3단계 '기타 자리 채움을 반복해 10건 맞추기'는 같은 문구가 화면에 여러 번 나와 제거 — v3.2.1)
 
     for i, e in enumerate(out, start=1):
         e["id"] = f"ev-{i}"
@@ -839,6 +849,13 @@ def heuristic_fallback(entries: list[dict]) -> tuple[list[dict], list[dict]]:
             "link": e.get("link", ""),
         })
 
+    # USER-REQUESTED EXTENSION (#9) — diversify_events 가 5 카테고리 보장 + 10건 보장 모두 처리
+    events = diversify_events(_keyword_events(entries), target=10)
+    return news, events
+
+
+def _keyword_events(entries: list[dict]) -> list[dict]:
+    """키워드로 후보 기사를 이벤트로 분류 (heuristic_fallback 에서 분리 — v3.2.1 보충에도 사용)."""
     # ── events: 모든 entries 를 4 카테고리로 분류 + impact/risk 자동 부여
     events_raw = []
     for e in entries:
@@ -881,10 +898,7 @@ def heuristic_fallback(entries: list[dict]) -> tuple[list[dict], list[dict]]:
             },
             "links": [], "affects": [],
         })
-
-    # USER-REQUESTED EXTENSION (#9) — diversify_events 가 5 카테고리 보장 + 10건 보장 모두 처리
-    events = diversify_events(events_raw, target=10)
-    return news, events
+    return events_raw
 
 
 # USER-REQUESTED EXTENSION (#10) — news/events 풀 분리 LLM 호출 + 분리 휴리스틱
@@ -1040,9 +1054,10 @@ def real_events(events: list[dict]) -> int:
 def choose_events(enriched_events: list[dict], pool: list[dict]) -> tuple[list[dict], str]:
     """AI 이벤트를 기사와 연결하고, 실제 기사가 0건이면 키워드 방식으로 대체 (v3.2.1).
     v2.6 은 `if events:` 로 판단했는데 분류별 자리 채움 때문에 결과가 0건이 되지 않아 대체가 작동하지 않았다."""
-    events = merge_events_only(enriched_events, pool) if enriched_events else []
-    if real_events(events):
-        return events, "Gemini LLM 분류"
+    events, n_llm = merge_events_only(enriched_events, pool) if enriched_events else ([], 0)
+    if n_llm:
+        added = real_events(events) - min(n_llm, real_events(events))
+        return events, "Gemini LLM 분류" + (f" + 키워드 보충 {added}건" if added else "")
     if enriched_events:
         print(f"  ⚠️ Gemini 이벤트 {len(enriched_events)}건을 하나도 기사와 연결하지 못함 "
               f"(받은 번호 예: {[str(it.get('idx')) for it in enriched_events[:3]]}) → 키워드 방식으로 대체")
@@ -1050,16 +1065,18 @@ def choose_events(enriched_events: list[dict], pool: list[dict]) -> tuple[list[d
     return events, "키워드 휴리스틱"
 
 
-def merge_events_only(enriched_events: list[dict], pool: list[dict]) -> list[dict]:
+def merge_events_only(enriched_events: list[dict], pool: list[dict]) -> tuple[list[dict], int]:
     """enriched events → events[] (5 카테고리 강제 + diversify)."""
     ALLOWED = {"국내 반도체", "물리적 충돌", "기상이변", "금융 위기", "기타"}
     raw = []
     dropped = []
+    used = set()
     for item in enriched_events:
         idx = _as_index(item.get("idx"))   # LLM 이 번호를 "3" 처럼 글자로 줄 때도 처리 (v2.5)
-        if not (0 <= idx < len(pool)):
+        if not (0 <= idx < len(pool)) or idx in used:
             dropped.append(item.get("idx"))
             continue
+        used.add(idx)
         src = pool[idx]
         tone = (item.get("tone") or "neu").lower()
         if tone not in {"pos", "neu", "neg"}:
@@ -1092,7 +1109,8 @@ def merge_events_only(enriched_events: list[dict], pool: list[dict]) -> list[dic
             "links": [], "affects": item.get("linked") or [],
         })
     _report_dropped("이벤트", dropped, len(enriched_events), len(pool))
-    return diversify_events(raw, target=10)
+    spare = _keyword_events([e for i, e in enumerate(pool) if i not in used])   # AI 가 고르지 않은 후보 (v3.2.1)
+    return diversify_events(raw, target=10, extra=spare), len(raw)
 
 
 def heuristic_news_only(entries: list[dict]) -> list[dict]:

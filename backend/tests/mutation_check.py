@@ -92,7 +92,9 @@ MUTATIONS = [
     ("v3.2 남은 시간 예산을 보지 않고 다시 시도 (작업 한도 초과 위험)", "feeds.py",
      "        if deadline is None or time.monotonic() + wait + TOTAL_TIMEOUT <= deadline:\n", "        if True:\n"),
     ("v3.2.1 이벤트 대체 판단을 '0건인지'로 되돌림 (자리 채움뿐인데 대체 안 함)", "collect_news_events.py",
-     "    if real_events(events):\n        return events, \"Gemini LLM 분류\"", "    if events:\n        return events, \"Gemini LLM 분류\""),
+     "    if n_llm:\n", "    if events:\n"),
+    ("v3.2.1 빈 분류를 실제 후보 기사로 채우지 않음 (자리 채움이 실제 기사 자리를 차지)", "collect_news_events.py",
+     "        elif ex_cat[cat]:\n", "        elif False:\n"),
     ("v2.3.1 신선도: 기준금리도 같은 값 검사", "build_frontend_data.py",
      "    if sid in NO_FROZEN_CHECK:\n        return None\n", ""),
 ]
