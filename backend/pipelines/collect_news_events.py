@@ -753,7 +753,9 @@ def _make_placeholder(cat: str, fallback_date: str = "2026-05-18") -> dict:
     }[cat]
     return {
         "id": "ev-tmp", "type": cat, **spec, "date": fallback_date,
-        "summary": f"관련 헤드라인 미수집 (RSS 30일 윈도우 외) — 다음 주 수집 대기. (카테고리: {cat})",
+        # v3.2.1 — '미수집'은 사실과 달랐다(기사는 수집됐고 이 분류로 고른 것이 없을 뿐). 표시로 실제 기사와 구분
+        "summary": f"이번 주 이 분류로 고른 기사 없음 — 다음 주 다시 확인. (분류: {cat})",
+        "placeholder": True,
         "effects": {"short": {"tone": "neu", "text": "(placeholder)"},
                      "mid":   {"tone": "neu", "text": "(placeholder)"},
                      "long":  {"tone": "neu", "text": "(placeholder)"}},
@@ -981,9 +983,11 @@ def llm_enrich_split(news_pool: list[dict], events_pool: list[dict]) -> dict | N
 def merge_news_only(enriched_news: list[dict], pool: list[dict]) -> list[dict]:
     """enriched news → news[] (events 분리 없음)."""
     out = []
+    dropped = []
     for item in enriched_news:
         idx = _as_index(item.get("idx"))   # LLM 이 번호를 "3" 처럼 글자로 줄 때도 처리 (v2.5)
         if not (0 <= idx < len(pool)):
+            dropped.append(item.get("idx"))
             continue
         src = pool[idx]
         tone = (item.get("tone") or "neu").lower()
@@ -1016,17 +1020,45 @@ def merge_news_only(enriched_news: list[dict], pool: list[dict]) -> list[dict]:
             "linked": [f"{s} 관련" for s in (item.get("linked") or [])[:3]],
             "link": src.get("link", ""),
         })
+    _report_dropped("뉴스", dropped, len(enriched_news), len(pool))
     out.sort(key=lambda n: -abs(n["score"]))
     return out[:10]
+
+
+def _report_dropped(label: str, dropped: list, total: int, pool_n: int) -> None:
+    """AI 가 준 기사 번호 중 후보와 연결하지 못해 버린 것을 기록 — 다음에 원인을 확정하기 위해 (v3.2.1)."""
+    if dropped:
+        print(f"  ⚠️ Gemini {label} {total}건 중 번호 해석 실패 {len(dropped)}건 "
+              f"(후보 {pool_n}건, 받은 번호 예: {[str(v) for v in dropped[:3]]})")
+
+
+def real_events(events: list[dict]) -> int:
+    """자리 채움을 뺀 실제 기사 이벤트 수 (v3.2.1)."""
+    return sum(1 for e in events if not e.get("placeholder"))
+
+
+def choose_events(enriched_events: list[dict], pool: list[dict]) -> tuple[list[dict], str]:
+    """AI 이벤트를 기사와 연결하고, 실제 기사가 0건이면 키워드 방식으로 대체 (v3.2.1).
+    v2.6 은 `if events:` 로 판단했는데 분류별 자리 채움 때문에 결과가 0건이 되지 않아 대체가 작동하지 않았다."""
+    events = merge_events_only(enriched_events, pool) if enriched_events else []
+    if real_events(events):
+        return events, "Gemini LLM 분류"
+    if enriched_events:
+        print(f"  ⚠️ Gemini 이벤트 {len(enriched_events)}건을 하나도 기사와 연결하지 못함 "
+              f"(받은 번호 예: {[str(it.get('idx')) for it in enriched_events[:3]]}) → 키워드 방식으로 대체")
+    _, events = heuristic_fallback(pool)
+    return events, "키워드 휴리스틱"
 
 
 def merge_events_only(enriched_events: list[dict], pool: list[dict]) -> list[dict]:
     """enriched events → events[] (5 카테고리 강제 + diversify)."""
     ALLOWED = {"국내 반도체", "물리적 충돌", "기상이변", "금융 위기", "기타"}
     raw = []
+    dropped = []
     for item in enriched_events:
         idx = _as_index(item.get("idx"))   # LLM 이 번호를 "3" 처럼 글자로 줄 때도 처리 (v2.5)
         if not (0 <= idx < len(pool)):
+            dropped.append(item.get("idx"))
             continue
         src = pool[idx]
         tone = (item.get("tone") or "neu").lower()
@@ -1059,6 +1091,7 @@ def merge_events_only(enriched_events: list[dict], pool: list[dict]) -> list[dic
             },
             "links": [], "affects": item.get("linked") or [],
         })
+    _report_dropped("이벤트", dropped, len(enriched_events), len(pool))
     return diversify_events(raw, target=10)
 
 
@@ -1139,13 +1172,7 @@ def main():
             if enriched.get("news"):
                 print(f"  ⚠️ Gemini 뉴스 {len(enriched['news'])}건을 하나도 해석하지 못함 → 키워드 방식으로 대체")
             news = heuristic_news_only(news_top)
-        events = merge_events_only(enriched["events"], events_top) if enriched.get("events") else []
-        if events:
-            method_events = "Gemini LLM 분류"
-        else:
-            if enriched.get("events"):
-                print(f"  ⚠️ Gemini 이벤트 {len(enriched['events'])}건을 하나도 해석하지 못함 → 키워드 방식으로 대체")
-            _, events = heuristic_fallback(events_top)
+        events, method_events = choose_events(enriched.get("events") or [], events_top)
     else:
         news = heuristic_news_only(news_top)
         _, events = heuristic_fallback(events_top)
@@ -1233,9 +1260,14 @@ def main():
         "events": events,
     }
     OUT_NEWS.write_text(json.dumps(payload_news, ensure_ascii=False, indent=2), encoding="utf-8")
-    OUT_EVENTS.write_text(json.dumps(payload_events, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"  ✅ {OUT_NEWS.relative_to(ROOT)} ({len(news)}건, {method_news})")
-    print(f"  ✅ {OUT_EVENTS.relative_to(ROOT)} ({len(events)}건, {method_events})")
+    n_real = real_events(events)
+    if n_real == 0 and OUT_EVENTS.exists():
+        # 실제 기사 이벤트가 하나도 없으면 자리 채움으로 덮어쓰지 않는다 — 화면에 가짜 이벤트가 실리는 것 방지 (v3.2.1)
+        print(f"  ⚠️ 실제 기사 이벤트 0건(자리 채움만 {len(events)}건) — 기존 이벤트 파일 유지")
+    else:
+        OUT_EVENTS.write_text(json.dumps(payload_events, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"  ✅ {OUT_EVENTS.relative_to(ROOT)} ({len(events)}건 · 실제 기사 {n_real}건, {method_events})")
 
 
 if __name__ == "__main__":

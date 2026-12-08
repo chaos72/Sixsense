@@ -869,3 +869,48 @@ def test_v32_뉴스_목록은_내용이_깨진_정상_응답도_실패로_셈(mo
     monkeypatch.setattr(cne.time, "sleep", lambda s: None)
     cne.fetch_entries(["https://x.example/1"])
     assert "읽기 실패×1" in capsys.readouterr().out
+
+
+# ───────────── v3.2.1 · 화면 이벤트가 전부 '[모니터링]' 자리 채움 문구 (2026-12-07·12-08 실행) ─────────────
+# AI 이벤트 10건이 기사 번호 연결에서 모두 버려졌는데, 분류별 자리 채움 때문에 결과가 0건이 아니어서
+# v2.6 의 'AI 결과를 못 쓰면 키워드 방식으로 대체' 장치가 작동하지 않았다. 화면에는 "관련 헤드라인 미수집"(사실과 다름).
+_EV_TYPES = ["국내 반도체", "물리적 충돌", "금융 위기", "기타", "물리적 충돌"]
+
+
+def _ev_pool(n=30):
+    return [{"date": "2026-12-01", "source": "Reuters", "title": f"Missile strike near port {i}",
+             "summary": f"Military tension rises {i}", "link": f"https://x.example/{i}"} for i in range(n)]
+
+
+def _ev_items(idxs):
+    return [{"idx": v, "title_ko": f"한국어 제목 {k}", "summary_ko": "한국어 요약입니다.", "tone": "neg",
+             "type": _EV_TYPES[k % len(_EV_TYPES)]} for k, v in enumerate(idxs)]
+
+
+def test_v321_AI_이벤트_번호가_모두_틀리면_자리채움_대신_실제_기사(capsys):
+    import collect_news_events as cne
+    events, method = cne.choose_events(_ev_items(range(31, 41)), _ev_pool())
+    assert cne.real_events(events) >= 1, [e["title"] for e in events]
+    assert "키워드" in method and "Gemini" not in method.split("(")[0]
+    out = capsys.readouterr().out
+    assert "연결하지 못함" in out and "31" in out          # 버린 번호가 기록에 남아야 다음에 원인을 확정할 수 있다
+
+
+def test_v321_번호_일부만_틀리면_나머지는_AI_결과_그대로(capsys):
+    import collect_news_events as cne
+    events, method = cne.choose_events(_ev_items([1, 2, 3, 4, 5, 6, 7, 99, 98, 97]), _ev_pool())
+    assert method == "Gemini LLM 분류"
+    assert cne.real_events(events) == 7
+    assert "번호 해석 실패 3건" in capsys.readouterr().out
+
+
+def test_v321_자리채움은_표시가_있고_미수집이라고_쓰지_않음():
+    import collect_news_events as cne
+    p = cne._make_placeholder("기타", "2026-12-01")
+    assert p["placeholder"] is True and "미수집" not in p["summary"]
+
+
+def test_v321_후보가_없으면_실제_이벤트_0건():
+    import collect_news_events as cne
+    events, _ = cne.choose_events([], [])
+    assert cne.real_events(events) == 0                   # → main 은 기존 이벤트 파일을 유지한다
