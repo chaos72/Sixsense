@@ -928,3 +928,12 @@ def test_v321_후보가_없으면_실제_이벤트_0건():
     import collect_news_events as cne
     events, _ = cne.choose_events([], [])
     assert cne.real_events(events) == 0                   # → main 은 기존 이벤트 파일을 유지한다
+
+
+def test_v321_같은_번호를_두_번_주면_범위_밖과_구분해_기록(capsys):
+    """12/8 재실행: 번호 13·24 가 '번호 해석 실패'로 기록됐지만 실제로는 같은 번호 중복이었다 — 원인 확정용 기록이 틀리면 안 됨."""
+    import collect_news_events as cne
+    events, _ = cne.choose_events(_ev_items([1, 2, 3, 3, 40]), _ev_pool())
+    out = capsys.readouterr().out
+    assert "번호 해석 실패 1건" in out and "'40'" in out
+    assert "같은 번호 중복 1건" in out and "'3'" in out

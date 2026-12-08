@@ -1039,11 +1039,14 @@ def merge_news_only(enriched_news: list[dict], pool: list[dict]) -> list[dict]:
     return out[:10]
 
 
-def _report_dropped(label: str, dropped: list, total: int, pool_n: int) -> None:
-    """AI 가 준 기사 번호 중 후보와 연결하지 못해 버린 것을 기록 — 다음에 원인을 확정하기 위해 (v3.2.1)."""
+def _report_dropped(label: str, dropped: list, total: int, pool_n: int, dup: list | None = None) -> None:
+    """AI 가 준 기사 번호 중 후보와 연결하지 못해 버린 것을 기록 — 다음에 원인을 확정하기 위해 (v3.2.1).
+    dropped = 번호가 후보 범위 밖이거나 읽을 수 없음, dup = 같은 번호를 두 번 줌."""
     if dropped:
         print(f"  ⚠️ Gemini {label} {total}건 중 번호 해석 실패 {len(dropped)}건 "
               f"(후보 {pool_n}건, 받은 번호 예: {[str(v) for v in dropped[:3]]})")
+    if dup:
+        print(f"  ⚠️ Gemini {label} {total}건 중 같은 번호 중복 {len(dup)}건 — 한 번만 사용 (번호: {[str(v) for v in dup[:3]]})")
 
 
 def real_events(events: list[dict]) -> int:
@@ -1070,11 +1073,15 @@ def merge_events_only(enriched_events: list[dict], pool: list[dict]) -> tuple[li
     ALLOWED = {"국내 반도체", "물리적 충돌", "기상이변", "금융 위기", "기타"}
     raw = []
     dropped = []
+    dup = []
     used = set()
     for item in enriched_events:
         idx = _as_index(item.get("idx"))   # LLM 이 번호를 "3" 처럼 글자로 줄 때도 처리 (v2.5)
-        if not (0 <= idx < len(pool)) or idx in used:
+        if not (0 <= idx < len(pool)):
             dropped.append(item.get("idx"))
+            continue
+        if idx in used:                    # AI 가 같은 기사 번호를 두 번 줌 — '범위 밖'과 구분해 기록 (v3.2.1)
+            dup.append(item.get("idx"))
             continue
         used.add(idx)
         src = pool[idx]
@@ -1108,7 +1115,7 @@ def merge_events_only(enriched_events: list[dict], pool: list[dict]) -> tuple[li
             },
             "links": [], "affects": item.get("linked") or [],
         })
-    _report_dropped("이벤트", dropped, len(enriched_events), len(pool))
+    _report_dropped("이벤트", dropped, len(enriched_events), len(pool), dup)
     spare = _keyword_events([e for i, e in enumerate(pool) if i not in used])   # AI 가 고르지 않은 후보 (v3.2.1)
     return diversify_events(raw, target=10, extra=spare), len(raw)
 
