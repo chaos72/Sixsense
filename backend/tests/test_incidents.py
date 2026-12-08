@@ -937,3 +937,19 @@ def test_v321_같은_번호를_두_번_주면_범위_밖과_구분해_기록(cap
     out = capsys.readouterr().out
     assert "번호 해석 실패 1건" in out and "'40'" in out
     assert "같은 번호 중복 1건" in out and "'3'" in out
+
+
+def _front_js(tmp_path, events):
+    d = {"meta": {"updatedAt": "2026-12-08T05:24:04Z"}, "news": [{"title": "뉴스"}], "events": events}
+    f = tmp_path / "data.js"
+    f.write_text("export const SIXSENSE_DATA = " + json.dumps(d, ensure_ascii=False) + ";\n")
+    return f
+
+
+def test_v321_데이터_검사_이벤트가_자리채움뿐이면_문제(tmp_path):
+    from data_checks import check_frontend_data
+    ph = [{"title": "[모니터링] 중동 군사 긴장 추적", "placeholder": True},
+          {"title": "[모니터링] Fed 금리 정책 추적"}]                 # 표시가 없던 옛 데이터도 제목으로 잡는다
+    assert [p for p in check_frontend_data(_front_js(tmp_path, ph)) if "자리 채움" in p]
+    ok = ph + [{"title": "미 의회, 대중국 블랙웰 칩 판매 금지 추진"}]
+    assert not [p for p in check_frontend_data(_front_js(tmp_path, ok)) if "자리 채움" in p]

@@ -129,6 +129,10 @@ def check_frontend_data(path: Path = FRONT) -> list[str]:
     for key, label in (("news", "뉴스"), ("events", "이벤트")):
         if not d.get(key):
             problems.append(f"화면 데이터에 {label} 0건")
+    # v3.2.1: 이벤트가 '[모니터링]' 자리 채움뿐이면 실제 정보가 없는데 있는 것처럼 보인다 (12/7·12/8 사고)
+    evs = d.get("events") or []
+    if evs and all(e.get("placeholder") or str(e.get("title", "")).startswith("[모니터링]") for e in evs):
+        problems.append(f"화면 이벤트 {len(evs)}건이 모두 자리 채움 문구 — 실제 기사 0건")
     for grp in ("groupA", "groupB"):
         for r in (d.get("collection") or {}).get(grp, []):
             if r.get("status") not in ("ok", "stale", "fail", "invalid"):

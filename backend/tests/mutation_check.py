@@ -93,6 +93,8 @@ MUTATIONS = [
      "        if deadline is None or time.monotonic() + wait + TOTAL_TIMEOUT <= deadline:\n", "        if True:\n"),
     ("v3.2.1 이벤트 대체 판단을 '0건인지'로 되돌림 (자리 채움뿐인데 대체 안 함)", "collect_news_events.py",
      "    if n_llm:\n", "    if events:\n"),
+    ("v3.2.1 데이터 검사의 '이벤트가 자리 채움뿐' 항목 제거", "data_checks.py",
+     "    if evs and all(", "    if False and all("),
     ("v3.2.1 빈 분류를 실제 후보 기사로 채우지 않음 (자리 채움이 실제 기사 자리를 차지)", "collect_news_events.py",
      "        elif ex_cat[cat]:\n", "        elif False:\n"),
     ("v2.3.1 신선도: 기준금리도 같은 값 검사", "build_frontend_data.py",
