@@ -3,7 +3,7 @@
 #
 # 사용법:  bash "/Users/youngseok.kim@dataiku.com/Documents/CAIO/Sixsense/scripts/set-github-secrets.sh"
 #
-# 동작: 프로젝트 루트 .env 에서 아래 10개 키의 값을 읽어
+# 동작: 프로젝트 루트 .env 에서 아래 7개 키의 값을 읽어
 #       GitHub 저장소(chaos72/Sixsense)의 암호화 Secrets 로 등록한다.
 #       키 '값'은 화면에 절대 출력하지 않는다(이름과 성공여부만 표시).
 set -euo pipefail
@@ -19,9 +19,6 @@ KEYS=(
   KCS_API_KEY
   KOSIS_API_KEY
   KOSIS_FULL_URL
-  AWS_ACCESS_KEY_ID
-  AWS_SECRET_ACCESS_KEY
-  AWS_REGION
 )
 
 if [[ ! -f "$ENV_FILE" ]]; then

@@ -735,3 +735,24 @@ def test_v302_수집_현황_화면의_출처도_검사됨():
     """S-014 수집 현황은 collection.groupA/groupB 의 출처를 보여 준다 — 신호 카드에 없는 A-2·B-2·B-3·B-4 도 여기서 보인다."""
     data = {"collection": {"groupA": [{"id": "A-2", "source": "S&P Global"}], "groupB": [{"id": "B-4", "source": "GPR Index"}]}}
     assert _fake_source_hits(data) == ["A-2: S&P Global"]
+
+
+# ───────────── v3.1 · A-5 제외 — 데이터 출처 AWS 계정이 무료 플랜 종료로 닫힘 (2026-11-17~, 사용자 결정 2026-12-08) ─────────────
+def test_v31_A5는_화면_검증_요약에서_제외되고_사유가_있음():
+    import build_frontend_data as bfd
+    reason = bfd.INVALID_SIGNALS.get("A-5", "")
+    assert "AWS" in reason and "종료" in reason, reason
+    assert "A-5" in bfd.invalid_signals()          # 화면·AI 요약·예측 검증이 모두 이 함수를 쓴다
+
+
+def test_v31_A5_수집과_AWS_의존이_정리됨(ac):
+    assert "A-5" not in ac.COLLECTORS
+    repo = Path(__file__).resolve().parents[2]
+    assert "boto3" not in (repo / "backend/requirements.txt").read_text()
+    assert "AWS_" not in (repo / ".github/workflows/refresh.yml").read_text()
+
+
+def test_v31_A5_옛_기록은_지우지_않음():
+    repo = Path(__file__).resolve().parents[2]
+    rows = json.loads((repo / "backend/data/historical/A-5.json").read_text())["data"]
+    assert len(rows) >= 22 and rows[-1]["week"] == "2026-11-16", (len(rows), rows[-1])

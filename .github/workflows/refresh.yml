@@ -49,10 +49,6 @@ jobs:
           # A-4 재고/출하 (통계청 KOSIS)
           KOSIS_API_KEY: ${{ secrets.KOSIS_API_KEY }}
           KOSIS_FULL_URL: ${{ secrets.KOSIS_FULL_URL }}
-          # A-5 AWS Spot (예측 영향도 최상위 신호)
-          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          AWS_REGION: ${{ secrets.AWS_REGION }}
         run: |
           set -e
           echo "── 0/5 자동 시험 — 실패하면 여기서 중단 (잘못된 코드로 만든 데이터 배포 방지) ──"

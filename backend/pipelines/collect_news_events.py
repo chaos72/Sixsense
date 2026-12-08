@@ -622,7 +622,7 @@ def llm_enrich(entries: list[dict]) -> list[dict] | None:
 ★ summary_ko 는 반드시 한국어로 작성 (영문 번역 금지).
 
 신호 ID 참조:
-  A-1 대만 공급망 | A-2 빅테크 CapEx | A-3 관세청 수출 | A-4 재고/출하 | A-5 AWS Spot | A-6 봉쇄확률 | A-7 구리
+  A-1 대만 공급망 | A-2 빅테크 CapEx | A-3 관세청 수출 | A-4 재고/출하 | A-6 봉쇄확률 | A-7 구리
   B-1 Earnings Call | B-2 대만 뉴스 | B-3 Reddit/HN | B-4 지정학(GPR) | B-5 LTA비율 | B-6 HBM/D램 | B-7 BOM
 
 헤드라인:
@@ -935,7 +935,7 @@ def llm_enrich_split(news_pool: list[dict], events_pool: list[dict]) -> dict | N
 ★ news 는 DRAM/반도체 가격·수요·공급·기술 트렌드 뉴스만. 절대 이벤트성(파업/전쟁/지진/금리)은 events 로만.
 
 신호 ID 참조:
-  A-1 대만 공급망 | A-2 빅테크 CapEx | A-3 관세청 수출 | A-4 재고/출하 | A-5 AWS Spot | A-6 봉쇄확률 | A-7 구리
+  A-1 대만 공급망 | A-2 빅테크 CapEx | A-3 관세청 수출 | A-4 재고/출하 | A-6 봉쇄확률 | A-7 구리
   B-1 Earnings Call | B-2 대만 뉴스 | B-3 Reddit/HN | B-4 지정학(GPR) | B-5 LTA비율 | B-6 HBM/D램 | B-7 BOM
 
 ━━━━━━━━━━ 풀 A: NEWS 후보 ({len(news_pool)}건) ━━━━━━━━━━

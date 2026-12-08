@@ -3,7 +3,7 @@
 
 각 collector:
 - 환경변수에서 자격증명 읽음 (없으면 인포한 에러 메시지)
-- requests/boto3 등 적합한 클라이언트 (LLM 은 Gemini 무료 티어 단독 — gemini_client)
+- requests 등 적합한 클라이언트 (LLM 은 Gemini 무료 티어 단독 — gemini_client)
 - 결과를 [{week, value}] 표준 형식으로 반환
 
 사용:
@@ -543,40 +543,7 @@ def collect_A4_kosis():
                           f"({len(monthly)}개월, 최신 {max(periods)})")
 
 
-# ──────────────────────────────────────────────────────────────────────────────
-# A-5 AWS Spot 가격 — AWS IAM 키 필요
-# ──────────────────────────────────────────────────────────────────────────────
-def collect_A5_aws_spot():
-    """AWS describe_spot_price_history — m6i.xlarge 90일 history."""
-    need_env("AWS_ACCESS_KEY_ID", "https://console.aws.amazon.com/iam (계정 → IAM → Access keys, 무료)")
-    _ = need_env("AWS_SECRET_ACCESS_KEY", "(위와 함께 발급되는 secret)")
-    try:
-        import boto3
-    except ImportError:
-        raise EnvironmentError("boto3 미설치: pip install boto3")
-    ec2 = boto3.client("ec2", region_name="us-east-1")
-    end_dt = datetime.now(timezone.utc).replace(tzinfo=None)   # utcnow() 와 같은 값 (3.12 사용 중단 예고 대체)
-    start_dt = end_dt - timedelta(days=90)
-    paginator = ec2.get_paginator("describe_spot_price_history")
-    pages = paginator.paginate(
-        InstanceTypes=["m6i.xlarge"],
-        ProductDescriptions=["Linux/UNIX"],
-        StartTime=start_dt,
-        EndTime=end_dt,
-        AvailabilityZone="us-east-1a",
-    )
-    weekly = defaultdict(list)
-    for page in pages:
-        for entry in page["SpotPriceHistory"]:
-            d = entry["Timestamp"].date()
-            if not (START_D <= d <= END_D):
-                continue
-            wk = snap_to_monday(d).isoformat()
-            weekly[wk].append(float(entry["SpotPrice"]))
-    data = [{"week": w, "value": round(sum(v) / len(v), 6)} for w, v in sorted(weekly.items())]
-    if not data:
-        raise RuntimeError("AWS Spot history 비어있음")
-    return data, "real", "AWS EC2 m6i.xlarge spot (us-east-1a, 최대 90일)"
+# (A-5 AWS 스팟 가격 수집기는 v3.1 에서 삭제 — 출처 AWS 계정 종료로 신호 제외. 기록은 data/historical/A-5.json 에 보존)
 
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -992,7 +959,6 @@ def collect_macro_pmi():
 COLLECTORS = {
     "A-3": collect_A3_kcs,
     "A-4": collect_A4_kosis,
-    "A-5": collect_A5_aws_spot,
     "A-6": collect_A6_manifold,
     "B-1": collect_B1_earnings_sentiment,
     "B-2": collect_B2_rss_sentiment,
