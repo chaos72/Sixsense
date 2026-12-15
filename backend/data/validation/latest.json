@@ -1,9 +1,9 @@
 {
-  "runAt": "2026-12-08",
-  "dataWeeks": 78,
+  "runAt": "2026-12-15",
+  "dataWeeks": 79,
   "dataRange": [
     "2025-06-16",
-    "2026-12-07"
+    "2026-12-14"
   ],
   "target": "메모리 3사 주가지수 (MU 50% · SK하이닉스 30% · 삼성전자 20%, 2025-06-16 = 100)",
   "baseline": "단순 기준선 — 지난주 값이 그대로 유지된다고 가정",
@@ -14,8 +14,8 @@
     "월간·분기 발표 통계는 발표 지연 7주 반영 (그 시점에 실제로 알 수 있던 값만)"
   ],
   "current": {
-    "week": "2026-12-07",
-    "value": 480.72
+    "week": "2026-12-14",
+    "value": 497.23
   },
   "variants": [
     {
@@ -24,79 +24,79 @@
       "byHorizon": [
         {
           "h": 1,
-          "n": 50,
-          "modelMape": 23.85,
-          "naiveMape": 7.98,
-          "winRate": 18.0,
-          "dirAcc": 42.0
+          "n": 51,
+          "modelMape": 23.65,
+          "naiveMape": 7.76,
+          "winRate": 17.6,
+          "dirAcc": 43.1
         },
         {
           "h": 2,
-          "n": 48,
-          "modelMape": 28.55,
-          "naiveMape": 11.8,
-          "winRate": 12.5,
-          "dirAcc": 35.4
+          "n": 49,
+          "modelMape": 28.17,
+          "naiveMape": 11.67,
+          "winRate": 12.2,
+          "dirAcc": 36.7
         },
         {
           "h": 3,
-          "n": 46,
-          "modelMape": 31.41,
-          "naiveMape": 13.93,
-          "winRate": 15.2,
-          "dirAcc": 26.1
+          "n": 47,
+          "modelMape": 31.32,
+          "naiveMape": 13.91,
+          "winRate": 14.9,
+          "dirAcc": 25.5
         },
         {
           "h": 4,
-          "n": 44,
-          "modelMape": 33.77,
-          "naiveMape": 17.44,
-          "winRate": 18.2,
-          "dirAcc": 25.0
+          "n": 45,
+          "modelMape": 33.02,
+          "naiveMape": 17.25,
+          "winRate": 20.0,
+          "dirAcc": 26.7
         },
         {
           "h": 5,
-          "n": 42,
-          "modelMape": 35.42,
-          "naiveMape": 20.55,
-          "winRate": 19.0,
-          "dirAcc": 31.0
+          "n": 43,
+          "modelMape": 34.77,
+          "naiveMape": 20.3,
+          "winRate": 18.6,
+          "dirAcc": 30.2
         },
         {
           "h": 6,
-          "n": 40,
-          "modelMape": 36.05,
-          "naiveMape": 23.28,
-          "winRate": 27.5,
-          "dirAcc": 40.0
+          "n": 41,
+          "modelMape": 35.28,
+          "naiveMape": 22.7,
+          "winRate": 26.8,
+          "dirAcc": 41.5
         },
         {
           "h": 7,
-          "n": 38,
-          "modelMape": 36.41,
-          "naiveMape": 25.82,
-          "winRate": 34.2,
-          "dirAcc": 42.1
+          "n": 39,
+          "modelMape": 36.0,
+          "naiveMape": 25.56,
+          "winRate": 33.3,
+          "dirAcc": 41.0
         }
       ],
       "overall": {
-        "n": 308,
-        "modelMape": 31.84,
-        "naiveMape": 16.72,
-        "winRate": 20.1,
-        "dirAcc": 34.4,
-        "alwaysUpDirAcc": 59.7,
-        "underRate": 79.2,
-        "pValue": 0.995
+        "n": 315,
+        "modelMape": 31.4,
+        "naiveMape": 16.5,
+        "winRate": 20.0,
+        "dirAcc": 34.9,
+        "alwaysUpDirAcc": 59.4,
+        "underRate": 78.7,
+        "pValue": 0.994
       },
       "procurement": {
-        "n": 44,
+        "n": 45,
         "horizonWeeks": 4,
-        "alwaysNow": 556.14,
-        "model": 583.91,
-        "modelPct": 4.99,
-        "perfectPct": -7.87,
-        "waitRate": 86.4,
+        "alwaysNow": 553.38,
+        "model": 580.54,
+        "modelPct": 4.91,
+        "perfectPct": -7.65,
+        "waitRate": 84.4,
         "waitCount": 38,
         "waitCorrect": 10
       },
@@ -104,45 +104,45 @@
       "forecast": [
         {
           "h": 1,
-          "week": "2026-12-14",
-          "value": 412.39,
-          "changePct": -14.21
+          "week": "2026-12-21",
+          "value": 501.15,
+          "changePct": 0.79
         },
         {
           "h": 2,
-          "week": "2026-12-21",
-          "value": 428.14,
-          "changePct": -10.94
+          "week": "2026-12-28",
+          "value": 499.54,
+          "changePct": 0.46
         },
         {
           "h": 3,
-          "week": "2026-12-28",
-          "value": 428.94,
-          "changePct": -10.77
+          "week": "2027-01-04",
+          "value": 441.71,
+          "changePct": -11.17
         },
         {
           "h": 4,
-          "week": "2027-01-04",
-          "value": 409.79,
-          "changePct": -14.75
+          "week": "2027-01-11",
+          "value": 468.04,
+          "changePct": -5.87
         },
         {
           "h": 5,
-          "week": "2027-01-11",
-          "value": 476.11,
-          "changePct": -0.96
+          "week": "2027-01-18",
+          "value": 508.57,
+          "changePct": 2.28
         },
         {
           "h": 6,
-          "week": "2027-01-18",
-          "value": 493.84,
-          "changePct": 2.73
+          "week": "2027-01-25",
+          "value": 480.95,
+          "changePct": -3.27
         },
         {
           "h": 7,
-          "week": "2027-01-25",
-          "value": 447.69,
-          "changePct": -6.87
+          "week": "2027-02-01",
+          "value": 459.77,
+          "changePct": -7.53
         }
       ]
     },
@@ -152,79 +152,79 @@
       "byHorizon": [
         {
           "h": 1,
-          "n": 50,
-          "modelMape": 8.62,
-          "naiveMape": 7.98,
-          "winRate": 48.0,
-          "dirAcc": 52.0
+          "n": 51,
+          "modelMape": 8.46,
+          "naiveMape": 7.76,
+          "winRate": 47.1,
+          "dirAcc": 51.0
         },
         {
           "h": 2,
-          "n": 48,
-          "modelMape": 12.47,
-          "naiveMape": 11.8,
-          "winRate": 52.1,
-          "dirAcc": 62.5
+          "n": 49,
+          "modelMape": 12.33,
+          "naiveMape": 11.67,
+          "winRate": 51.0,
+          "dirAcc": 63.3
         },
         {
           "h": 3,
-          "n": 46,
-          "modelMape": 15.89,
-          "naiveMape": 13.93,
-          "winRate": 50.0,
-          "dirAcc": 63.0
+          "n": 47,
+          "modelMape": 16.13,
+          "naiveMape": 13.91,
+          "winRate": 48.9,
+          "dirAcc": 61.7
         },
         {
           "h": 4,
-          "n": 44,
-          "modelMape": 22.53,
-          "naiveMape": 17.44,
-          "winRate": 45.5,
-          "dirAcc": 70.5
+          "n": 45,
+          "modelMape": 22.21,
+          "naiveMape": 17.25,
+          "winRate": 46.7,
+          "dirAcc": 71.1
         },
         {
           "h": 5,
-          "n": 42,
-          "modelMape": 32.77,
-          "naiveMape": 20.55,
-          "winRate": 42.9,
-          "dirAcc": 61.9
+          "n": 43,
+          "modelMape": 32.27,
+          "naiveMape": 20.3,
+          "winRate": 41.9,
+          "dirAcc": 62.8
         },
         {
           "h": 6,
-          "n": 40,
-          "modelMape": 41.85,
-          "naiveMape": 23.28,
-          "winRate": 40.0,
-          "dirAcc": 57.5
+          "n": 41,
+          "modelMape": 41.02,
+          "naiveMape": 22.7,
+          "winRate": 39.0,
+          "dirAcc": 56.1
         },
         {
           "h": 7,
-          "n": 38,
-          "modelMape": 49.42,
-          "naiveMape": 25.82,
-          "winRate": 34.2,
-          "dirAcc": 55.3
+          "n": 39,
+          "modelMape": 48.54,
+          "naiveMape": 25.56,
+          "winRate": 33.3,
+          "dirAcc": 53.8
         }
       ],
       "overall": {
-        "n": 308,
-        "modelMape": 24.94,
-        "naiveMape": 16.72,
-        "winRate": 45.1,
-        "dirAcc": 60.4,
-        "alwaysUpDirAcc": 59.7,
-        "underRate": 35.4,
-        "pValue": 0.847
+        "n": 315,
+        "modelMape": 24.62,
+        "naiveMape": 16.5,
+        "winRate": 44.4,
+        "dirAcc": 60.0,
+        "alwaysUpDirAcc": 59.4,
+        "underRate": 36.2,
+        "pValue": 0.846
       },
       "procurement": {
-        "n": 44,
+        "n": 45,
         "horizonWeeks": 4,
-        "alwaysNow": 556.14,
-        "model": 549.13,
-        "modelPct": -1.26,
-        "perfectPct": -7.87,
-        "waitRate": 9.1,
+        "alwaysNow": 553.38,
+        "model": 546.98,
+        "modelPct": -1.16,
+        "perfectPct": -7.65,
+        "waitRate": 8.9,
         "waitCount": 4,
         "waitCorrect": 3
       },
@@ -232,45 +232,45 @@
       "forecast": [
         {
           "h": 1,
-          "week": "2026-12-14",
-          "value": 490.19,
-          "changePct": 1.97
+          "week": "2026-12-21",
+          "value": 505.42,
+          "changePct": 1.65
         },
         {
           "h": 2,
-          "week": "2026-12-21",
-          "value": 519.14,
-          "changePct": 7.99
+          "week": "2026-12-28",
+          "value": 503.04,
+          "changePct": 1.17
         },
         {
           "h": 3,
-          "week": "2026-12-28",
-          "value": 523.43,
-          "changePct": 8.88
+          "week": "2027-01-04",
+          "value": 532.1,
+          "changePct": 7.01
         },
         {
           "h": 4,
-          "week": "2027-01-04",
-          "value": 495.26,
-          "changePct": 3.03
+          "week": "2027-01-11",
+          "value": 547.01,
+          "changePct": 10.01
         },
         {
           "h": 5,
-          "week": "2027-01-11",
-          "value": 465.76,
-          "changePct": -3.11
+          "week": "2027-01-18",
+          "value": 505.56,
+          "changePct": 1.67
         },
         {
           "h": 6,
-          "week": "2027-01-18",
-          "value": 457.55,
-          "changePct": -4.82
+          "week": "2027-01-25",
+          "value": 469.05,
+          "changePct": -5.67
         },
         {
           "h": 7,
-          "week": "2027-01-25",
-          "value": 450.88,
-          "changePct": -6.21
+          "week": "2027-02-01",
+          "value": 427.75,
+          "changePct": -13.97
         }
       ]
     }
