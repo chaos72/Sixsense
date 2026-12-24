@@ -44,7 +44,7 @@ def frozen_limit(sid: str) -> int | None:
 SIGNAL_META = {
     "A-1": {"name": "대만 파운드리 주가",  "desc": "TSMC 70%·UMC 30% 주가 (각각 2025-06-16=100 정규화, Yahoo Finance)", "fmt": "pct"},
     "A-2": {"name": "빅테크 CapEx",        "desc": "빅테크 4사 분기 CapEx (SEC EDGAR, 분기 4개 관측)",     "fmt": "usd_b"},
-    "A-3": {"name": "관세청 메모리 수출",  "desc": "HS 854232 월간 수출액 USD (관세청 Open API)",          "fmt": "raw"},
+    "A-3": {"name": "관세청 디램 수출",    "desc": "디램(HS 8542321010) 월간 수출액 USD (관세청 Open API)",          "fmt": "raw"},
     "A-4": {"name": "반도체 재고지수",     "desc": "KOSIS 광업제조업동향조사 · 반도체 제조업(C261) 생산자제품 재고지수(원지수, 2020=100), 월간", "fmt": "raw"},
     "A-5": {"name": "AWS 스팟 가격",       "desc": "EC2 m6i.xlarge 스팟 시간당 USD (최근 90일)",            "fmt": "usd"},
     "A-6": {"name": "대만 침공 예측시장",  "desc": "Manifold Markets '2030년 전 중국의 대만 침공' 확률",    "fmt": "pct100"},

@@ -377,7 +377,7 @@ def test_v261_A3_한_달이라도_연결_실패면_전체_실패(ac, monkeypatch
         calls["n"] += 1
         if params["strtYymm"] == "202608":
             raise requests.exceptions.ReadTimeout("Read timed out")
-        return FakeResponse({"response": {"body": {"items": {"item": [{"expDlr": "1000000000"}]}}}})
+        return FakeResponse({"response": {"body": {"items": {"item": [{"hsCode": "8542321010", "expDlr": "1000000000"}]}}}})
     monkeypatch.setattr(ac.requests, "get", flaky)
     r = ac.run_one("A-3")
     assert r["status"] == "failed" and "네트워크" in r["reason"]
@@ -1178,3 +1178,59 @@ def test_v322_데이터_검사가_이전_값_사용_상태를_정상으로_인�
     f.write_text(f"export const SIXSENSE_DATA = {json.dumps(d, ensure_ascii=False)};\n")
     hits = [p for p in check_frontend_data(f) if "수집 상태" in p]
     assert len(hits) == 1 and "A-1" in hits[0]
+
+
+# ───────────── v3.2.2 · A-3 이 디램만 담고 있는데 '메모리 수출(HS 854232)'로 표시된 사고 (2026-12-24 발견) ─────────────
+_KCS_ROWS = [("8542321030", "플래시 메모리", "3140296286"), ("8542321010", "디램", "21802446026"),
+             ("8542323000", "복합구조칩 집적회로", "13973376691"), ("-", "-", "40307322034")]   # 2026-11 실제 값, 순서만 바꿈
+
+
+def _kcs_response(rows, xml):
+    items = [{"hsCode": h, "statKor": n, "expDlr": v} for h, n, v in rows]
+    r = FakeResponse({"response": {"body": {"items": {"item": items}}}})
+    if xml:   # 실제 관세청 응답은 XML
+        r.text = "<response><body><items>" + "".join(
+            "<item>" + "".join(f"<{k}>{v}</{k}>" for k, v in i.items()) + "</item>" for i in items) + "</items></body></response>"
+
+        def not_json():
+            raise ValueError("JSON 아님")
+        r.json = not_json
+    return r
+
+
+@pytest.mark.parametrize("xml", [True, False])
+def test_v322_A3_줄_순서가_바뀌어도_디램만_고름(ac, monkeypatch, xml):
+    monkeypatch.setenv("KCS_API_KEY", "test")
+    monkeypatch.setattr(ac.time, "sleep", lambda s: None)
+    monkeypatch.setattr(ac.requests, "get", lambda *a, **k: _kcs_response(_KCS_ROWS, xml))
+    data, _, source = ac.collect_A3_kcs()
+    assert {r["value"] for r in data} == {21802446026.0}
+    assert "디램" in source and "8542321010" in source and "메모리" not in source
+
+
+@pytest.mark.parametrize("xml", [True, False])
+def test_v322_A3_응답에_디램이_없으면_저장하지_않음(ac, monkeypatch, xml):
+    monkeypatch.setenv("KCS_API_KEY", "test")
+    monkeypatch.setattr(ac.time, "sleep", lambda s: None)
+    monkeypatch.setattr(ac.requests, "get", lambda *a, **k: _kcs_response([r for r in _KCS_ROWS if r[1] != "디램"], xml))
+    r = ac.run_one("A-3")
+    assert r["status"] == "failed" and "디램" in r["reason"]
+    assert not (ac.HIST_DIR / "A-3.json").exists()
+
+
+def test_v322_A3_아직_발표되지_않은_달은_건너뜀(ac, monkeypatch):
+    monkeypatch.setenv("KCS_API_KEY", "test")
+    monkeypatch.setattr(ac.time, "sleep", lambda s: None)
+    monkeypatch.setattr(ac, "END_D", date(2026, 12, 24))
+    monkeypatch.setattr(ac.requests, "get", lambda url, params=None, timeout=None:
+                        _kcs_response([] if params["strtYymm"] == "202612" else _KCS_ROWS, True))
+    assert ac.run_one("A-3")["status"] == "ok"
+
+
+def test_v322_A3_이름과_데이터_검사가_디램_기준(tmp_path):
+    from build_frontend_data import SIGNAL_META
+    from data_checks import RULES
+    meta = SIGNAL_META["A-3"]
+    assert "디램" in meta["name"] and "메모리" not in meta["name"] and "8542321010" in meta["desc"]
+    old_source = "관세청 data.go.kr Itemtrade HS 854232 (메모리) 월간 수출 (18개월, USD)"
+    assert not all(w in old_source for w in RULES["A-3"]["words"])      # 옛 이름의 자료는 검사에 걸려야 함

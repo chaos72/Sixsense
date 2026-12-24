@@ -423,8 +423,24 @@ def collect_B3_reddit():
 # ──────────────────────────────────────────────────────────────────────────────
 # A-3 관세청 수출 — KCS_API_KEY 필요
 # ──────────────────────────────────────────────────────────────────────────────
+A3_DRAM_HS = "8542321010"   # 디램
+
+
+def _kcs_items(r) -> list[dict]:
+    """관세청 응답의 줄 목록 — 실제로는 XML 로 오고, JSON 으로 와도 같은 모양으로 돌려준다."""
+    try:
+        items = r.json().get("response", {}).get("body", {}).get("items", {}).get("item", [])
+        return [items] if isinstance(items, dict) else items
+    except ValueError:
+        from xml.etree import ElementTree as ET
+        return [{c.tag: c.text for c in item} for item in ET.fromstring(r.text).iter("item")]
+
+
 def collect_A3_kcs():
-    """관세청 무역통계 API (data.go.kr) — HS 854232 (메모리) 월별 수출액.
+    """관세청 무역통계 API (data.go.kr) — 디램(HS 8542321010) 월별 수출액.
+
+    HS 854232(메모리)를 조회하면 디램·에스램·플래시·복합구조칩 등과 총계가 여러 줄로 온다.
+    v3.2.1 까지는 첫 줄(디램)만 읽으면서 이름을 '메모리 수출'로 적었다 → 품목번호로 디램을 고른다 (v3.2.2).
 
     엔드포인트: https://apis.data.go.kr/1220000/Itemtrade/getItemtradeList
     HS 코드 정정 (관세청조회코드 Excel 기준):
@@ -445,7 +461,7 @@ def collect_A3_kcs():
             "serviceKey": key,
             "strtYymm": ym,
             "endYymm": ym,
-            "hsSgn": "854232",     # 메모리 (이전 854231=프로세서 오류)
+            "hsSgn": "854232",     # 메모리 묶음 (이전 854231=프로세서 오류) — 이 중 디램 줄만 사용
             "imexTpcd": "1",       # 수출 (이전 expoImpoTp 잘못된 파라미터명)
             "type": "json",
         }
@@ -459,25 +475,12 @@ def collect_A3_kcs():
                     "  (3) encoding/decoding 키 혼동 — 마이페이지에서 두 종류 확인"
                 )
             r.raise_for_status()
-            # JSON 응답 우선 시도
-            try:
-                j = r.json()
-                items = j.get("response", {}).get("body", {}).get("items", {}).get("item", [])
-                if isinstance(items, dict):
-                    items = [items]
-                if items:
-                    amt = float(items[0].get("expDlr", 0))
-                    d = date(year, month, 1)
-                    monthly.append((d, amt))
-            except (ValueError, KeyError):
-                # XML fallback
-                from xml.etree import ElementTree as ET
-                root = ET.fromstring(r.text)
-                for item in root.iter("item"):
-                    amt_el = item.find("expDlr")
-                    if amt_el is not None and amt_el.text:
-                        monthly.append((date(year, month, 1), float(amt_el.text)))
-                        break
+            items = _kcs_items(r)
+            if items:   # 0줄 = 아직 발표되지 않은 달
+                dram = [i for i in items if i.get("hsCode") == A3_DRAM_HS and i.get("expDlr")]
+                if len(dram) != 1:
+                    raise RuntimeError(f"관세청 {ym} 응답에 디램(HS {A3_DRAM_HS}) 줄이 {len(dram)}개 — 1개여야 함, 저장하지 않음")
+                monthly.append((date(year, month, 1), float(dram[0]["expDlr"])))
         except RuntimeError:
             raise
         except Exception as e:
@@ -497,7 +500,7 @@ def collect_A3_kcs():
             "data.go.kr 마이페이지에서 Itemtrade 서비스 활성화 상태 확인 필요."
         )
     data = _ffill_monthly_to_weekly(monthly)
-    return data, "real", f"관세청 data.go.kr Itemtrade HS 854232 (메모리) 월간 수출 ({len(monthly)}개월, USD)"
+    return data, "real", f"관세청 Itemtrade HS {A3_DRAM_HS} (디램) 월간 수출 ({len(monthly)}개월, USD)"
 
 
 # ──────────────────────────────────────────────────────────────────────────────

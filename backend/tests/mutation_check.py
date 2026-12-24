@@ -117,6 +117,10 @@ MUTATIONS = [
      '"kept" if sid in failed else "ok")', '"ok")'),
     ("v3.2.2 공개되는 실패 기록에서 주소·키를 지우지 않음", "auto_collectors.py",
      '_public_reason(r.get("reason") or r["status"])', '(r.get("reason") or r["status"])'),
+    ("v3.2.2 A-3 품목번호를 보지 않고 응답 첫 줄을 사용", "auto_collectors.py",
+     'dram = [i for i in items if i.get("hsCode") == A3_DRAM_HS and i.get("expDlr")]', "dram = items[:1]"),
+    ("v3.2.2 A-3 이름을 다시 '메모리 수출'로 (실제 값은 디램만)", "build_frontend_data.py",
+     '"관세청 디램 수출"', '"관세청 메모리 수출"'),
     ("v2.3.1 신선도: 기준금리도 같은 값 검사", "build_frontend_data.py",
      "    if sid in NO_FROZEN_CHECK:\n        return None\n", ""),
 ]
