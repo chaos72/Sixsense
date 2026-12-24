@@ -1,8 +1,116 @@
 {
   "signals": {
-    "A-3": {
+    "A-1": {
       "ok": true,
-      "at": "2026-12-24T04:40:41Z",
+      "at": "2026-12-24T04:44:46Z",
+      "reason": null,
+      "failStreak": 0
+    },
+    "A-3": {
+      "ok": false,
+      "at": "2026-12-24T04:44:01Z",
+      "reason": "네트워크 오류(다음 실행에서 재시도): 관세청 연결 실패 2개월 — 해외 IP 차단·시간 초과 가능성, 기존 값 유지 (한국에서 로컬 수집으로 보충)",
+      "failStreak": 1
+    },
+    "A-4": {
+      "ok": true,
+      "at": "2026-12-24T04:44:02Z",
+      "reason": null,
+      "failStreak": 0
+    },
+    "A-6": {
+      "ok": true,
+      "at": "2026-12-24T04:44:08Z",
+      "reason": null,
+      "failStreak": 0
+    },
+    "A-7": {
+      "ok": true,
+      "at": "2026-12-24T04:44:46Z",
+      "reason": null,
+      "failStreak": 0
+    },
+    "B-1": {
+      "ok": true,
+      "at": "2026-12-24T04:44:13Z",
+      "reason": null,
+      "failStreak": 0
+    },
+    "B-2": {
+      "ok": true,
+      "at": "2026-12-24T04:44:30Z",
+      "reason": null,
+      "failStreak": 0
+    },
+    "B-3": {
+      "ok": true,
+      "at": "2026-12-24T04:44:30Z",
+      "reason": null,
+      "failStreak": 0
+    },
+    "B-4": {
+      "ok": true,
+      "at": "2026-12-24T04:44:31Z",
+      "reason": null,
+      "failStreak": 0
+    },
+    "B-5": {
+      "ok": true,
+      "at": "2026-12-24T04:44:36Z",
+      "reason": null,
+      "failStreak": 0
+    },
+    "B-6": {
+      "ok": true,
+      "at": "2026-12-24T04:44:40Z",
+      "reason": null,
+      "failStreak": 0
+    },
+    "B-7": {
+      "ok": true,
+      "at": "2026-12-24T04:44:44Z",
+      "reason": null,
+      "failStreak": 0
+    },
+    "macro-cu": {
+      "ok": true,
+      "at": "2026-12-24T04:44:46Z",
+      "reason": null,
+      "failStreak": 0
+    },
+    "macro-dxy": {
+      "ok": true,
+      "at": "2026-12-24T04:44:46Z",
+      "reason": null,
+      "failStreak": 0
+    },
+    "macro-fed": {
+      "ok": true,
+      "at": "2026-12-24T04:44:50Z",
+      "reason": null,
+      "failStreak": 0
+    },
+    "macro-krw": {
+      "ok": true,
+      "at": "2026-12-24T04:44:46Z",
+      "reason": null,
+      "failStreak": 0
+    },
+    "macro-pmi": {
+      "ok": true,
+      "at": "2026-12-24T04:44:55Z",
+      "reason": null,
+      "failStreak": 0
+    },
+    "macro-ust10": {
+      "ok": true,
+      "at": "2026-12-24T04:44:51Z",
+      "reason": null,
+      "failStreak": 0
+    },
+    "target-dram": {
+      "ok": true,
+      "at": "2026-12-24T04:44:45Z",
       "reason": null,
       "failStreak": 0
     }

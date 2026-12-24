@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-22",
+  "runAt": "2026-12-24",
   "dataWeeks": 80,
   "dataRange": [
     "2025-06-16",
@@ -15,7 +15,7 @@
   ],
   "current": {
     "week": "2026-12-21",
-    "value": 531.58
+    "value": 510.07
   },
   "variants": [
     {
@@ -25,56 +25,56 @@
         {
           "h": 1,
           "n": 52,
-          "modelMape": 23.35,
-          "naiveMape": 7.7,
+          "modelMape": 23.43,
+          "naiveMape": 7.77,
           "winRate": 17.3,
-          "dirAcc": 42.3
+          "dirAcc": 40.4
         },
         {
           "h": 2,
           "n": 50,
-          "modelMape": 28.07,
-          "naiveMape": 11.62,
+          "modelMape": 28.0,
+          "naiveMape": 11.54,
           "winRate": 12.0,
           "dirAcc": 34.0
         },
         {
           "h": 3,
           "n": 48,
-          "modelMape": 31.35,
-          "naiveMape": 13.84,
+          "modelMape": 31.29,
+          "naiveMape": 13.76,
           "winRate": 14.6,
           "dirAcc": 25.0
         },
         {
           "h": 4,
           "n": 46,
-          "modelMape": 32.74,
-          "naiveMape": 17.31,
+          "modelMape": 32.66,
+          "naiveMape": 17.24,
           "winRate": 21.7,
           "dirAcc": 28.3
         },
         {
           "h": 5,
           "n": 44,
-          "modelMape": 34.03,
-          "naiveMape": 20.14,
+          "modelMape": 33.94,
+          "naiveMape": 20.07,
           "winRate": 20.5,
           "dirAcc": 34.1
         },
         {
           "h": 6,
           "n": 42,
-          "modelMape": 34.39,
-          "naiveMape": 22.32,
+          "modelMape": 34.5,
+          "naiveMape": 22.37,
           "winRate": 28.6,
-          "dirAcc": 42.9
+          "dirAcc": 40.5
         },
         {
           "h": 7,
           "n": 40,
-          "modelMape": 34.92,
-          "naiveMape": 25.01,
+          "modelMape": 34.99,
+          "naiveMape": 24.91,
           "winRate": 35.0,
           "dirAcc": 42.5
         }
@@ -82,11 +82,11 @@
       "overall": {
         "n": 322,
         "modelMape": 30.95,
-        "naiveMape": 16.36,
+        "naiveMape": 16.31,
         "winRate": 20.8,
-        "dirAcc": 35.4,
-        "alwaysUpDirAcc": 61.2,
-        "underRate": 78.6,
+        "dirAcc": 34.8,
+        "alwaysUpDirAcc": 60.6,
+        "underRate": 78.3,
         "pValue": 0.994
       },
       "procurement": {
@@ -105,44 +105,44 @@
         {
           "h": 1,
           "week": "2026-12-28",
-          "value": 505.09,
-          "changePct": -4.98
+          "value": 479.64,
+          "changePct": -5.97
         },
         {
           "h": 2,
           "week": "2027-01-04",
-          "value": 495.03,
-          "changePct": -6.87
+          "value": 478.86,
+          "changePct": -6.12
         },
         {
           "h": 3,
           "week": "2027-01-11",
-          "value": 470.09,
-          "changePct": -11.57
+          "value": 451.44,
+          "changePct": -11.49
         },
         {
           "h": 4,
           "week": "2027-01-18",
-          "value": 506.19,
-          "changePct": -4.77
+          "value": 476.0,
+          "changePct": -6.68
         },
         {
           "h": 5,
           "week": "2027-01-25",
-          "value": 536.2,
-          "changePct": 0.87
+          "value": 511.81,
+          "changePct": 0.34
         },
         {
           "h": 6,
           "week": "2027-02-01",
-          "value": 531.68,
-          "changePct": 0.02
+          "value": 539.53,
+          "changePct": 5.78
         },
         {
           "h": 7,
           "week": "2027-02-08",
-          "value": 475.78,
-          "changePct": -10.5
+          "value": 473.62,
+          "changePct": -7.15
         }
       ]
     },
@@ -153,67 +153,67 @@
         {
           "h": 1,
           "n": 52,
-          "modelMape": 8.33,
-          "naiveMape": 7.7,
+          "modelMape": 8.42,
+          "naiveMape": 7.77,
           "winRate": 48.1,
-          "dirAcc": 53.8
+          "dirAcc": 51.9
         },
         {
           "h": 2,
           "n": 50,
-          "modelMape": 12.21,
-          "naiveMape": 11.62,
-          "winRate": 52.0,
+          "modelMape": 12.29,
+          "naiveMape": 11.54,
+          "winRate": 50.0,
           "dirAcc": 62.0
         },
         {
           "h": 3,
           "n": 48,
-          "modelMape": 16.11,
-          "naiveMape": 13.84,
+          "modelMape": 16.03,
+          "naiveMape": 13.76,
           "winRate": 47.9,
           "dirAcc": 60.4
         },
         {
           "h": 4,
           "n": 46,
-          "modelMape": 22.38,
-          "naiveMape": 17.31,
+          "modelMape": 22.31,
+          "naiveMape": 17.24,
           "winRate": 45.7,
           "dirAcc": 69.6
         },
         {
           "h": 5,
           "n": 44,
-          "modelMape": 32.27,
-          "naiveMape": 20.14,
+          "modelMape": 32.2,
+          "naiveMape": 20.07,
           "winRate": 40.9,
           "dirAcc": 59.1
         },
         {
           "h": 6,
           "n": 42,
-          "modelMape": 40.37,
-          "naiveMape": 22.32,
+          "modelMape": 40.27,
+          "naiveMape": 22.37,
           "winRate": 38.1,
-          "dirAcc": 54.8
+          "dirAcc": 57.1
         },
         {
           "h": 7,
           "n": 40,
-          "modelMape": 47.57,
-          "naiveMape": 25.01,
+          "modelMape": 47.49,
+          "naiveMape": 24.91,
           "winRate": 32.5,
           "dirAcc": 52.5
         }
       ],
       "overall": {
         "n": 322,
-        "modelMape": 24.42,
-        "naiveMape": 16.36,
-        "winRate": 44.1,
+        "modelMape": 24.4,
+        "naiveMape": 16.31,
+        "winRate": 43.8,
         "dirAcc": 59.0,
-        "alwaysUpDirAcc": 61.2,
+        "alwaysUpDirAcc": 60.6,
         "underRate": 37.3,
         "pValue": 0.857
       },
@@ -221,8 +221,8 @@
         "n": 46,
         "horizonWeeks": 4,
         "alwaysNow": 551.16,
-        "model": 546.65,
-        "modelPct": -0.82,
+        "model": 546.18,
+        "modelPct": -0.9,
         "perfectPct": -7.51,
         "waitRate": 10.9,
         "waitCount": 5,
@@ -233,44 +233,44 @@
         {
           "h": 1,
           "week": "2026-12-28",
-          "value": 539.48,
-          "changePct": 1.49
+          "value": 532.52,
+          "changePct": 4.4
         },
         {
           "h": 2,
           "week": "2027-01-04",
-          "value": 565.0,
-          "changePct": 6.29
+          "value": 533.94,
+          "changePct": 4.68
         },
         {
           "h": 3,
           "week": "2027-01-11",
-          "value": 580.72,
-          "changePct": 9.24
+          "value": 548.61,
+          "changePct": 7.55
         },
         {
           "h": 4,
           "week": "2027-01-18",
-          "value": 602.49,
-          "changePct": 13.34
+          "value": 574.35,
+          "changePct": 12.6
         },
         {
           "h": 5,
           "week": "2027-01-25",
-          "value": 588.13,
-          "changePct": 10.64
+          "value": 565.36,
+          "changePct": 10.84
         },
         {
           "h": 6,
           "week": "2027-02-01",
-          "value": 637.44,
-          "changePct": 19.91
+          "value": 607.63,
+          "changePct": 19.13
         },
         {
           "h": 7,
           "week": "2027-02-08",
-          "value": 549.47,
-          "changePct": 3.37
+          "value": 517.41,
+          "changePct": 1.44
         }
       ]
     }

@@ -2,30 +2,30 @@
 // DO NOT EDIT MANUALLY — regenerate via: python3 pipelines/build_frontend_data.py
 // 데이터 소스: backend/data/historical/* + backend/data/validation/latest.json
 //             + backend/data/news/latest.json + backend/data/events/latest.json
-// 생성 시각: 2026-12-24T04:40:41.154076Z
-// 뉴스/이벤트: news 10건 (Gemini LLM 분류, 2026-12-22) · events 5건 (기상이변 제외)
+// 생성 시각: 2026-12-24T04:46:43.303708Z
+// 뉴스/이벤트: news 10건 (Gemini LLM 분류, 2026-12-24) · events 10건 (기상이변 제외)
 
 export const SIXSENSE_DATA = {
   "meta": {
-    "current": 531.58,
-    "currentChange": "+0.5%",
+    "current": 510.07,
+    "currentChange": "-3.6%",
     "unitLabel": "메모리 3사 주가지수",
     "unitDesc": "MU 50% · SK하이닉스 30% · 삼성전자 20% 주가 가중, 2025-06-16 = 100",
     "unitShort": "pt",
     "proxyNote": "실제 DRAM 계약가가 아닌 대용 지표입니다.",
-    "updated": "2026-12-24 13:40 KST",
-    "updatedAt": "2026-12-24T04:40:41Z",
+    "updated": "2026-12-24 13:46 KST",
+    "updatedAt": "2026-12-24T04:46:43Z",
     "insight": {
-      "headline": "메모리 3사 지수 반등 및 HBM 공급 부족 심화",
-      "summary": "메모리 3사 주가지수는 531.6pt로 4주간 17.7% 상승하며 단기 반등세를 보였으나 13주 기준으로는 29.2% 하락한 상태다. 마이크론의 2027년 **HBM 완판** 예고와 전자업계의 **D램 부족** 대응을 위한 워룸 가동 등 공급망 긴장이 관찰된다. B-6 HBM 뉴스 감성은 +0.80으로 긍정적이나, B-1 실적 뉴스 감성은 -0.20으로 대조적이다. 향후 **반도체 재고지수**(119.2)의 변화와 대만 노조 농성 등 공급 차질 변수를 주시해야 한다.",
-      "tone": "pos",
+      "headline": "메모리 3사 주가지수 510.1 pt 기록",
+      "summary": "메모리 3사 주가지수는 현재 **510.1 pt**로 1주 전 대비 -3.6%, 4주 전 대비 +13.0%, 13주 전 대비 -32.1%의 변동을 보였다. 수집된 신호 중 대만 파운드리 주가는 163.98, 관세청 디램 수출은 **21,802,446,026 USD**를 기록했다. 최근 중국 AI 하이퍼스케일러의 메모리 구매 축소와 베이징의 희토류 전면 금지 저울질 등 주요 뉴스가 확인되었으며, 대만 반도체 수출 및 주문 급증세와 중고 RAM 탑재 게이밍 PC 등장 소식이 함께 보고되었다.",
+      "tone": "neu",
       "keySignals": [
+        "A-1",
         "A-3",
-        "A-4",
-        "B-6"
+        "A-4"
       ],
-      "model": "Gemini gemini-3-flash-preview",
-      "generatedAt": "2026-12-22T02:38:43"
+      "model": "Gemini gemini-2.5-flash",
+      "generatedAt": "2026-12-24T04:46:40"
     }
   },
   "history": [
@@ -338,14 +338,14 @@ export const SIXSENSE_DATA = {
     {
       "week": 0,
       "date": "2026-12-21",
-      "value": 531.58,
+      "value": 510.07,
       "type": "actual"
     }
   ],
   "trend": {
-    "change1w": 0.5,
-    "change4w": 17.7,
-    "change13w": -29.2,
+    "change1w": -3.6,
+    "change4w": 13.0,
+    "change13w": -32.1,
     "high52": {
       "value": 900.37,
       "date": "2026-06-15"
@@ -357,7 +357,7 @@ export const SIXSENSE_DATA = {
     "weeklyVol13w": 10.2
   },
   "validation": {
-    "runAt": "2026-12-22",
+    "runAt": "2026-12-24",
     "dataWeeks": 80,
     "dataRange": [
       "2025-06-16",
@@ -373,7 +373,7 @@ export const SIXSENSE_DATA = {
     ],
     "current": {
       "week": "2026-12-21",
-      "value": 531.58
+      "value": 510.07
     },
     "variants": [
       {
@@ -383,56 +383,56 @@ export const SIXSENSE_DATA = {
           {
             "h": 1,
             "n": 52,
-            "modelMape": 23.35,
-            "naiveMape": 7.7,
+            "modelMape": 23.43,
+            "naiveMape": 7.77,
             "winRate": 17.3,
-            "dirAcc": 42.3
+            "dirAcc": 40.4
           },
           {
             "h": 2,
             "n": 50,
-            "modelMape": 28.07,
-            "naiveMape": 11.62,
+            "modelMape": 28.0,
+            "naiveMape": 11.54,
             "winRate": 12.0,
             "dirAcc": 34.0
           },
           {
             "h": 3,
             "n": 48,
-            "modelMape": 31.35,
-            "naiveMape": 13.84,
+            "modelMape": 31.29,
+            "naiveMape": 13.76,
             "winRate": 14.6,
             "dirAcc": 25.0
           },
           {
             "h": 4,
             "n": 46,
-            "modelMape": 32.74,
-            "naiveMape": 17.31,
+            "modelMape": 32.66,
+            "naiveMape": 17.24,
             "winRate": 21.7,
             "dirAcc": 28.3
           },
           {
             "h": 5,
             "n": 44,
-            "modelMape": 34.03,
-            "naiveMape": 20.14,
+            "modelMape": 33.94,
+            "naiveMape": 20.07,
             "winRate": 20.5,
             "dirAcc": 34.1
           },
           {
             "h": 6,
             "n": 42,
-            "modelMape": 34.39,
-            "naiveMape": 22.32,
+            "modelMape": 34.5,
+            "naiveMape": 22.37,
             "winRate": 28.6,
-            "dirAcc": 42.9
+            "dirAcc": 40.5
           },
           {
             "h": 7,
             "n": 40,
-            "modelMape": 34.92,
-            "naiveMape": 25.01,
+            "modelMape": 34.99,
+            "naiveMape": 24.91,
             "winRate": 35.0,
             "dirAcc": 42.5
           }
@@ -440,11 +440,11 @@ export const SIXSENSE_DATA = {
         "overall": {
           "n": 322,
           "modelMape": 30.95,
-          "naiveMape": 16.36,
+          "naiveMape": 16.31,
           "winRate": 20.8,
-          "dirAcc": 35.4,
-          "alwaysUpDirAcc": 61.2,
-          "underRate": 78.6,
+          "dirAcc": 34.8,
+          "alwaysUpDirAcc": 60.6,
+          "underRate": 78.3,
           "pValue": 0.994
         },
         "procurement": {
@@ -463,44 +463,44 @@ export const SIXSENSE_DATA = {
           {
             "h": 1,
             "week": "2026-12-28",
-            "value": 505.09,
-            "changePct": -4.98
+            "value": 479.64,
+            "changePct": -5.97
           },
           {
             "h": 2,
             "week": "2027-01-04",
-            "value": 495.03,
-            "changePct": -6.87
+            "value": 478.86,
+            "changePct": -6.12
           },
           {
             "h": 3,
             "week": "2027-01-11",
-            "value": 470.09,
-            "changePct": -11.57
+            "value": 451.44,
+            "changePct": -11.49
           },
           {
             "h": 4,
             "week": "2027-01-18",
-            "value": 506.19,
-            "changePct": -4.77
+            "value": 476.0,
+            "changePct": -6.68
           },
           {
             "h": 5,
             "week": "2027-01-25",
-            "value": 536.2,
-            "changePct": 0.87
+            "value": 511.81,
+            "changePct": 0.34
           },
           {
             "h": 6,
             "week": "2027-02-01",
-            "value": 531.68,
-            "changePct": 0.02
+            "value": 539.53,
+            "changePct": 5.78
           },
           {
             "h": 7,
             "week": "2027-02-08",
-            "value": 475.78,
-            "changePct": -10.5
+            "value": 473.62,
+            "changePct": -7.15
           }
         ]
       },
@@ -511,67 +511,67 @@ export const SIXSENSE_DATA = {
           {
             "h": 1,
             "n": 52,
-            "modelMape": 8.33,
-            "naiveMape": 7.7,
+            "modelMape": 8.42,
+            "naiveMape": 7.77,
             "winRate": 48.1,
-            "dirAcc": 53.8
+            "dirAcc": 51.9
           },
           {
             "h": 2,
             "n": 50,
-            "modelMape": 12.21,
-            "naiveMape": 11.62,
-            "winRate": 52.0,
+            "modelMape": 12.29,
+            "naiveMape": 11.54,
+            "winRate": 50.0,
             "dirAcc": 62.0
           },
           {
             "h": 3,
             "n": 48,
-            "modelMape": 16.11,
-            "naiveMape": 13.84,
+            "modelMape": 16.03,
+            "naiveMape": 13.76,
             "winRate": 47.9,
             "dirAcc": 60.4
           },
           {
             "h": 4,
             "n": 46,
-            "modelMape": 22.38,
-            "naiveMape": 17.31,
+            "modelMape": 22.31,
+            "naiveMape": 17.24,
             "winRate": 45.7,
             "dirAcc": 69.6
           },
           {
             "h": 5,
             "n": 44,
-            "modelMape": 32.27,
-            "naiveMape": 20.14,
+            "modelMape": 32.2,
+            "naiveMape": 20.07,
             "winRate": 40.9,
             "dirAcc": 59.1
           },
           {
             "h": 6,
             "n": 42,
-            "modelMape": 40.37,
-            "naiveMape": 22.32,
+            "modelMape": 40.27,
+            "naiveMape": 22.37,
             "winRate": 38.1,
-            "dirAcc": 54.8
+            "dirAcc": 57.1
           },
           {
             "h": 7,
             "n": 40,
-            "modelMape": 47.57,
-            "naiveMape": 25.01,
+            "modelMape": 47.49,
+            "naiveMape": 24.91,
             "winRate": 32.5,
             "dirAcc": 52.5
           }
         ],
         "overall": {
           "n": 322,
-          "modelMape": 24.42,
-          "naiveMape": 16.36,
-          "winRate": 44.1,
+          "modelMape": 24.4,
+          "naiveMape": 16.31,
+          "winRate": 43.8,
           "dirAcc": 59.0,
-          "alwaysUpDirAcc": 61.2,
+          "alwaysUpDirAcc": 60.6,
           "underRate": 37.3,
           "pValue": 0.857
         },
@@ -579,8 +579,8 @@ export const SIXSENSE_DATA = {
           "n": 46,
           "horizonWeeks": 4,
           "alwaysNow": 551.16,
-          "model": 546.65,
-          "modelPct": -0.82,
+          "model": 546.18,
+          "modelPct": -0.9,
           "perfectPct": -7.51,
           "waitRate": 10.9,
           "waitCount": 5,
@@ -591,44 +591,44 @@ export const SIXSENSE_DATA = {
           {
             "h": 1,
             "week": "2026-12-28",
-            "value": 539.48,
-            "changePct": 1.49
+            "value": 532.52,
+            "changePct": 4.4
           },
           {
             "h": 2,
             "week": "2027-01-04",
-            "value": 565.0,
-            "changePct": 6.29
+            "value": 533.94,
+            "changePct": 4.68
           },
           {
             "h": 3,
             "week": "2027-01-11",
-            "value": 580.72,
-            "changePct": 9.24
+            "value": 548.61,
+            "changePct": 7.55
           },
           {
             "h": 4,
             "week": "2027-01-18",
-            "value": 602.49,
-            "changePct": 13.34
+            "value": 574.35,
+            "changePct": 12.6
           },
           {
             "h": 5,
             "week": "2027-01-25",
-            "value": 588.13,
-            "changePct": 10.64
+            "value": 565.36,
+            "changePct": 10.84
           },
           {
             "h": 6,
             "week": "2027-02-01",
-            "value": 637.44,
-            "changePct": 19.91
+            "value": 607.63,
+            "changePct": 19.13
           },
           {
             "h": 7,
             "week": "2027-02-08",
-            "value": 549.47,
-            "changePct": 3.37
+            "value": 517.41,
+            "changePct": 1.44
           }
         ]
       }
@@ -637,7 +637,7 @@ export const SIXSENSE_DATA = {
     "verdict": "불합격",
     "explanation": {
       "status": "ok",
-      "text": "이번 메모리 3사 주가지수 예측 모델은 모델 평균오차가 기준선 평균오차보다 높고 4주 예측의 p값이 0.05 미만이어야 한다는 합격 기준을 충족하지 못해 불합격했습니다. 앱이 쓰던 방식 (가격 수준 예측)은 예측이 실제보다 낮았던 비율이 78.6%에 달해 오르는 시장을 계속 낮게 보았고, 오르내림 적중률(35.4%)도 항상 오른다 찍기 적중률(61.2%)보다 낮았습니다. 개선 시도 (변화율 예측) 역시 p값이 0.857로 기준을 넘지 못했습니다. 이 결과는 80주의 데이터와 실제 DRAM 가격이 아닌 주가 대용 지표를 바탕으로 검증된 것입니다. 특히 '앱이 쓰던 방식 (가격 수준 예측)'은 지금 4주 뒤 예측 변화율이 -4.77%인 반면, '개선 시도 (변화율 예측)'는 13.34%로 두 방식의 지금 4주 뒤 예측이 서로 다릅니다.",
+      "text": "이번에 검증한 AI 모델은 기준선보다 평균오차가 더 크고 p값이 0.994와 0.857로 기준치인 0.05를 넘지 못해 불합격했습니다. 앱이 쓰던 방식 (가격 수준 예측)은 예측이 실제보다 낮았던 비율이 78.3%로 시장이 오를 때도 낮게 예측했고, 오르내림 적중률이 34.8%로 항상 오른다 찍기 적중률 60.6%보다 낮아 엉뚱하게 빗나갔습니다. 개선 시도 (변화율 예측) 역시 오르내림 적중률이 59.0%로 항상 오른다 찍기 적중률 60.6%를 넘지 못했습니다. 이번 분석은 80주의 한정된 데이터와 실제 DRAM 가격이 아닌 주가 대용 지표를 바탕으로 진행되었습니다. 두 방식의 지금 4주 뒤 예측을 보면 '앱이 쓰던 방식 (가격 수준 예측)'은 476.0 pt로 6.68% 하락할 것으로 본 반면, '개선 시도 (변화율 예측)'는 574.35 pt로 12.6% 상승할 것으로 나와 서로 다릅니다.",
       "model": "Gemini gemini-2.5-flash",
       "reason": null,
       "attempts": 1
@@ -648,8 +648,8 @@ export const SIXSENSE_DATA = {
       "id": "A-1",
       "name": "대만 파운드리 주가",
       "source": "Yahoo Finance: TSM",
-      "value": "+0.5%",
-      "num": 0.0054,
+      "value": "-2.0%",
+      "num": -0.0201,
       "tone": "neu",
       "desc": "TSMC 70%·UMC 30% 주가 (각각 2025-06-16=100 정규화, Yahoo Finance)",
       "spark": [
@@ -660,7 +660,7 @@ export const SIXSENSE_DATA = {
         0.509,
         0.208,
         0.437,
-        0.451
+        0.341
       ],
       "recent": [
         {
@@ -765,11 +765,11 @@ export const SIXSENSE_DATA = {
         },
         {
           "week": "2026-12-21",
-          "value": 168.2566
+          "value": 163.9799
         }
       ],
       "asOf": "2026-12-21",
-      "collectedAt": "2026-12-22",
+      "collectedAt": "2026-12-24",
       "dataSince": "2026-12-21",
       "stale": false,
       "staleReason": null
@@ -1029,7 +1029,7 @@ export const SIXSENSE_DATA = {
         }
       ],
       "asOf": "2026-12-21",
-      "collectedAt": "2026-12-22",
+      "collectedAt": "2026-12-24",
       "dataSince": "2026-10-05",
       "stale": false,
       "staleReason": null
@@ -1159,7 +1159,7 @@ export const SIXSENSE_DATA = {
         }
       ],
       "asOf": "2026-12-21",
-      "collectedAt": "2026-12-22",
+      "collectedAt": "2026-12-24",
       "dataSince": "2026-12-21",
       "stale": false,
       "staleReason": null
@@ -1168,25 +1168,21 @@ export const SIXSENSE_DATA = {
       "id": "A-7",
       "name": "구리 선물가",
       "source": "Yahoo Finance HG=F",
-      "value": "$5.38",
-      "num": 5.383,
+      "value": "$5.52",
+      "num": 5.516,
       "tone": "neu",
       "desc": "COMEX 구리 선물 HG=F (Yahoo Finance)",
       "spark": [
         1.0,
-        0.776,
-        0.648,
-        0.087,
-        0.125,
-        0.181,
-        0.006,
-        0.0
+        0.834,
+        0.113,
+        0.16,
+        0.234,
+        0.007,
+        0.0,
+        0.159
       ],
       "recent": [
-        {
-          "week": "2026-06-22",
-          "value": 6.1415
-        },
         {
           "week": "2026-06-29",
           "value": 6.1715
@@ -1286,11 +1282,15 @@ export const SIXSENSE_DATA = {
         {
           "week": "2026-12-14",
           "value": 5.383
+        },
+        {
+          "week": "2026-12-21",
+          "value": 5.516
         }
       ],
-      "asOf": "2026-12-14",
-      "collectedAt": "2026-12-22",
-      "dataSince": "2026-12-14",
+      "asOf": "2026-12-21",
+      "collectedAt": "2026-12-24",
+      "dataSince": "2026-12-21",
       "stale": false,
       "staleReason": null
     }
@@ -1421,7 +1421,7 @@ export const SIXSENSE_DATA = {
         }
       ],
       "asOf": "2026-12-21",
-      "collectedAt": "2026-12-22",
+      "collectedAt": "2026-12-24",
       "dataSince": "2026-12-21",
       "stale": false,
       "staleReason": null
@@ -1430,25 +1430,21 @@ export const SIXSENSE_DATA = {
       "id": "B-5",
       "name": "LTA 뉴스 감성",
       "source": "Google News 'LTA ratio'",
-      "value": "+0.00",
-      "num": 0.0,
-      "tone": "neu",
+      "value": "+0.80",
+      "num": 0.8,
+      "tone": "pos",
       "desc": "구글 뉴스 'LTA' 헤드라인 Gemini 감성 점수 (-1~+1)",
       "spark": [
-        0.889,
         0.889,
         0.889,
         1.0,
         0.889,
         0.889,
         0.556,
-        0.0
+        0.0,
+        0.889
       ],
       "recent": [
-        {
-          "week": "2026-04-06",
-          "value": 0.8
-        },
         {
           "week": "2026-05-04",
           "value": 0.8
@@ -1548,11 +1544,15 @@ export const SIXSENSE_DATA = {
         {
           "week": "2026-12-14",
           "value": 0.0
+        },
+        {
+          "week": "2026-12-21",
+          "value": 0.8
         }
       ],
-      "asOf": "2026-12-14",
-      "collectedAt": "2026-12-22",
-      "dataSince": "2026-12-14",
+      "asOf": "2026-12-21",
+      "collectedAt": "2026-12-24",
+      "dataSince": "2026-12-21",
       "stale": false,
       "staleReason": null
     },
@@ -1565,20 +1565,16 @@ export const SIXSENSE_DATA = {
       "tone": "pos",
       "desc": "구글 뉴스 'HBM' 헤드라인 Gemini 감성 점수 (-1~+1)",
       "spark": [
+        0.5,
         1.0,
-        0.471,
-        0.941,
-        0.941,
-        0.471,
-        0.941,
+        1.0,
+        0.5,
+        1.0,
         0.0,
-        0.941
+        1.0,
+        1.0
       ],
       "recent": [
-        {
-          "week": "2026-06-01",
-          "value": 0.8
-        },
         {
           "week": "2026-06-08",
           "value": 0.0
@@ -1678,10 +1674,14 @@ export const SIXSENSE_DATA = {
         {
           "week": "2026-12-14",
           "value": 0.8
+        },
+        {
+          "week": "2026-12-21",
+          "value": 0.8
         }
       ],
-      "asOf": "2026-12-14",
-      "collectedAt": "2026-12-22",
+      "asOf": "2026-12-21",
+      "collectedAt": "2026-12-24",
       "dataSince": "2026-12-14",
       "stale": false,
       "staleReason": null
@@ -1811,7 +1811,7 @@ export const SIXSENSE_DATA = {
         }
       ],
       "asOf": "2026-12-14",
-      "collectedAt": "2026-12-22",
+      "collectedAt": "2026-12-24",
       "dataSince": "2026-12-14",
       "stale": false,
       "staleReason": null
@@ -1820,55 +1820,25 @@ export const SIXSENSE_DATA = {
   "news": [
     {
       "date": "2026-12-18",
-      "title": "마이크론, 2027년 HBM 완판 및 D램 부족 심화 경고",
-      "titleEn": "Micron Has Already Sold All Its 2027 HBM and Warns of a Worsening DRAM Shortage",
-      "source": "Mezha",
-      "score": 0.95,
-      "tone": "pos",
-      "conf": 95,
+      "title": "중국 AI 하이퍼스케일러, 메모리 구매 축소",
+      "titleEn": "Chinese AI hyperscalers seek to reduce memory purchases under long-term commitments — 3D NAND and DRAM demand sinks due to tight US chip export restrictions - Tom's Hardware",
+      "source": "RSS",
+      "score": -0.85,
+      "tone": "neg",
+      "conf": 90,
       "hot": true,
-      "summary": "마이크론이 2027년 물량의 HBM을 이미 전량 판매했으며, D램 공급 부족 현상이 더욱 악화될 것이라고 경고했습니다. AI 수요 폭증으로 인한 공급난이 지속될 전망입니다.",
+      "summary": "미국의 강력한 반도체 수출 통제로 인해 중국 AI 하이퍼스케일러들이 장기 계약에 따른 메모리 구매 축소를 모색하고 있습니다. 이로 인해 3D NAND 및 DRAM 수요가 동반 하락하는 추세를 보이고 있습니다.",
       "effects": {
         "short": {
-          "tone": "pos",
+          "tone": "neg",
           "text": "단기 분석"
         },
         "mid": {
-          "tone": "pos",
+          "tone": "neg",
           "text": "중기 분석"
         },
         "long": {
-          "tone": "pos",
-          "text": "장기 분석"
-        }
-      },
-      "linked": [
-        "B-1 관련",
-        "B-6 관련"
-      ],
-      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFB4cmhnQUxXUGRtTXBMQlpGS25zLUF2VXFRcXNCZmNQWlQzei1Sbi0zeUtJalJpdFR1endVeXpzZW5zZS13Qm5GMlBZTUcyWmhEMnFDTThjTWhqTy0w0gFiQVVfeXFMTUpwQ1ZVWVB1RURnYVV2bWJlN1NfcHpMSUNha0c1Zmx3R3o0bnI1T1JFcEgzRGNKZDJYWTJ6cUJqdWxKamNUMmtWMXY2YTM3c1VjU3UxWHRscmZaX1ZacXZvd1E?oc=5"
-    },
-    {
-      "date": "2026-11-27",
-      "title": "D램 부족에 전자업계 '워룸' 가동 및 낱개 구매",
-      "titleEn": "DRAM shortage pushes electronics makers to set up 'war rooms' and buy as few as five chips at a time",
-      "source": "TweakTown",
-      "score": 0.9,
-      "tone": "pos",
-      "conf": 92,
-      "hot": true,
-      "summary": "극심한 D램 품귀 현상으로 인해 전자 제조사들이 비상 상황실을 설치하고 칩을 한 번에 5개씩 소량 구매하는 사태가 벌어지고 있습니다. 공급 불안정이 최고조에 달했습니다.",
-      "effects": {
-        "short": {
-          "tone": "pos",
-          "text": "단기 분석"
-        },
-        "mid": {
-          "tone": "pos",
-          "text": "중기 분석"
-        },
-        "long": {
-          "tone": "pos",
+          "tone": "neg",
           "text": "장기 분석"
         }
       },
@@ -1876,18 +1846,48 @@ export const SIXSENSE_DATA = {
         "A-4 관련",
         "B-5 관련"
       ],
-      "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQTW1pYXVuMi04WmdmSkwwbVNDbEpXbVkzY3VEUm1ma242S1hRYXdodXJNZnNiY0dRbGN4ajNSTWhZV1R5MWpScGJqWFBtNjg5WmpHLWlrWTdJTXBtUjZhWmJvMDN5Zld1THVKeGhsNktxS0dMYnF3Rl9mMW1CSDhKT2pSTWdlYldTelNHUEItbFRtbVlfRUhITERZUXdsSlVXQmdleGpEeWhGWVN2UUpZV1k1VC01ZzZKcnZiV2lFamUwbHg5QkFidkNzU0JTckZrNzlIYmZvNk54RjEzRjdXaQ?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxPNi1icXFBMXNhRU9yTm90bzZRdzg5UDJCOV9PNjRtakhQYVVETzc4b0hyWGIySkxIV05zMURYOF9sRUdhSmJkSkN3TWdLYWl5Qno5N0swM3RVdnl4LWI1OVB3MDN4dVJYX2N4OThXZjV2bFgwaEJlNG9kYjFJVkFnS3lUMkc3ZWF4QlhWOFV4X1cwRVkyc2diNjcta1NkcDJUdWV1YXI5X2dCbFJiZGJVMUhMMTlucHBTVTlFNVlJQXU0bjRTaTQ4aXNyN1MtalhsRV9DOEVTTXJGTXFjeHY4aEg4dzBaV2EyRmtPN1F5OEVUMnVqNlNHbWtseVd2eU55X0tjRmVzOHJTY1Yza25uT25ldUxtTm1wNUU4ZVNHa3dYdU91SXpYQWdn?oc=5"
+    },
+    {
+      "date": "2026-12-23",
+      "title": "베이징, 대미 CHIPS법 보복으로 희토류 전면 금지 저울질",
+      "titleEn": "Beijing Weighs Full Rare Earths Export Ban in Retaliation Against US CHIPS Act, Putting Global Semiconductor Supply Chain on Alert",
+      "source": "BigGo Finance",
+      "score": -0.82,
+      "tone": "neg",
+      "conf": 91,
+      "hot": true,
+      "summary": "중국 정부가 미 CHIPS법에 대한 보복 조치로 희토류 전면 수출 금지를 검토하면서 글로벌 반도체 공급망 전체가 비상 체제에 돌입했습니다. 생산 원가 상승 요인으로 작용합니다.",
+      "effects": {
+        "short": {
+          "tone": "neg",
+          "text": "단기 분석"
+        },
+        "mid": {
+          "tone": "neg",
+          "text": "중기 분석"
+        },
+        "long": {
+          "tone": "neg",
+          "text": "장기 분석"
+        }
+      },
+      "linked": [
+        "A-7 관련",
+        "A-6 관련"
+      ],
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFA4RXQ2dzJ3T2Z4WXhhV0ZoSk1UWVQzUmZ3TTVIeEE2Y3c1cl9SelFnenVhdDllTDJSTl9qSGRuSjAxWnRVRFhqLTItTWQ0RXRIQmxjemlWZ3ZFVUVrMGtuZ25kcF93RTFvaVhhaHZLSlVoa042VVE?oc=5"
     },
     {
       "date": "2026-12-19",
-      "title": "메모리 부족으로 중고 램 탑재 게이밍 PC 등장",
+      "title": "메모리 부족으로 중고 RAM 탑재 게이밍 PC 등장",
       "titleEn": "Memory shortage pushes brand-new gaming PCs to ship with used RAM — Unitcom pairs a single refurbished 16GB DDR4 stick with Ryzen chip starting at $1,112 - Tom's Hardware",
       "source": "RSS",
-      "score": 0.85,
+      "score": 0.8,
       "tone": "pos",
-      "conf": 90,
+      "conf": 88,
       "hot": true,
-      "summary": "심각한 메모리 부족 현상으로 인해 브랜드 신제품 게이밍 PC에 리퍼브 램이 장착되어 출시되고 있습니다. 부품 공급난이 완제품 시장까지 직접적인 타격을 주고 있음을 보여줍니다.",
+      "summary": "심각한 메모리 부족 현상으로 인해 브랜드 신형 게이밍 PC조차 리퍼브 16GB DDR4 RAM을 탑재해 출시되는 상황이 발생했습니다. 이는 부품 수급난의 현실을 단적으로 보여줍니다.",
       "effects": {
         "short": {
           "tone": "pos",
@@ -1909,15 +1909,15 @@ export const SIXSENSE_DATA = {
       "link": "https://news.google.com/rss/articles/CBMipwJBVV95cUxPWmNiNGtORnV3R1dzMWIxR0FwRVZjWWJsb3NNRk1fWXlnY203Q0Z1OXNaME1ycU9aWV9va1ZNYXJ3T1JBS3NWNUpwLUdwckVkMU9VZmJFM1BzV2pTQVE3Z3JiUUNKMVhSZDJtVWZlandEazNNSTRRQXZsdWQxTnJZR0hXd1VFUjl2QVQxWFUxS3VTTXUtUXlVWGZ6ZVVISnJhcW9MQUVXQlZRSngtazVFbVJYZXdUMzBfSzFtZmt0THB5ZGpFTG9STmg2azVEZlFkVjlKTzRCYmJxYkk5ek0zc1k4cVlmd0E1SnhPSTdoNWdrSEhydmViWWZZMmlfNElyc0s4bHRSQ19QN1h0b25IZU83TnF0ZDVJOUt2OFpvbmFCbndHeGxF?oc=5"
     },
     {
-      "date": "2026-12-07",
-      "title": "마이크론 대만 노조, 타오위안 시청 앞에서 무기한 단식 농성",
-      "titleEn": "Micron Taiwan union leaders launch indefinite hunger strike targeting Taoyuan City Hall — city hasn't recognized new cross-site union despite profit-share agreement with workers - Tom's Hardware",
-      "source": "RSS",
-      "score": 0.8,
+      "date": "2026-12-23",
+      "title": "미 의회 AI 칩 타겟, 베이징 희토류 금지로 맞대응 시사",
+      "titleEn": "Congress Targets China's Access To AI Chips. Beijing Could Hit Back With An Outright Rare Earth Export Ban.",
+      "source": "International Business Times",
+      "score": -0.8,
       "tone": "neg",
-      "conf": 85,
+      "conf": 89,
       "hot": true,
-      "summary": "마이크론 대만 지부 노조 간부들이 교섭 미인정을 규탄하며 타오위안 시청 앞에서 무기한 단식 농성에 돌입했습니다. 현지 생산 차질 리스크가 부각되고 있습니다.",
+      "summary": "미 의회가 중국의 AI 칩 접근을 차단하는 법안을 추진하자, 베이징 정부가 전면적인 희토류 수출 금지 조치로 맞대응할 가능성이 제기되었습니다. 원재료 수급 불안이 우려됩니다.",
       "effects": {
         "short": {
           "tone": "neg",
@@ -1933,21 +1933,21 @@ export const SIXSENSE_DATA = {
         }
       },
       "linked": [
-        "A-1 관련",
-        "B-2 관련"
+        "A-7 관련",
+        "B-4 관련"
       ],
-      "link": "https://news.google.com/rss/articles/CBMixAJBVV95cUxNMUVIYXUyd3BpbWtFQlFZNDNrN3lNQ2ZCdXFRa3daeTA5V0d3eDhJMnpMcWg3Z1pmMnJiR05pUkxub2hodGVkeXFpcmlSV2k0ZnBtam04anRhTDQ1Mmw3c1ZpbDJwS2pwamFEUmJPM2dXaURBaGp0VUVfVVltXzI1Q2l0QWVXbVd1TjhKeHVuZ05GUGRpZWJrM1g0MDQybU9QNHpZSll1T1EtWDhnQkFUNEJlS3FZUnRxdFU2ZzYtOEZoWHNqa3kyV0Vfd2pVQWo3SExEME5aYjNCOVkwcWlYN2dIX0RwQ2gxdkJFVWpwcmRHVWJvbTFSOFBmR2RXTG9BNEVyZldzdnJrZWlNZVZwYWhlb3IyazY5di1YRmdibHRrejFBbzcxSGhKN216UzEzLUdZcVdRcUJFa2l3NFhTWWEtQ2I?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNUUNnb0RhaGVkMUtfOWM1Q3pkRkRFNWhYaGZncXJTbWtmV3REall5VVNOcDFRaUFOaTMwbXJlazUzVlI1MDVVVlFQVWNPN1NLOG5yOXJ2SzdTeG1MRV8xU19xeDZVWEh0TFRwaElBN0VWZXVoTkNJM01VSmFLOVZnMHlrdEhiU1pK?oc=5"
     },
     {
-      "date": "2026-12-21",
-      "title": "화웨이 차세대 Ascend 960 HBM 사양 유출",
-      "titleEn": "Huawei’s Next-Gen Ascend 960 AI Chips Leak In vLLM Source Code; Two Variants, Up To 288GB HBM And 9.6TB/s Bandwidth, Beating NVIDIA B300’s Memory Capacity",
-      "source": "Wccftech",
+      "date": "2026-12-23",
+      "title": "대만 반도체 수출 및 주문 급증세",
+      "titleEn": "Taiwanese chip exports and orders surge",
+      "source": "Axios",
       "score": 0.75,
       "tone": "pos",
-      "conf": 80,
+      "conf": 87,
       "hot": true,
-      "summary": "화웨이의 차세대 AI 칩 소스코드에서 최대 288GB HBM과 9.6TB/s 대역폭을 지원하는 사양이 유출되었습니다. 엔비디아 경쟁 칩을 뛰어넘는 메모리 용량으로 주목받고 있습니다.",
+      "summary": "대만의 주요 반도체 수출과 신규 주문이 가파른 증가세를 기록하며 글로벌 반도체 수요가 여전히 견조함을 증명하고 있습니다. 대만 공급망의 활황이 전체 칩 시장에 긍정적입니다.",
       "effects": {
         "short": {
           "tone": "pos",
@@ -1959,144 +1959,55 @@ export const SIXSENSE_DATA = {
         },
         "long": {
           "tone": "pos",
-          "text": "장기 분석"
-        }
-      },
-      "linked": [
-        "B-6 관련"
-      ],
-      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBJakRWdkhuRWdEdkJ2WUliaHFwU1pEMGFfOEwtSFdPY0U1NXZhb3prQ3ptaHpqTXVMaVlWTWpVWGcteHVMWW4zVU1NTi1oVV9yYklhSzlwX0hKSmFXZHVhSklWRDVkVi010gFuQVVfeXFMT25zNS1Tdnp6U1I4S2JEclZCS0tSVUd1NndITHNDNVhBMmtqNDB1TDVIZ3cxMURZd210QS14SmxNM1drUzYwR1dGa3BFQlotbmFTRDEyTlJXd1A0VkVqLXlQVVF1S09fOTljYmM2TlE?oc=5"
-    },
-    {
-      "date": "2026-12-18",
-      "title": "화웨이 2027년 AI 칩 목표 달성 위협하는 메모리 부족",
-      "titleEn": "EXCLUSIVE: Huawei targets over 2 million AI chips in 2027 but memory shortage threatens goal, sources say",
-      "source": "Reuters",
-      "score": 0.7,
-      "tone": "pos",
-      "conf": 84,
-      "hot": true,
-      "summary": "화웨이가 2027년 200만 개 이상의 AI 칩 생산을 목표로 세웠으나, 심각한 메모리 공급 부족으로 인해 차질이 우려되고 있습니다. 부품 수급이 최대 걸림돌입니다.",
-      "effects": {
-        "short": {
-          "tone": "pos",
-          "text": "단기 분석"
-        },
-        "mid": {
-          "tone": "pos",
-          "text": "중기 분석"
-        },
-        "long": {
-          "tone": "pos",
-          "text": "장기 분석"
-        }
-      },
-      "linked": [
-        "A-4 관련",
-        "B-6 관련"
-      ],
-      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOTWN3cXYxRFlmMnFaQ3JQRWRqYldjbEZJdjdGUi1pOGpxai1qMmQ2Mngya3JVbG4wY25JVnl5ZFlxYkRvRjVJeWtJSW96MGktX1RFRUhSbkdoLXR6TW9TOENiMXlnWHlONUVYZXFwQUhTWl9HZXBibEZhbm1ZM1dCdF82VC1GQVdMUGdUQ3NNRkhOb3lHNlplZjRfRmlkbk1td0tNUlBwUkdjTzBfb1V3bE5BQmVSSkI3S2hGSHQ5VQ?oc=5"
-    },
-    {
-      "date": "2026-12-18",
-      "title": "중국 AI 기업, 장기 계약 메모리 구매 축소 시도",
-      "titleEn": "Chinese AI hyperscalers seek to reduce memory purchases under long-term commitments — 3D NAND and DRAM demand sinks due to tight US chip export restrictions - Tom's Hardware",
-      "source": "RSS",
-      "score": -0.65,
-      "tone": "neg",
-      "conf": 85,
-      "hot": true,
-      "summary": "강화된 미국 반도체 수출 통제로 인해 중국 AI 하이퍼스케일러들이 3D 낸드와 D램 장기 구매 계약 축소를 꾀하고 있습니다. 중국 내 수요 위축 우려가 커지고 있습니다.",
-      "effects": {
-        "short": {
-          "tone": "neg",
-          "text": "단기 분석"
-        },
-        "mid": {
-          "tone": "neg",
-          "text": "중기 분석"
-        },
-        "long": {
-          "tone": "neg",
           "text": "장기 분석"
         }
       },
       "linked": [
         "A-1 관련",
-        "B-5 관련"
+        "A-3 관련"
       ],
-      "link": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxPNi1icXFBMXNhRU9yTm90bzZRdzg5UDJCOV9PNjRtakhQYVVETzc4b0hyWGIySkxIV05zMURYOF9sRUdhSmJkSkN3TWdLYWl5Qno5N0swM3RVdnl4LWI1OVB3MDN4dVJYX2N4OThXZjV2bFgwaEJlNG9kYjFJVkFnS3lUMkc3ZWF4QlhWOFV4X1cwRVkyc2diNjcta1NkcDJUdWV1YXI5X2dCbFJiZGJVMUhMMTlucHBTVTlFNVlJQXU0bjRTaTQ4aXNyN1MtalhsRV9DOEVTTXJGTXFjeHY4aEg4dzBaV2EyRmtPN1F5OEVUMnVqNlNHbWtseVd2eU55X0tjRmVzOHJTY1Yza25uT25ldUxtTm1wNUU4ZVNHa3dYdU91SXpYQWdn?oc=5"
-    },
-    {
-      "date": "2026-12-16",
-      "title": "스마트폰 제조사, 폐기 기기 중고 램 재활용 급증",
-      "titleEn": "Smartphone makers are melting used RAM off discarded devices to build over 50 million new phones in 2027 — reballed memory surges 150% to cover 4.9% of global shipments - Tom's Hardware",
-      "source": "RSS",
-      "score": 0.6,
-      "tone": "pos",
-      "conf": 82,
-      "hot": true,
-      "summary": "신규 램 품귀로 인해 스마트폰 제조사들이 폐기 기기에서 램을 떼어내 재사용하는 비율이 급증하고 있습니다. 2027년 글로벌 출하량의 일부를 중고 램이 대체할 전망입니다.",
-      "effects": {
-        "short": {
-          "tone": "pos",
-          "text": "단기 분석"
-        },
-        "mid": {
-          "tone": "pos",
-          "text": "중기 분석"
-        },
-        "long": {
-          "tone": "pos",
-          "text": "장기 분석"
-        }
-      },
-      "linked": [
-        "A-4 관련",
-        "B-7 관련"
-      ],
-      "link": "https://news.google.com/rss/articles/CBMizAJBVV95cUxPNU5DX3FUc19zV2ZDSHVzNVhwTEx5S1QwNHl2cjJsM05UVUNQdjE3eURHWklMTDFPVlhIWEdYbUNPNndfNWtndllhSWhKWGZiQmhHV1JDLXNKQXhWNi1jQ0xXcE1ETFFmV3FIOXhZTms1OUkyNllSb2xudmZzbk9PdXlSaVFQWGpZLTI2RnNGZ0pyT1ozWlp5NUthakVYekNRV2dDRjE2amlNSW04MHBEbmo5dFVGaUJJZThJWUVHZHdOaHhlakc4dllzbnllZEtpQzFTTEYyOHk5cTlnaUtZeG5TT2RFWDh5Unk3UmlNZ3BadG9DcHJ3M28tb1ZVUF9Mei1qZmJtbnVoYlRHaFNSNW9LUnV1ZjE2TV94dzJQdWFOOXNENExEZjZrSnJuLVppb19SZUlBbHdCYTdrNWtZMmRXZElNWXVWcF9meA?oc=5"
-    },
-    {
-      "date": "2026-12-11",
-      "title": "도이치뱅크, AI 메모리 수요 하향 조정 속 웨이퍼 부족 지속",
-      "titleEn": "Deutsche Bank cuts AI memory demand forecasts, but DRAM wafer shortages will persist through 2028. - 富途牛牛",
-      "source": "RSS",
-      "score": 0.5,
-      "tone": "neu",
-      "conf": 86,
-      "hot": false,
-      "summary": "도이치뱅크가 단기 AI 메모리 수요 전망치를 소폭 낮췄음에도 불구하고, D램 웨이퍼 부족 현상은 2028년까지 지속될 것이라고 분석했습니다. 구조적 공급 부족은 여전합니다.",
-      "effects": {
-        "short": {
-          "tone": "neu",
-          "text": "단기 분석"
-        },
-        "mid": {
-          "tone": "neu",
-          "text": "중기 분석"
-        },
-        "long": {
-          "tone": "neu",
-          "text": "장기 분석"
-        }
-      },
-      "linked": [
-        "A-1 관련",
-        "A-2 관련"
-      ],
-      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOcHNwTTZfaFNYOHlQMlp1RmRYVWFUQ045dXkxWEFXanIxWjA2Q0k1QVpSOUpKSFJvYnJhYUN3bENVc3FrcFA2VUhjNTlULXlvVGxyVEJYVlNRa1FTZUppeGY0XzBkcXZBV1dEZFQ1cGVJMHk5N2lwdEF4clIxS2x3YTYzTEpIXzNfLU5iaTZtbjZIWlFoNGkyLTFXVG5aR1NZbjNNYnJn?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE51WTJGU1AyWUhqdzU0YUM5SHlVU2lXbTZIR0pfcDJjdDg0STRWNmJwWnJkRGpmNHlrUkxfc0liWU51b3Q4S0ctbXRNVjdiNDI2YVpIelEwamJmbXNJN2dITmN5ajZVUms?oc=5"
     },
     {
       "date": "2026-12-21",
-      "title": "삼성·SK하이닉스, 메모리 부족 속 900억 달러 투자",
-      "titleEn": "Samsung and SK hynix Plan USD 90 Billion Chip Investment Amid Memory Shortage",
-      "source": "Asia Business Outlook",
-      "score": -0.4,
+      "title": "중국, 미국 신규 수출 통제 시 보복 경고",
+      "titleEn": "China warns of retaliation if Trump signs new export controls into law — legislation bundles an 18-month Blackwell-class ban, smuggling detection, and allied chipmaking fab tool restrictions - Tom's Hardware",
+      "source": "RSS",
+      "score": -0.75,
+      "tone": "neg",
+      "conf": 86,
+      "hot": true,
+      "summary": "미국이 블랙웰급 칩 18개월 금지 등을 포함한 수출 통제 법안을 추진할 경우 중국이 강력한 보복 조치에 나서겠다고 경고했습니다. 첨단 기술 공급망의 리스크가 고조되고 있습니다.",
+      "effects": {
+        "short": {
+          "tone": "neg",
+          "text": "단기 분석"
+        },
+        "mid": {
+          "tone": "neg",
+          "text": "중기 분석"
+        },
+        "long": {
+          "tone": "neg",
+          "text": "장기 분석"
+        }
+      },
+      "linked": [
+        "A-6 관련",
+        "B-4 관련"
+      ],
+      "link": "https://news.google.com/rss/articles/CBMi7gJBVV95cUxNTE1tZUhhU2p0UVpYLTZGaGxYRV9XWFpCNk9TNlRLSEI5cTc4U2tsZU5hUFhNdERZZm9Cem1sV1NxcmtFU0prQ0hub2dHSWVfRFlRUzlHSUEzUm44U2h1ZTl4djNqTXNhcWdsWlBYcGNDYkNCa1VQRkpCYktUejg4RGduQ2ZadU1nTkt3eklFZE4xckNra1c5T1pHWXB0Sm00WTlPZFA2SnpIakFGZVdxR3hlQ3BiYU13U1F1Um02enN5TVMyWFFlWVRENEM5NkV3MGQxTkp3MXF3cVNKUDdtWDlPRk9MWGQySG5zWG1JRXNtdHdjRTFVbjNhc3o2d3lTUmIzOUJVc1FHaHRfcHZrWGIxem83RnNhODk2NkdiakZiNmNnbWZuOHJGVlJRX1RlblFsUzRQZlNDLVNVc3pqZW9heWpIbzFxT0ZYRm91QTNvcko2ZnFfXzdGWnNYUVVJZ3ZYRVNGSEEwQzhFTlE?oc=5"
+    },
+    {
+      "date": "2026-12-24",
+      "title": "내년 DRAM 잉여 전망 vs 장기 부족 경고",
+      "titleEn": "Market Sees DRAM Surplus Next Year, Industry Warns of Years-Long Shortage - 조선일보",
+      "source": "RSS",
+      "score": 0.7,
       "tone": "neu",
-      "conf": 88,
-      "hot": false,
-      "summary": "메모리 품귀 현상에 대응하기 위해 삼성전자와 SK하이닉스가 900억 달러 규모의 대대적인 칩 투자 계획을 발표했습니다. 생산 능력 확충을 위한 공격적인 행보입니다.",
+      "conf": 85,
+      "hot": true,
+      "summary": "시장조사기관 등에서는 내년도 DRAM 공급 과잉을 전망하고 있으나, 업계에서는 여전히 수년간 지속될 구조적 공급 부족 가능성을 경고하며 혼조세를 보이고 있습니다.",
       "effects": {
         "short": {
           "tone": "neu",
@@ -2112,23 +2023,110 @@ export const SIXSENSE_DATA = {
         }
       },
       "linked": [
-        "A-2 관련",
-        "B-1 관련"
+        "A-1 관련",
+        "A-4 관련",
+        "B-6 관련"
       ],
-      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPdy0xZjNFVFFUSllJSHlhRFU3VXJyOElCQ0t2UnFwQ3ZZeEJUcnNnOF96azBDV2VnbGlPNkkybEdDeDhnOWFYeHhPTzVoUzJKdUJnR0pnM055eVlFV21KVVZLUjFFUDA5RXpXRzNMVFdJREVNOGk3Yy10cG5oZFQ4RXozQUVRRVlOMlc0d3huLUFZMzdvcGVHYVJOY2tBWmJBZkEtcjV1ejczOFN0YXo4SGUxVTBzbm1wR3Bmai14VDEydl92SXIyZnV2VXVXVFE?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPb1NEU0F3OVIwU1NSdGJsLTVKUk82QUl3eXRpYkhvTkd6cHFPVmJXNEN5MW1rVnRRYUlPNFRzS3FzOFpsRC1NX2hIV0l2cVViZ1UxbVBTSjB3V2lqaXZfek5US3E3NTZuZTE1OWptb2Z4MmJKcmZyRGFYQndqVzdvckR2LU9lZVZl?oc=5"
+    },
+    {
+      "date": "2026-12-23",
+      "title": "트럼프, 대중국 칩 수출 제한 법안이 무역전쟁 유발 경고",
+      "titleEn": "Exclusive | Trump Says Bill Restricting Chip Exports to China Will Likely Cause Trade War, Drive Stock Prices Down",
+      "source": "WSJ",
+      "score": -0.7,
+      "tone": "neg",
+      "conf": 84,
+      "hot": true,
+      "summary": "트럼프 전 미국 대통령은 대중국 반도체 수출 제한 법안이 대규모 무역 전쟁을 촉발하고 주가 하락을 유도할 것이라고 언급했습니다. 정책 불확실성이 시장 전반에 부담을 줍니다.",
+      "effects": {
+        "short": {
+          "tone": "neg",
+          "text": "단기 분석"
+        },
+        "mid": {
+          "tone": "neg",
+          "text": "중기 분석"
+        },
+        "long": {
+          "tone": "neg",
+          "text": "장기 분석"
+        }
+      },
+      "linked": [
+        "A-6 관련",
+        "B-4 관련"
+      ],
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOUVhGQ0trY05yMXh0d3lLUUJZSGZIa25HWlloUXBQWlNBZmJIcWh2WFBMZlFwZzV2cjlpTzhaMEVFRndFdkxFTEZDSFZJbk9Zekg2SEIyR3NuVktOVnBrWVFSZzB3bVBYaW9Wa3ZfbnQxZ21qZHN0WXVUOFltNDlGdDVHVURoQzhfTlZlaDVjY0ZmM1pBak5vSDBMMldUSnZ3Qk9weU9mM3ZWVjNxV3c?oc=5"
+    },
+    {
+      "date": "2026-12-23",
+      "title": "조시 호우리, 대중국 AI 칩 수출 금지 법안 발의",
+      "titleEn": "Josh Hawley introduces bill to ban US AI chip exports to China after Nvidia’s CEO calls diverted chips regrettable",
+      "source": "Bushwick Daily",
+      "score": -0.65,
+      "tone": "neg",
+      "conf": 82,
+      "hot": true,
+      "summary": "조시 호우리 의원이 엔비디아 CEO의 우회 수출 관련 발언 이후 대중국 AI 칩 수출을 전면 금지하는 법안을 발의했습니다. 대중국 반도체 규제가 더욱 강화될 전망입니다.",
+      "effects": {
+        "short": {
+          "tone": "neg",
+          "text": "단기 분석"
+        },
+        "mid": {
+          "tone": "neg",
+          "text": "중기 분석"
+        },
+        "long": {
+          "tone": "neg",
+          "text": "장기 분석"
+        }
+      },
+      "linked": [
+        "A-6 관련",
+        "B-4 관련"
+      ],
+      "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPVDJLOWdxSldUVzBfTU94TXhXZThIQkRtSHh0NkQxZFhMMXJURm92R1NtaTR6RW1rNWRYUE04Q3NjUXZIMDhXMklhbTNadTFzWXlfX3M4RjB4V1lhXzFMS2o5N3ZENHdObnlzNWhkbW9sdWJlS0lOYUZxUW01MUdWWDBGUTdwcDVyWVpNczE1a2pxLWlZelRJSnRNc2hqOVZIRElQcElERlo5NkViWmJhTXVvX2lqNzg3WGZWemY5VExNdjlWSGt3N0llSmdTQ1MxdWxrck55X1JJajM3SXc?oc=5"
+    },
+    {
+      "date": "2026-12-23",
+      "title": "DRAM 전망 양분, 공급 과잉 우려와 부족 경고 팽팽",
+      "titleEn": "DRAM Outlook Divides as Supply Glut Fears Clash With Chipmakers' Shortage Warnings - 조선일보",
+      "source": "RSS",
+      "score": 0.6,
+      "tone": "neu",
+      "conf": 80,
+      "hot": true,
+      "summary": "DRAM 시장을 두고 공급 과잉을 우려하는 시각과 주요 칩메이커들의 지속적인 공급 부족 경고가 팽팽하게 맞서며 향후 가격 변동성에 대한 불확실성이 커지고 있습니다.",
+      "effects": {
+        "short": {
+          "tone": "neu",
+          "text": "단기 분석"
+        },
+        "mid": {
+          "tone": "neu",
+          "text": "중기 분석"
+        },
+        "long": {
+          "tone": "neu",
+          "text": "장기 분석"
+        }
+      },
+      "linked": [
+        "A-4 관련",
+        "B-5 관련"
+      ],
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNcDZnZUZGenFzdzBVOXVPNjJNUEJUd0dQY0hVRGhteTVMMEE3Q0c4VmI3QkJiQjZ2azA4UHpzUzR1elNIaVZoTW13VDE1QmhkS1VLNTg4dmIwRTVNek1FcnVremRVck85YjIxSFc3YTZDMzh0d09FX3hjalJhbHlYUm5NeHVMUmgx?oc=5"
     }
   ],
   "macro": [
     {
       "id": "ust10",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-21",
       "source": "FRED CSV DGS10",
       "unit": "%",
       "recent": [
-        {
-          "week": "2026-06-22",
-          "value": 4.44
-        },
         {
           "week": "2026-06-29",
           "value": 4.4475
@@ -2228,36 +2226,36 @@ export const SIXSENSE_DATA = {
         {
           "week": "2026-12-14",
           "value": 4.914
+        },
+        {
+          "week": "2026-12-21",
+          "value": 5.02
         }
       ],
       "stale": false,
       "staleReason": null,
-      "dataSince": "2026-12-14",
+      "dataSince": "2026-12-21",
       "name": "미국 10년물 국채금리",
-      "value": "4.91%",
-      "change": "↓ 부정",
-      "tone": "pos",
+      "value": "5.02%",
+      "change": "↑ 부정",
+      "tone": "neg",
       "desc": "FRED DGS10 (10-Year Treasury Yield, 위험자산 선호도 지표)",
       "history": [
-        4.89,
         5.03,
         5.05,
         4.91,
         5.03,
         4.95,
-        4.91
+        4.91,
+        5.02
       ]
     },
     {
       "id": "fed",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-21",
       "source": "FRED CSV DFF",
       "unit": "%",
       "recent": [
-        {
-          "week": "2026-06-22",
-          "value": 3.63
-        },
         {
           "week": "2026-06-29",
           "value": 3.63
@@ -2357,6 +2355,10 @@ export const SIXSENSE_DATA = {
         {
           "week": "2026-12-14",
           "value": 4.14
+        },
+        {
+          "week": "2026-12-21",
+          "value": 4.14
         }
       ],
       "stale": false,
@@ -2371,9 +2373,9 @@ export const SIXSENSE_DATA = {
         3.88,
         3.88,
         3.88,
-        3.88,
         3.89,
         4.03,
+        4.14,
         4.14
       ]
     },
@@ -2485,7 +2487,7 @@ export const SIXSENSE_DATA = {
         },
         {
           "week": "2026-12-21",
-          "value": 106.16
+          "value": 106.217
         }
       ],
       "stale": false,
@@ -2503,7 +2505,7 @@ export const SIXSENSE_DATA = {
         104.9,
         105.51,
         106.29,
-        106.16
+        106.22
       ]
     },
     {
@@ -2743,14 +2745,14 @@ export const SIXSENSE_DATA = {
         },
         {
           "week": "2026-12-21",
-          "value": 1342.4
+          "value": 1336.33
         }
       ],
       "stale": false,
       "staleReason": null,
-      "dataSince": "2026-12-14",
+      "dataSince": "2026-12-21",
       "name": "USD/KRW",
-      "value": "1,342",
+      "value": "1,336",
       "change": "↑ 부정",
       "tone": "neg",
       "desc": "원화 약세 = 수입 원가↑ (Yahoo KRW=X)",
@@ -2761,19 +2763,15 @@ export const SIXSENSE_DATA = {
         1315.91,
         1323.81,
         1342.4,
-        1342.4
+        1336.33
       ]
     },
     {
       "id": "cu",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-21",
       "source": "Yahoo Finance HG=F",
       "unit": "$",
       "recent": [
-        {
-          "week": "2026-06-22",
-          "value": 6.1415
-        },
         {
           "week": "2026-06-29",
           "value": 6.1715
@@ -2873,24 +2871,28 @@ export const SIXSENSE_DATA = {
         {
           "week": "2026-12-14",
           "value": 5.383
+        },
+        {
+          "week": "2026-12-21",
+          "value": 5.516
         }
       ],
       "stale": false,
       "staleReason": null,
-      "dataSince": "2026-12-14",
+      "dataSince": "2026-12-21",
       "name": "구리 가격",
-      "value": "$5.38",
+      "value": "$5.52",
       "change": "↓ 긍정",
       "tone": "neg",
       "desc": "LME 대체 (COMEX HG=F)",
       "history": [
-        6.22,
         6.08,
         5.48,
         5.52,
         5.58,
         5.39,
-        5.38
+        5.38,
+        5.52
       ]
     }
   ],
@@ -2900,23 +2902,22 @@ export const SIXSENSE_DATA = {
       "type": "국내 반도체",
       "region": "한국",
       "risk": "mid",
-      "title": "[모니터링] 한국 메모리 산업 이슈 추적 (파업/정전/화재)",
+      "title": "삼성전자 파업 철회 및 노조 분열",
       "impact": "공급↓",
-      "date": "2026-12-19",
-      "summary": "이번 주 이 분류로 고른 기사 없음 — 다음 주 다시 확인. (분류: 국내 반도체)",
-      "placeholder": true,
+      "date": "2026-12-22",
+      "summary": "삼성전자가 파업을 접었으나 내부 노조 간의 분열이 가화되는 등 노사 갈등의 불씨가 남아있습니다. 연말 성과급 문제를 둘러싼 내부 진통이 지속되고 있습니다.",
       "effects": {
         "short": {
-          "tone": "neu",
-          "text": "(placeholder)"
+          "tone": "neg",
+          "text": "노사 갈등 지속으로 인한 라인 가동 집중도 저하 우려"
         },
         "mid": {
           "tone": "neu",
-          "text": "(placeholder)"
+          "text": "파업 리스크 해소로 생산 안정화 단계 진입"
         },
         "long": {
-          "tone": "neu",
-          "text": "(placeholder)"
+          "tone": "pos",
+          "text": "안정적 생산 체제 구축으로 공급 능력 회복"
         }
       },
       "links": [],
@@ -2925,81 +2926,76 @@ export const SIXSENSE_DATA = {
     {
       "id": "ev-2",
       "type": "물리적 충돌",
-      "region": "중동",
-      "risk": "mid",
-      "title": "이스라엘군, 서안 지구서 테러 음모 저지",
-      "impact": "가격?",
-      "date": "2026-12-19",
-      "summary": "이스라엘군이 서안 지구에 병력을 급증시켜 복잡한 테러 공격 시도를 사전 차단했습니다. 중동 지역의 지정학적 긴장감이 고조되고 있습니다.",
+      "region": "우크라이나",
+      "risk": "high",
+      "title": "우크라이나, 자국산 탄도미사일로 러시아 타격",
+      "impact": "물류↑",
+      "date": "2026-12-23",
+      "summary": "우크라이나가 최초로 자체 제작한 탄도미사일로 러시아를 타격했으며, IMF는 글로벌 부채 증가를 경고했습니다. 지정학적 긴장이 최고조에 달하고 있습니다.",
       "effects": {
         "short": {
-          "tone": "neu",
-          "text": "국제 유가 및 금융시장 미미한 변동"
+          "tone": "neg",
+          "text": "지정학적 리스크 확대로 인한 글로벌 원자재 및 에너지 가격 불안"
         },
         "mid": {
-          "tone": "neu",
-          "text": "중동 정세 악화 시 공급망 심리 위축 가능성"
+          "tone": "neg",
+          "text": "공급망 차질 장기화로 생산 비용 증가 압박"
         },
         "long": {
           "tone": "neu",
-          "text": "근본적인 반도체 수급에 제한적 영향"
+          "text": "글로벌 교역 구조의 블록화 고착화"
         }
       },
       "links": [],
-      "affects": [
-        "B-4"
-      ]
+      "affects": []
     },
     {
       "id": "ev-3",
       "type": "금융 위기",
       "region": "미국",
-      "risk": "mid",
-      "title": "연준 금리 인상 결정이 미칠 영향 분석",
+      "risk": "high",
+      "title": "국제유가 급등에 금값 하락, 연준 금리 인상 전망 자극",
       "impact": "수요↓",
-      "date": "2026-12-09",
-      "summary": "미 연방준비제도의 금리 인상이 예금, 대출, 신용카드 및 전반적인 투자 시장에 미치는 영향에 대한 분석이 제기되었습니다. 글로벌 유동성 축소 압력이 가중됩니다.",
+      "date": "2026-12-22",
+      "summary": "원유 가격의 가파른 상승세가 인플레이션 압력을 높이며 연방준비제도(Fed)의 추가 금리 인상 기대를 자극해 금 가격이 하락했습니다.",
       "effects": {
         "short": {
           "tone": "neg",
-          "text": "금융시장 변동성 확대 및 IT 세트 수요 위축 우려"
+          "text": "고금리 기조 장기화 우려로 인한 IT 세트 수요 위축"
         },
         "mid": {
-          "tone": "neu",
-          "text": "고금리 장기화에 따른 빅테크 투자 속도 조절 가능성"
+          "tone": "neg",
+          "text": "조달 비용 증가로 빅테크 CapEx 집행 신중모드 전환"
         },
         "long": {
           "tone": "neu",
-          "text": "점진적인 거시경제 안정화 기대"
+          "text": "거시경제 안정화 이후 완만한 수요 회복"
         }
       },
       "links": [],
-      "affects": [
-        "A-2"
-      ]
+      "affects": []
     },
     {
       "id": "ev-4",
       "type": "기타",
-      "region": "글로벌",
-      "risk": "low",
-      "title": "[모니터링] 글로벌 무역 정책 추적",
-      "impact": "가격?",
-      "date": "2026-12-19",
-      "summary": "이번 주 이 분류로 고른 기사 없음 — 다음 주 다시 확인. (분류: 기타)",
-      "placeholder": true,
+      "region": "중동",
+      "risk": "mid",
+      "title": "이란 전쟁 여파로 오펙(OPEC) 유가 통제력 상실",
+      "impact": "물류↑",
+      "date": "2026-12-22",
+      "summary": "이란 전쟁의 여파로 오펙(OPEC)의 원유 시장 통제력이 약화되면서 에너지 가격 변동성이 극대화되었습니다. 글로벌 공급망 전반에 원가 상승 압력이 가중되고 있습니다.",
       "effects": {
         "short": {
-          "tone": "neu",
-          "text": "(placeholder)"
+          "tone": "neg",
+          "text": "에너지 및 운송 비용 상승으로 반도체 제조 원가 부담 증가"
         },
         "mid": {
           "tone": "neu",
-          "text": "(placeholder)"
+          "text": "대체 에너지 확보 및 공급선 다변화로 충격 완화"
         },
         "long": {
           "tone": "neu",
-          "text": "(placeholder)"
+          "text": "유가 안정화 추이에 따라 원가 구조 정상화"
         }
       },
       "links": [],
@@ -3007,44 +3003,172 @@ export const SIXSENSE_DATA = {
     },
     {
       "id": "ev-5",
-      "type": "금융 위기",
-      "region": "미국",
+      "type": "국내 반도체",
+      "region": "한국",
       "risk": "mid",
-      "title": "연준 금리 정책 변화에 따른 시장 반응",
-      "impact": "수요↓",
-      "date": "2026-11-30",
-      "summary": "기준금리 변동이 시중 은행 계좌 및 대출 금리에 직접적인 영향을 미치며 자산 시장 전반의 포트폴리오 재편을 유도하고 있습니다.",
+      "title": "서천 지진 발생 및 SK하이닉스 공사장 부상 사고",
+      "impact": "공급↓",
+      "date": "2026-12-23",
+      "summary": "충남 서천에서 규모 3.6의 지진이 발생해 중대본이 가동되었고, 용인 SK하이닉스 공사 현장에서 근로자가 중상을 입는 사고가 발생했습니다. 국내 반도체 인프라 건설에 차질 우려가 있습니다.",
       "effects": {
         "short": {
           "tone": "neg",
-          "text": "소비자 구매력 저하로 인한 전자기기 수요 둔화"
+          "text": "공사 현장 안전 점검으로 인한 일시적 공정 지연 가능성"
         },
         "mid": {
           "tone": "neu",
-          "text": "기업 자금 조달 비용 증가"
+          "text": "안전 조치 강화 후 공사 재개로 영향 제한적"
         },
         "long": {
           "tone": "neu",
-          "text": "경제 연착륙 여부에 따라 영향 변화"
+          "text": "장기 생산 일정에는 큰 차질 없을 전망"
         }
       },
       "links": [],
-      "affects": [
-        "A-2"
-      ]
+      "affects": []
+    },
+    {
+      "id": "ev-6",
+      "type": "물리적 충돌",
+      "region": "이스라엘",
+      "risk": "mid",
+      "title": "이스라엘군, 서안 지구서 복잡한 테러 모의 저지",
+      "impact": "물류↑",
+      "date": "2026-12-19",
+      "summary": "이스라엘군이 서안 지구에 병력을 대거 증원하여 대규모 테러 공격 시도를 사전 차단했습니다. 중동 지역의 군사적 긴장이 완화되지 않고 있습니다.",
+      "effects": {
+        "short": {
+          "tone": "neg",
+          "text": "중동 불안정성에 따른 해운 물류비 및 보험료 상승"
+        },
+        "mid": {
+          "tone": "neu",
+          "text": "물류 우회로 이용에 따른 비용 반영 안정화"
+        },
+        "long": {
+          "tone": "neu",
+          "text": "제조업 원가에 미치는 영향 제한적"
+        }
+      },
+      "links": [],
+      "affects": []
+    },
+    {
+      "id": "ev-7",
+      "type": "금융 위기",
+      "region": "미국",
+      "risk": "high",
+      "title": "미 연준 1월 금리 인상 가능성 80.4%·국채금리 상승",
+      "impact": "수요↓",
+      "date": "2026-12-17",
+      "summary": "미 연준의 1월 기준금리 인상 가능성이 80.4%를 기록했고 10년물 국채 금리가 4.91%까지 치솟았습니다. 글로벌 금융 시장의 유동성 긴축 압박이 거세지고 있습니다.",
+      "effects": {
+        "short": {
+          "tone": "neg",
+          "text": "자금 조달 비용 급증으로 인한 전방 산업 투자 심리 위축"
+        },
+        "mid": {
+          "tone": "neg",
+          "text": "서버 및 PC 교체 주기 지연으로 DRAM 수요 둔화"
+        },
+        "long": {
+          "tone": "neu",
+          "text": "금리 고점 통과 시점부터 투자 재개 예상"
+        }
+      },
+      "links": [],
+      "affects": []
+    },
+    {
+      "id": "ev-8",
+      "type": "기타",
+      "region": "우크라이나",
+      "risk": "mid",
+      "title": "스페이스X, 우크라이나 내 위성 속도 제한과 드론 전쟁 연관",
+      "impact": "수요↓",
+      "date": "2026-12-24",
+      "summary": "스페이스X가 우크라이나 지역에서의 위성 인터넷 속도 제한 조치가 드론 전쟁 활용과 연관되어 있다고 밝혔습니다. 첨단 통신 기술의 안보적 통제가 심화되고 있습니다.",
+      "effects": {
+        "short": {
+          "tone": "neu",
+          "text": "특수 목적 통신 장비의 수급 및 운영 정책 변화"
+        },
+        "mid": {
+          "tone": "neu",
+          "text": "상용 통신 위성 인프라 관련 규제 강화 가능성"
+        },
+        "long": {
+          "tone": "neu",
+          "text": "글로벌 통신 및 반도체 칩 수요에 제한적 영향"
+        }
+      },
+      "links": [],
+      "affects": []
+    },
+    {
+      "id": "ev-9",
+      "type": "기타",
+      "region": "한국",
+      "risk": "low",
+      "title": "반도체 공장 화재 확산 방지 비금속 덕트 내화채움 기술 개발",
+      "impact": "공급↑",
+      "date": "2026-12-19",
+      "summary": "반도체 생산 공장의 화재 확산을 150분간 차단할 수 있는 비금속 덕트 내화채움 시스템이 국내 연구진에 의해 개발되었습니다. 공장 안전성이 크게 향상될 것으로 기대됩니다.",
+      "effects": {
+        "short": {
+          "tone": "pos",
+          "text": "향후 반도체 클린룸 및 공장 화재 리스크 선제적 방지"
+        },
+        "mid": {
+          "tone": "pos",
+          "text": "생산 시설 안전성 강화로 가동 중단 사고 예방"
+        },
+        "long": {
+          "tone": "pos",
+          "text": "안정적인 장기 팹 운영을 통한 생산 효율성 극대화"
+        }
+      },
+      "links": [],
+      "affects": []
+    },
+    {
+      "id": "ev-10",
+      "type": "국내 반도체",
+      "region": "글로벌",
+      "risk": "high",
+      "title": "[연말기획 / 반도체 호황의 몫①] 파업 문턱 넘긴 삼성, 왜 다시 성과급 갈등인가 - 서울파이낸스",
+      "impact": "공급↓",
+      "date": "2026-12-20",
+      "summary": "한국 메모리 산업 직접 이슈 — 노사 협상 결렬 등 파업 관련 보도. 메모리 공장 가동 중단 시 단기 공급 차질 가능, 가격 상승 압력. (LLM 비활성 — 휴리스틱 요약)",
+      "effects": {
+        "short": {
+          "tone": "neg",
+          "text": "단기 영향 평가 (휴리스틱 · 국내 반도체)"
+        },
+        "mid": {
+          "tone": "neu",
+          "text": "중기 영향 평가 (휴리스틱 · 국내 반도체)"
+        },
+        "long": {
+          "tone": "neu",
+          "text": "장기 영향 평가 (휴리스틱 · 국내 반도체)"
+        }
+      },
+      "links": [],
+      "affects": []
     }
   ],
   "snapshotPast": {
     "date": "2026-10-26",
     "then": 599.06,
-    "now": 531.58,
-    "changePct": -11.3,
+    "now": 510.07,
+    "changePct": -14.9,
     "signals": [
       {
         "id": "A-1",
         "name": "대만 파운드리 주가",
         "then": "196.9",
-        "now": "168.3",
+        "now": "164.0",
         "direction": "down"
       },
       {
@@ -3085,8 +3209,8 @@ export const SIXSENSE_DATA = {
       {
         "id": "A-7",
         "name": "구리 선물가",
-        "then": "+6.48",
-        "now": "+5.38",
+        "then": "+6.46",
+        "now": "+5.52",
         "direction": "down"
       },
       {
@@ -3100,7 +3224,7 @@ export const SIXSENSE_DATA = {
         "id": "B-2",
         "name": "대만 뉴스 감성",
         "then": "+0.08",
-        "now": "+0.00",
+        "now": "-0.01",
         "direction": "down"
       },
       {
@@ -3120,16 +3244,16 @@ export const SIXSENSE_DATA = {
       {
         "id": "B-5",
         "name": "LTA 뉴스 감성",
-        "then": "+0.90",
-        "now": "+0.00",
-        "direction": "down"
+        "then": "+0.80",
+        "now": "+0.80",
+        "direction": "flat"
       },
       {
         "id": "B-6",
         "name": "HBM 뉴스 감성",
-        "then": "-0.50",
+        "then": "+0.90",
         "now": "+0.80",
-        "direction": "up"
+        "direction": "down"
       },
       {
         "id": "B-7",
@@ -3143,13 +3267,13 @@ export const SIXSENSE_DATA = {
   "collection": {
     "summary": {
       "total": 14,
-      "success": 12,
+      "success": 11,
       "stale": 0,
-      "kept": 0,
+      "kept": 1,
       "fail": 0,
       "invalid": 2
     },
-    "week": "2026-12-22",
+    "week": "2026-12-24",
     "staleDays": 14,
     "otherFailed": [],
     "groupA": [
@@ -3157,7 +3281,7 @@ export const SIXSENSE_DATA = {
         "id": "A-1",
         "name": "대만 파운드리 주가",
         "source": "Yahoo Finance: TSM (70%) + UMC (30%), 각각 2025-06-1",
-        "time": "2026-12-22",
+        "time": "2026-12-24",
         "weeks": 80,
         "dataSince": "2026-12-21",
         "reason": null,
@@ -3180,14 +3304,14 @@ export const SIXSENSE_DATA = {
         "time": "2026-12-24",
         "weeks": 80,
         "dataSince": "2026-11-02",
-        "reason": null,
-        "status": "ok"
+        "reason": "2026-12-24 에 받은 값 사용 · 이번 수집 실패 — 네트워크 오류(다음 실행에서 재시도): 관세청 연결 실패 2개월 — 해외 IP 차단·시간 초과 가능성, 기존 값 유지 (한국에서 로컬 수집으로 보충)",
+        "status": "kept"
       },
       {
         "id": "A-4",
         "name": "반도체 재고지수",
         "source": "KOSIS 광업제조업동향조사 반도체 제조업(C261) 생산자제품 재고지수(원지수, 2020",
-        "time": "2026-12-22",
+        "time": "2026-12-24",
         "weeks": 80,
         "dataSince": "2026-10-05",
         "reason": null,
@@ -3207,7 +3331,7 @@ export const SIXSENSE_DATA = {
         "id": "A-6",
         "name": "대만 침공 예측시장",
         "source": "Manifold Markets 'Will China launch a full-scale i",
-        "time": "2026-12-22",
+        "time": "2026-12-24",
         "weeks": 65,
         "dataSince": "2026-12-21",
         "reason": null,
@@ -3217,9 +3341,9 @@ export const SIXSENSE_DATA = {
         "id": "A-7",
         "name": "구리 선물가",
         "source": "Yahoo Finance HG=F (COMEX Copper Futures, LME 대체)",
-        "time": "2026-12-22",
-        "weeks": 79,
-        "dataSince": "2026-12-14",
+        "time": "2026-12-24",
+        "weeks": 80,
+        "dataSince": "2026-12-21",
         "reason": null,
         "status": "ok"
       }
@@ -3229,7 +3353,7 @@ export const SIXSENSE_DATA = {
         "id": "B-1",
         "name": "실적발표 뉴스 감성",
         "source": "Google News 'Earnings Call sentiment' (180 entries",
-        "time": "2026-12-22",
+        "time": "2026-12-24",
         "weeks": 32,
         "dataSince": "2026-12-21",
         "reason": null,
@@ -3238,8 +3362,8 @@ export const SIXSENSE_DATA = {
       {
         "id": "B-2",
         "name": "대만 뉴스 감성",
-        "source": "TechNews.tw + Digitimes + Google News RSS (1005 en",
-        "time": "2026-12-22",
+        "source": "TechNews.tw + Digitimes + Google News RSS (1008 en",
+        "time": "2026-12-24",
         "weeks": 39,
         "dataSince": "2026-12-21",
         "reason": null,
@@ -3249,7 +3373,7 @@ export const SIXSENSE_DATA = {
         "id": "B-3",
         "name": "HN 메모리가격 화제도",
         "source": "Hacker News Algolia ('memory chip price') — Reddit",
-        "time": "2026-12-22",
+        "time": "2026-12-24",
         "weeks": 69,
         "dataSince": "2026-11-23",
         "reason": null,
@@ -3259,7 +3383,7 @@ export const SIXSENSE_DATA = {
         "id": "B-4",
         "name": "지정학 리스크",
         "source": "Caldara & Iacoviello GPR Index (https://www.matteo",
-        "time": "2026-12-22",
+        "time": "2026-12-24",
         "weeks": 80,
         "dataSince": "2026-11-02",
         "reason": null,
@@ -3268,10 +3392,10 @@ export const SIXSENSE_DATA = {
       {
         "id": "B-5",
         "name": "LTA 뉴스 감성",
-        "source": "Google News 'LTA ratio' (111 entries, LLM 2회 호출, 실",
-        "time": "2026-12-22",
-        "weeks": 31,
-        "dataSince": "2026-12-14",
+        "source": "Google News 'LTA ratio' (117 entries, LLM 1회 호출, 실",
+        "time": "2026-12-24",
+        "weeks": 32,
+        "dataSince": "2026-12-21",
         "reason": null,
         "status": "ok"
       },
@@ -3279,8 +3403,8 @@ export const SIXSENSE_DATA = {
         "id": "B-6",
         "name": "HBM 뉴스 감성",
         "source": "Google News 'HBM mix' (161 entries, LLM 1회 호출, 실패 ",
-        "time": "2026-12-22",
-        "weeks": 54,
+        "time": "2026-12-24",
+        "weeks": 55,
         "dataSince": "2026-12-14",
         "reason": null,
         "status": "ok"
@@ -3289,7 +3413,7 @@ export const SIXSENSE_DATA = {
         "id": "B-7",
         "name": "HN 메모리 화제도",
         "source": "Hacker News Algolia API (queries: 4건)",
-        "time": "2026-12-22",
+        "time": "2026-12-24",
         "weeks": 69,
         "dataSince": "2026-12-14",
         "reason": null,

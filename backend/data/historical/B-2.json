@@ -1,8 +1,8 @@
 {
   "signalId": "B-2",
-  "source": "TechNews.tw + Digitimes + Google News RSS (1005 entries, \ud0a4\uc6cc\ub4dc sentiment, 26\uc8fc)",
+  "source": "TechNews.tw + Digitimes + Google News RSS (1008 entries, \ud0a4\uc6cc\ub4dc sentiment, 27\uc8fc)",
   "mode": "real",
-  "collectedAt": "2026-12-22",
+  "collectedAt": "2026-12-24",
   "rangeStart": "2026-02-09",
   "rangeEnd": "2026-12-21",
   "note": "Auto-collected via auto_collectors.py",
@@ -164,7 +164,7 @@
     },
     {
       "week": "2026-12-21",
-      "value": 0.0014
+      "value": -0.0109
     }
   ]
 }
