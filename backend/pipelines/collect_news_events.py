@@ -415,7 +415,7 @@ def korean_summary(category: str, region: str, title: str, raw_summary: str) -> 
     """카테고리·지역·제목 키워드 기반 한국어 요약 1~2문장 자동 생성.
     LLM 미가용 시 영문 RSS summary 대신 사용 (사용자 요청: 요약을 반드시 한글로 표시)."""
     low = (title + " " + raw_summary).lower()
-    suffix = " (LLM 비활성 — 휴리스틱 요약)"
+    suffix = " (키워드 자동 분류 — AI 요약 아님)"
 
     if category == "국내 반도체":
         if any(k in low for k in ("strike", "파업", "union", "노조", "labor")):
@@ -875,9 +875,9 @@ def heuristic_fallback(entries: list[dict]) -> tuple[list[dict], list[dict]]:
             "hot": abs(score) >= 0.5,
             "summary": e["summary"][:200] or "(요약 없음 — RSS 본문 부족)",
             "effects": {
-                "short": {"tone": tone, "text": "LLM 비활성 — 휴리스틱 분류"},
-                "mid":   {"tone": tone, "text": "LLM 비활성 — 휴리스틱 분류"},
-                "long":  {"tone": tone, "text": "LLM 비활성 — 휴리스틱 분류"},
+                "short": {"tone": tone, "text": "키워드 자동 분류 — AI 분석 아님"},
+                "mid":   {"tone": tone, "text": "키워드 자동 분류 — AI 분석 아님"},
+                "long":  {"tone": tone, "text": "키워드 자동 분류 — AI 분석 아님"},
             },
             "linked": [],
             "link": e.get("link", ""),
@@ -926,9 +926,9 @@ def _keyword_events(entries: list[dict]) -> list[dict]:
             "date": e["date"],
             "summary": kr_summary,
             "effects": {
-                "short": {"tone": tone_short, "text": f"단기 영향 평가 (휴리스틱 · {cat})"},
-                "mid":   {"tone": "neu",       "text": f"중기 영향 평가 (휴리스틱 · {cat})"},
-                "long":  {"tone": "neu",       "text": f"장기 영향 평가 (휴리스틱 · {cat})"},
+                "short": {"tone": tone_short, "text": f"단기 영향 평가 (키워드 자동 분류 · {cat})"},
+                "mid":   {"tone": "neu",       "text": f"중기 영향 평가 (키워드 자동 분류 · {cat})"},
+                "long":  {"tone": "neu",       "text": f"장기 영향 평가 (키워드 자동 분류 · {cat})"},
             },
             "links": [], "affects": [],
         })
@@ -1198,9 +1198,9 @@ def heuristic_news_only(entries: list[dict]) -> list[dict]:
             "hot": abs(score) >= 0.5,
             "summary": summary_ko,
             "effects": {
-                "short": {"tone": tone, "text": "LLM 비활성 — 휴리스틱 분류"},
-                "mid":   {"tone": tone, "text": "LLM 비활성 — 휴리스틱 분류"},
-                "long":  {"tone": tone, "text": "LLM 비활성 — 휴리스틱 분류"},
+                "short": {"tone": tone, "text": "키워드 자동 분류 — AI 분석 아님"},
+                "mid":   {"tone": tone, "text": "키워드 자동 분류 — AI 분석 아님"},
+                "long":  {"tone": tone, "text": "키워드 자동 분류 — AI 분석 아님"},
             },
             "linked": [],
             "link": e.get("link", ""),

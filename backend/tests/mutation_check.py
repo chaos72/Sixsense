@@ -121,6 +121,8 @@ MUTATIONS = [
      'dram = [i for i in items if i.get("hsCode") == A3_DRAM_HS and i.get("expDlr")]', "dram = items[:1]"),
     ("v3.2.2 A-3 이름을 다시 '메모리 수출'로 (실제 값은 디램만)", "build_frontend_data.py",
      '"관세청 디램 수출"', '"관세청 메모리 수출"'),
+    ("v3.2.2 AI 가 작동했는데 키워드 보충 이벤트에 'LLM 비활성' 표시", "collect_news_events.py",
+     '" (키워드 자동 분류 — AI 요약 아님)"', '" (LLM 비활성 — 휴리스틱 요약)"'),
     ("v2.3.1 신선도: 기준금리도 같은 값 검사", "build_frontend_data.py",
      "    if sid in NO_FROZEN_CHECK:\n        return None\n", ""),
 ]

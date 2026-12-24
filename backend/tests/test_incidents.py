@@ -1234,3 +1234,13 @@ def test_v322_A3_이름과_데이터_검사가_디램_기준(tmp_path):
     assert "디램" in meta["name"] and "메모리" not in meta["name"] and "8542321010" in meta["desc"]
     old_source = "관세청 data.go.kr Itemtrade HS 854232 (메모리) 월간 수출 (18개월, USD)"
     assert not all(w in old_source for w in RULES["A-3"]["words"])      # 옛 이름의 자료는 검사에 걸려야 함
+
+
+# ───────────── v3.2.2 · AI 가 작동했는데 키워드로 보충한 이벤트에 'LLM 비활성'이라고 표시된 사고 (2026-12-24 사이트) ─────────────
+def test_v322_키워드로_만든_항목은_AI가_꺼졌다고_말하지_않음():
+    import collect_news_events as c
+    pool = [{"title": t, "summary": "", "date": "2026-12-20", "source": "s", "link": ""} for t in
+            ("삼성전자 파업 성과급 갈등", "우크라이나 미사일 공습", "연준 금리 인상", "이스라엘 공습", "일본 규모 6.5 지진", "새로운 소식")]
+    text = json.dumps([c._keyword_events(pool), c.heuristic_news_only(pool), c.heuristic_fallback(pool)], ensure_ascii=False)
+    assert "비활성" not in text and "휴리스틱" not in text      # 사실과 다르고 어려운 말
+    assert all("키워드 자동 분류" in e["summary"] for e in c._keyword_events(pool))   # AI 요약이 아님은 계속 밝힘
