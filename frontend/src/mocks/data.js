@@ -2,7 +2,7 @@
 // DO NOT EDIT MANUALLY — regenerate via: python3 pipelines/build_frontend_data.py
 // 데이터 소스: backend/data/historical/* + backend/data/validation/latest.json
 //             + backend/data/news/latest.json + backend/data/events/latest.json
-// 생성 시각: 2026-12-22T02:38:52.255550Z
+// 생성 시각: 2026-12-24T03:03:46.013088Z
 // 뉴스/이벤트: news 10건 (Gemini LLM 분류, 2026-12-22) · events 5건 (기상이변 제외)
 
 export const SIXSENSE_DATA = {
@@ -13,8 +13,8 @@ export const SIXSENSE_DATA = {
     "unitDesc": "MU 50% · SK하이닉스 30% · 삼성전자 20% 주가 가중, 2025-06-16 = 100",
     "unitShort": "pt",
     "proxyNote": "실제 DRAM 계약가가 아닌 대용 지표입니다.",
-    "updated": "2026-12-22 11:38 KST",
-    "updatedAt": "2026-12-22T02:38:52Z",
+    "updated": "2026-12-24 12:03 KST",
+    "updatedAt": "2026-12-24T03:03:46Z",
     "insight": {
       "headline": "메모리 3사 지수 반등 및 HBM 공급 부족 심화",
       "summary": "메모리 3사 주가지수는 531.6pt로 4주간 17.7% 상승하며 단기 반등세를 보였으나 13주 기준으로는 29.2% 하락한 상태다. 마이크론의 2027년 **HBM 완판** 예고와 전자업계의 **D램 부족** 대응을 위한 워룸 가동 등 공급망 긴장이 관찰된다. B-6 HBM 뉴스 감성은 +0.80으로 긍정적이나, B-1 실적 뉴스 감성은 -0.20으로 대조적이다. 향후 **반도체 재고지수**(119.2)의 변화와 대만 노조 농성 등 공급 차질 변수를 주시해야 한다.",
@@ -778,8 +778,8 @@ export const SIXSENSE_DATA = {
       "id": "A-3",
       "name": "관세청 메모리 수출",
       "source": "관세청 data.go.kr Itemtrade HS 854232",
-      "value": "17.96B",
-      "num": 17958968289.0,
+      "value": "21.80B",
+      "num": 21802446026.0,
       "tone": "neu",
       "desc": "HS 854232 월간 수출액 USD (관세청 Open API)",
       "spark": [
@@ -793,14 +793,6 @@ export const SIXSENSE_DATA = {
         0.5
       ],
       "recent": [
-        {
-          "week": "2026-06-15",
-          "value": 11175623231.0
-        },
-        {
-          "week": "2026-06-22",
-          "value": 11175623231.0
-        },
         {
           "week": "2026-06-29",
           "value": 11175623231.0
@@ -859,48 +851,56 @@ export const SIXSENSE_DATA = {
         },
         {
           "week": "2026-10-05",
-          "value": 17958968289.0
+          "value": 17961182003.0
         },
         {
           "week": "2026-10-12",
-          "value": 17958968289.0
+          "value": 17961182003.0
         },
         {
           "week": "2026-10-19",
-          "value": 17958968289.0
+          "value": 17961182003.0
         },
         {
           "week": "2026-10-26",
-          "value": 17958968289.0
+          "value": 17961182003.0
         },
         {
           "week": "2026-11-02",
-          "value": 17958968289.0
+          "value": 21802446026.0
         },
         {
           "week": "2026-11-09",
-          "value": 17958968289.0
+          "value": 21802446026.0
         },
         {
           "week": "2026-11-16",
-          "value": 17958968289.0
+          "value": 21802446026.0
         },
         {
           "week": "2026-11-23",
-          "value": 17958968289.0
+          "value": 21802446026.0
         },
         {
           "week": "2026-11-30",
-          "value": 17958968289.0
+          "value": 21802446026.0
         },
         {
           "week": "2026-12-07",
-          "value": 17958968289.0
+          "value": 21802446026.0
+        },
+        {
+          "week": "2026-12-14",
+          "value": 21802446026.0
+        },
+        {
+          "week": "2026-12-21",
+          "value": 21802446026.0
         }
       ],
-      "asOf": "2026-12-07",
-      "collectedAt": "2026-12-08",
-      "dataSince": "2026-10-05",
+      "asOf": "2026-12-21",
+      "collectedAt": "2026-12-24",
+      "dataSince": "2026-11-02",
       "stale": false,
       "staleReason": null
     },
@@ -3057,9 +3057,9 @@ export const SIXSENSE_DATA = {
       {
         "id": "A-3",
         "name": "관세청 메모리 수출",
-        "then": "17958968289.0",
-        "now": "17958968289.0",
-        "direction": "flat"
+        "then": "17961182003.0",
+        "now": "21802446026.0",
+        "direction": "up"
       },
       {
         "id": "A-4",
@@ -3145,11 +3145,13 @@ export const SIXSENSE_DATA = {
       "total": 14,
       "success": 12,
       "stale": 0,
+      "kept": 0,
       "fail": 0,
       "invalid": 2
     },
     "week": "2026-12-22",
     "staleDays": 14,
+    "otherFailed": [],
     "groupA": [
       {
         "id": "A-1",
@@ -3174,10 +3176,10 @@ export const SIXSENSE_DATA = {
       {
         "id": "A-3",
         "name": "관세청 메모리 수출",
-        "source": "관세청 data.go.kr Itemtrade HS 854232 (메모리) 월간 수출 (17",
-        "time": "2026-12-08",
-        "weeks": 78,
-        "dataSince": "2026-10-05",
+        "source": "관세청 data.go.kr Itemtrade HS 854232 (메모리) 월간 수출 (18",
+        "time": "2026-12-24",
+        "weeks": 80,
+        "dataSince": "2026-11-02",
         "reason": null,
         "status": "ok"
       },
