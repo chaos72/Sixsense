@@ -7,7 +7,7 @@ import json
 import os
 import re
 import time
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import numpy as np
@@ -377,7 +377,7 @@ def test_v261_A3_한_달이라도_연결_실패면_전체_실패(ac, monkeypatch
         calls["n"] += 1
         if params["strtYymm"] == "202608":
             raise requests.exceptions.ReadTimeout("Read timed out")
-        return FakeResponse({"response": {"body": {"items": {"item": [{"hsCode": "8542321010", "expDlr": "1000000000"}]}}}})
+        return FakeResponse({"response": {"header": {"resultCode": "00"}, "body": {"items": {"item": [{"hsCode": "8542321010", "expDlr": "1000000000"}]}}}})
     monkeypatch.setattr(ac.requests, "get", flaky)
     r = ac.run_one("A-3")
     assert r["status"] == "failed" and "네트워크" in r["reason"]
@@ -1187,9 +1187,9 @@ _KCS_ROWS = [("8542321030", "플래시 메모리", "3140296286"), ("8542321010",
 
 def _kcs_response(rows, xml):
     items = [{"hsCode": h, "statKor": n, "expDlr": v} for h, n, v in rows]
-    r = FakeResponse({"response": {"body": {"items": {"item": items}}}})
+    r = FakeResponse({"response": {"header": {"resultCode": "00"}, "body": {"items": {"item": items} if items else ""}}})
     if xml:   # 실제 관세청 응답은 XML
-        r.text = "<response><body><items>" + "".join(
+        r.text = "<response><header><resultCode>00</resultCode></header><body><items>" + "".join(
             "<item>" + "".join(f"<{k}>{v}</{k}>" for k, v in i.items()) + "</item>" for i in items) + "</items></body></response>"
 
         def not_json():
@@ -1244,3 +1244,51 @@ def test_v322_키워드로_만든_항목은_AI가_꺼졌다고_말하지_않음(
     text = json.dumps([c._keyword_events(pool), c.heuristic_news_only(pool), c.heuristic_fallback(pool)], ensure_ascii=False)
     assert "비활성" not in text and "휴리스틱" not in text      # 사실과 다르고 어려운 말
     assert all("키워드 자동 분류" in e["summary"] for e in c._keyword_events(pool))   # AI 요약이 아님은 계속 밝힘
+
+
+# ───────────── v3.2.2 독립 검토 · 관세청 오류 응답(HTTP 200)을 '미발표 달'로 보고 건너뛰어 틀린 값을 정상으로 저장 ─────────────
+_LIMIT = "<OpenAPI_ServiceResponse><cmmMsgHeader><returnAuthMsg>LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR</returnAuthMsg></cmmMsgHeader></OpenAPI_ServiceResponse>"
+
+
+def _text_response(text):
+    r = _kcs_response([], True)
+    r.text = text
+    return r
+
+
+_EMPTY_OK = "<response><header><resultCode>00</resultCode></header><body><items/></body></response>"
+_BAD = [
+    _LIMIT, "<response><header><resultCode>99</resultCode></header><body><items/></body></response>",
+    "<html><body>점검 중<br></body></html>", "<response><header>", ""]
+
+
+@pytest.mark.parametrize("month, bad", [(m, b) for m in ("202609", "202611") for b in _BAD] + [("202609", _EMPTY_OK)])   # 중간 달만 빈 경우
+def test_v322_A3_오류_응답이면_달을_건너뛰지_않고_전체_실패(ac, monkeypatch, bad, month):
+    monkeypatch.setenv("KCS_API_KEY", "test")
+    monkeypatch.setattr(ac.time, "sleep", lambda s: None)
+    monkeypatch.setattr(ac, "END_D", date(2026, 11, 30))
+    monkeypatch.setattr(ac.requests, "get", lambda url, params=None, timeout=None:
+                        _text_response(bad) if params["strtYymm"] == month else _kcs_response(_KCS_ROWS, True))
+    r = ac.run_one("A-3")
+    assert r["status"] == "failed" and "관세청" in r["reason"], r
+    assert not (ac.HIST_DIR / "A-3.json").exists()
+
+
+def test_v322_공개되는_실행_기록에도_키가_찍히지_않음(ac, monkeypatch, capsys):
+    monkeypatch.setenv("KOSIS_API_KEY", "FAKEkosisZmFrZQ=")
+    msg = "500 Server Error for url: https://kosis.kr/x.do?method=getList&apiKey=FAKEkosisZmFrZQ%3D&format=json"
+    monkeypatch.setattr("sys.argv", ["auto_collectors.py", "A-4"])
+    for status in ("failed", "needs_setup"):
+        monkeypatch.setattr(ac, "run_one", lambda sid, s=status: {"signalId": sid, "status": s, "reason": msg})
+        ac.main()
+    out = capsys.readouterr().out
+    assert "FAKEkosis" not in out and "500 Server Error" in out
+
+
+def test_v322_수집에_실패한_신호를_원천_탓으로_표시하지_않음(monkeypatch, tmp_path):
+    rows = [{"week": (date(2026, 8, 3) + timedelta(weeks=i)).isoformat(), "value": 1.0} for i in range(20)]
+    bad = _collection(monkeypatch, tmp_path, FAILED_A3, collected="2026-12-15", rows=rows)["A-3"]
+    assert bad["status"] == "stale" and "20주째 같음" in bad["reason"]
+    assert "관세청 연결 실패 5개월" in bad["reason"] and "수집은 되지만" not in bad["reason"] and "원천" not in bad["reason"]
+    good = _collection(monkeypatch, tmp_path, {}, collected="2026-12-15", rows=rows)["A-3"]
+    assert "수집은 되지만" in good["reason"]

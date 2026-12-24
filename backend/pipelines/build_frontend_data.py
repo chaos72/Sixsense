@@ -169,7 +169,7 @@ def fmt_signal(sid: str, rows: list[dict], ref_date: str) -> dict:
     sig = load_signal(sid)
     src_short = (sig.get("source") or "").split("(")[0].split(",")[0].strip()[:40] or "(미수집)"
     collected = sig.get("collectedAt")
-    fr = freshness(rows, collected, ref_date, sid)
+    fr = freshness(rows, collected, ref_date, sid, failed_signals().get(sid))
 
     return {
         "id": sid,
@@ -254,7 +254,7 @@ def build_macro(ref_date: str) -> list[dict]:
 
         history_vals = [round(r["value"], 2) for r in rows[-7:]]
         as_of = rows[-1]["week"]
-        fr = freshness(rows, load_signal(mid).get("collectedAt"), ref_date, mid)
+        fr = freshness(rows, load_signal(mid).get("collectedAt"), ref_date, mid, failed_signals().get(mid))
         out.append({
             "id": mid.replace("macro-", ""),
             "asOf": as_of,
@@ -278,8 +278,9 @@ def _days_between(d1: str, d2: str) -> int:
     return abs((datetime.fromisoformat(d2[:10]) - datetime.fromisoformat(d1[:10])).days)
 
 
-def freshness(rows: list[dict], collected: str | None, ref_date: str, sid: str) -> dict:
-    """신선도 판정 — 수집 중단 또는 값 정체(신호 주기별 기준). 화면·인사이트가 같은 기준을 쓴다."""
+def freshness(rows: list[dict], collected: str | None, ref_date: str, sid: str, failed: dict | None = None) -> dict:
+    """신선도 판정 — 수집 중단 또는 값 정체(신호 주기별 기준). 화면·인사이트가 같은 기준을 쓴다.
+    failed = 이번 수집 실패 기록. 있으면 원천 탓으로 적지 않고 실패 이유를 붙인다 (v3.2.2)."""
     if not rows or not collected:
         return {"stale": True, "reason": "수집된 데이터 없음", "dataSince": None, "frozenWeeks": 0}
     run = 1
@@ -289,9 +290,12 @@ def freshness(rows: list[dict], collected: str | None, ref_date: str, sid: str) 
     if _days_between(collected, ref_date) > STALE_DAYS:
         reason = f"{collected} 이후 수집되지 않음"
     elif (limit := frozen_limit(sid)) is not None and run >= limit:
-        reason = f"수집은 되지만 값이 {since} 이후 {run}주째 같음 (원천 데이터 미갱신)"
+        reason = (f"값이 {since} 이후 {run}주째 같음" if failed
+                  else f"수집은 되지만 값이 {since} 이후 {run}주째 같음 (원천 데이터 미갱신)")
     else:
         reason = None
+    if reason and failed:
+        reason += f" · {_fail_text(failed)}"
     return {"stale": reason is not None, "reason": reason, "dataSince": since, "frozenWeeks": run}
 
 
@@ -325,7 +329,7 @@ def build_collection(group: str, ref_date: str) -> list[dict]:
     for sid in (f"{group}-{i}" for i in range(1, 8)):
         sig = load_signal(sid)
         collected = sig.get("collectedAt")
-        fr = freshness(sig.get("data", []), collected, ref_date, sid)
+        fr = freshness(sig.get("data", []), collected, ref_date, sid, failed.get(sid))
         status = ("invalid" if sid in invalid else "fail" if not sig.get("data")
                   else "stale" if fr["stale"] else "kept" if sid in failed else "ok")
         reason = invalid.get(sid) or fr["reason"]

@@ -427,13 +427,22 @@ A3_DRAM_HS = "8542321010"   # 디램
 
 
 def _kcs_items(r) -> list[dict]:
-    """관세청 응답의 줄 목록 — 실제로는 XML 로 오고, JSON 으로 와도 같은 모양으로 돌려준다."""
+    """관세청 응답의 줄 목록 — 실제로는 XML 로 오고, JSON 으로 와도 같은 모양으로 돌려준다.
+    결과 코드가 정상(00)일 때만 인정한다. 호출 한도 초과·점검 안내도 HTTP 200 으로 와서 '미발표 달'처럼 보이기 때문 (v3.2.2)."""
     try:
-        items = r.json().get("response", {}).get("body", {}).get("items", {}).get("item", [])
-        return [items] if isinstance(items, dict) else items
+        j = r.json()
     except ValueError:
         from xml.etree import ElementTree as ET
-        return [{c.tag: c.text for c in item} for item in ET.fromstring(r.text).iter("item")]
+        root = ET.fromstring(r.text)
+        code = root.findtext("header/resultCode")
+        items = [{c.tag: c.text for c in item} for item in root.iter("item")]
+    else:
+        code = j["response"]["header"]["resultCode"]
+        items = (j["response"]["body"].get("items") or {}).get("item") or []     # 빈 달은 items 가 빈 글자로 올 수 있음
+        items = [items] if isinstance(items, dict) else items
+    if code != "00":
+        raise ValueError(f"결과 코드 {code} (정상은 00)")
+    return items
 
 
 def collect_A3_kcs():
@@ -455,6 +464,7 @@ def collect_A3_kcs():
     full_url = f"{base_url}/getItemtradeList"
     monthly = []
     net_errors = 0
+    bad_months, empty_months = [], []
     for year, month in _history_months():
         ym = f"{year}{month:02d}"
         params = {
@@ -476,7 +486,9 @@ def collect_A3_kcs():
                 )
             r.raise_for_status()
             items = _kcs_items(r)
-            if items:   # 0줄 = 아직 발표되지 않은 달
+            if not items:
+                empty_months.append(ym)      # 최근 달이면 아직 발표 전, 중간 달이면 아래에서 실패 처리
+            else:
                 dram = [i for i in items if i.get("hsCode") == A3_DRAM_HS and i.get("expDlr")]
                 if len(dram) != 1:
                     raise RuntimeError(f"관세청 {ym} 응답에 디램(HS {A3_DRAM_HS}) 줄이 {len(dram)}개 — 1개여야 함, 저장하지 않음")
@@ -484,9 +496,11 @@ def collect_A3_kcs():
         except RuntimeError:
             raise
         except Exception as e:
-            print(f"  ⚠️ {ym} 실패: {str(e)[:80]}")
+            print(f"  ⚠️ {ym} 실패: {_public_reason(e)[:80]}")
             if isinstance(e, requests.exceptions.RequestException):
                 net_errors += 1
+            else:
+                bad_months.append(ym)
         time.sleep(0.3)
     if net_errors:
         # 한 달이라도 연결 실패면 전체 실패 — 일부 달만으로 저장하면 최신 달이 빠진다
@@ -494,6 +508,12 @@ def collect_A3_kcs():
         # 원인이 설정이 아니라 네트워크(해외 IP 차단 등)임을 정확히 보고 (v2.5.1)
         raise requests.exceptions.ConnectionError(
             f"관세청 연결 실패 {net_errors}개월 — 해외 IP 차단·시간 초과 가능성, 기존 값 유지 (한국에서 로컬 수집으로 보충)")
+    if monthly:
+        last = monthly[-1][0].strftime("%Y%m")
+        bad_months += [ym for ym in empty_months if ym < last]
+    if bad_months:
+        # 건너뛰면 그 달이 앞 달 값으로 채워진 채 '정상'으로 저장된다 (v3.2.2 독립 검토에서 재현)
+        raise RuntimeError(f"관세청 응답 오류 {len(bad_months)}개월({', '.join(sorted(bad_months)[:3])}) — 오류 안내·빈 응답, 기존 값 유지")
     if not monthly:
         raise RuntimeError(
             "관세청 API 응답에서 데이터 추출 실패. "
@@ -1036,8 +1056,8 @@ def run_one(sid: str) -> dict:
         return {"signalId": sid, "status": "failed", "reason": str(e)}
 
 
-def _public_reason(reason: str) -> str:
-    """실패 이유에서 키·주소를 지운다 — 기록 파일은 공개 저장소와 화면에 그대로 나간다 (v3.2.2)."""
+def _public_reason(reason, limit: int = 160) -> str:
+    """실패 이유에서 키·주소를 지운다 — 기록 파일은 공개 저장소와 화면에, 출력은 공개된 서버 실행 기록에 그대로 나간다 (v3.2.2)."""
     text = " ".join(str(reason).split())
     for name, val in os.environ.items():
         if len(val) >= 6 and re.search(r"KEY|TOKEN|SECRET|PASSWORD|_URL$", name):
@@ -1045,7 +1065,7 @@ def _public_reason(reason: str) -> str:
                 text = text.replace(form, "(가림)")
     text = re.sub(r"https?://\S+", "(주소 생략)", text)
     text = re.sub(r"\S*[?&]\S*=\S*", "(주소 생략)", text)      # 'url: /x?serviceKey=…' 처럼 앞부분이 없는 주소
-    return text[:160]
+    return text[:limit]
 
 
 def record_result(r: dict) -> None:
@@ -1085,9 +1105,9 @@ def main():
             print(f"  ✅ {sid:5} {r['weeks']:3}주  | {r['source'][:60]}")
         elif r["status"] == "needs_setup":
             first_line = r["reason"].split("\n")[0]
-            print(f"  ⏸  {sid:5} 설정 필요 | {first_line[:60]}")
+            print(f"  ⏸  {sid:5} 설정 필요 | {_public_reason(first_line, 60)}")
         else:
-            print(f"  ❌ {sid:5} 실패     | {(r.get('reason') or r['status'])[:200]}")   # 이유가 잘리지 않게 (v3.2)
+            print(f"  ❌ {sid:5} 실패     | {_public_reason(r.get('reason') or r['status'], 200)}")   # 이유가 잘리지 않게 (v3.2)
     print()
 
 
