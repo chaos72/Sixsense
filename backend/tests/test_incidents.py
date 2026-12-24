@@ -839,7 +839,9 @@ def test_v32_생성_시각이_없으면_경고():
 
 def test_v32_화면_데이터에_기계용_생성_시각이_있음():
     from data_checks import check_frontend_data
-    assert not [p for p in check_frontend_data() if "updatedAt" in p], check_frontend_data()
+    # 실제 화면 데이터 위치를 직접 지정 — 돌연변이 시험은 코드만 복사하므로, 코드 기준 위치에는 이 파일이 없어 '항상 실패'했다 (v3.2.2)
+    problems = check_frontend_data(Path(__file__).resolve().parents[2] / "frontend" / "src" / "mocks" / "data.js")
+    assert not [p for p in problems if "updatedAt" in p], problems
 
 
 def test_v32_대기_시간을_날짜_형식으로_알려줘도_해석(monkeypatch):
@@ -1009,3 +1011,72 @@ def test_v321_날씨_기록은_AI_분류와_키워드_재분류를_구분(capsys
     cne.choose_events(items, pool)
     out = capsys.readouterr().out
     assert "AI 분류 2건" in out and "키워드 재분류 1건" in out
+
+
+# ───────────── v3.2.2 · 큰 지진이 난 주에 AI 에 보내는 후보 30건 중 26건이 날씨 → 화면 이벤트가 자리 채움으로 남은 사고 (12/8·12/22) ─────────────
+def _cand(title, day=None):
+    return {"title": title, "summary": "", "date": day or date.today().isoformat(), "source": "시험", "link": ""}
+
+
+def _quake_week():
+    quakes = [_cand(f"Powerful earthquake of magnitude 7.2 strikes Japan; tsunami warning issued #{i}") for i in range(200)]
+    return quakes + (
+        [_cand(f"삼성전자 노조 협상 결렬 #{i}") for i in range(3)]
+        + [_cand(f"Israel Iran war missile strike ceasefire terror #{i}") for i in range(40)]
+        + [_cand(f"Fed rate hike inflation crude oil surge #{i}") for i in range(40)]
+        + [_cand(f"Netherlands lawmakers debate chip bill #{i}") for i in range(5)])
+
+
+def _cats(cne, entries):
+    out = {}
+    for e in entries:
+        c = cne.classify_category(e["title"] + " " + e["summary"])[0]
+        out[c] = out.get(c, 0) + 1
+    return out
+
+
+def test_v322_지진이_많은_주에도_후보에_날씨가_없고_네_분류가_모두_있음(capsys):
+    import collect_news_events as cne
+    got = cne.pick_event_candidates(_quake_week())
+    cats = _cats(cne, got)
+    assert len(got) == 30 and "기상이변" not in cats
+    # 적은 분류는 있는 만큼 모두, 남는 몫은 나머지 두 분류가 고르게
+    assert cats == {"국내 반도체": 3, "기타": 5, "물리적 충돌": 11, "금융 위기": 11}
+    assert "날씨 200건 제외" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("entries, n", [
+    ([], 0),
+    ([_cand(f"earthquake tsunami #{i}") for i in range(50)], 0),                      # 전부 날씨
+    ([_cand(f"Fed rate hike inflation #{i}") for i in range(50)], 30),                # 한 분류뿐
+    ([_cand("삼성전자 파업"), _cand("Fed rate hike"), _cand("earthquake")], 2),         # 30건 미만
+])
+def test_v322_후보가_치우치거나_모자라도_있는_만큼_중복_없이(entries, n):
+    import collect_news_events as cne
+    got = cne.pick_event_candidates(entries)
+    assert len(got) == n and len({e["title"] for e in got}) == n
+
+
+def test_v322_분류_안에서는_점수가_높은_기사가_먼저():
+    import collect_news_events as cne
+    old = _cand("Fed rate hike", "2020-01-01")
+    new = _cand("Fed rate hike inflation crude oil surge war")
+    assert cne.pick_event_candidates([old, new], limit=1) == [new]
+
+
+def test_v322_main이_AI에_보내는_이벤트_후보에_날씨가_없음(monkeypatch):
+    import collect_news_events as cne
+    class Stop(Exception):
+        pass
+    sent = {}
+
+    def fake_llm(news, events):
+        sent["events"] = events
+        raise Stop
+    pools = iter([[_cand("DRAM price news")], _quake_week()])
+    monkeypatch.setattr(cne, "fetch_entries", lambda urls: next(pools))
+    monkeypatch.setattr(cne, "llm_enrich_split", fake_llm)
+    with pytest.raises(Stop):
+        cne.main()
+    cats = _cats(cne, sent["events"])
+    assert "기상이변" not in cats and set(cats) == set(cne.SHOWN_EVENT_CATS)

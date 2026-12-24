@@ -772,6 +772,29 @@ QUAKE_SCALE = re.compile(r"(magnitude|규모)\s*\d(\.\d)?(?![\d.조억만천원%
 SHOWN_EVENT_CATS = ("국내 반도체", "물리적 충돌", "금융 위기", "기타")   # 화면에 나가는 이벤트 분류 (기상이변 제외)
 
 
+def pick_event_candidates(entries: list[dict], limit: int = 30) -> list[dict]:
+    """AI 에 보낼 이벤트 후보 — 날씨(화면 제외 분류)를 먼저 빼고, 화면 분류 4개에서 한 건씩 번갈아 뽑는다 (v3.2.2).
+    예전엔 전체를 점수순으로 30건 잘랐는데 '지진·규모·쓰나미'에도 점수가 있어, 큰 지진이 난 주엔 30건 중 26건이 날씨였다."""
+    groups: dict[str, list[dict]] = {c: [] for c in SHOWN_EVENT_CATS}
+    weather = 0
+    for e in entries:
+        cat, _ = classify_category(e["title"] + " " + e["summary"])
+        if cat in groups:
+            groups[cat].append(e)
+        else:
+            weather += 1
+    ranked = {c: pre_rank(g) for c, g in groups.items()}
+    out: list[dict] = []
+    picked = dict.fromkeys(groups, 0)
+    while len(out) < limit and any(ranked.values()):
+        for cat, queue in ranked.items():
+            if queue and len(out) < limit:
+                out.append(queue.pop(0))
+                picked[cat] += 1
+    print(f"  → 이벤트 후보 {len(out)}건: " + " · ".join(f"{c} {n}" for c, n in picked.items()) + f" (날씨 {weather}건 제외)")
+    return out
+
+
 def diversify_events(events: list[dict], target: int = 10, extra: list[dict] | None = None) -> list[dict]:
     """USER-REQUESTED EXTENSION (#9) — 화면 분류(SHOWN_EVENT_CATS 4개, 기상이변 제외) 각 1건 이상 + 라운드-로빈.
     1단계: 분류마다 1건 (AI 결과 → 예비 실제 기사 → 없으면 자리 채움 1건)
@@ -1209,7 +1232,7 @@ def main():
     news_top = pre_rank(news_entries) if news_entries else []
     # EVENTS 풀 처리
     print("[4/5] EVENTS 풀 처리 (5 카테고리 분류 + 다양성)")
-    events_top = pre_rank(events_entries) if events_entries else []
+    events_top = pick_event_candidates(events_entries)
 
     # LLM 호출 — 두 풀을 하나의 호출에 분리 출력 요청 (LLM 한도 절약)
     method_news = method_events = "키워드 휴리스틱"

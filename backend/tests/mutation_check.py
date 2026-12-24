@@ -10,6 +10,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 BACKEND = Path(__file__).resolve().parents[1]
@@ -106,42 +107,69 @@ MUTATIONS = [
      '            "지진", "태풍", "쓰나미", "허리케인", "홍수", "화산",\n', '            "지진", "태풍", "쓰나미", "허리케인", "홍수", "화산", "규모",\n'),
     ("v3.2.1 빈 분류를 실제 후보 기사로 채우지 않음 (자리 채움이 실제 기사 자리를 차지)", "collect_news_events.py",
      "        elif ex_cat[cat]:\n", "        elif False:\n"),
+    ("v3.2.2 날씨 기사를 다시 이벤트 후보에 넣음 (지진이 난 주에 후보가 날씨로 참)", "collect_news_events.py",
+     "        if cat in groups:\n            groups[cat].append(e)\n        else:\n            weather += 1\n",
+     "        groups.setdefault(cat, []).append(e)\n"),
+    ("v3.2.2 분류별로 번갈아 뽑지 않고 점수순으로만 자름 (국내 반도체·기타가 후보에서 사라짐)", "collect_news_events.py",
+     "    ranked = {c: pre_rank(g) for c, g in groups.items()}\n",
+     '    ranked = {"물리적 충돌": pre_rank([e for g in groups.values() for e in g])}\n'),
     ("v2.3.1 신선도: 기준금리도 같은 값 검사", "build_frontend_data.py",
      "    if sid in NO_FROZEN_CHECK:\n        return None\n", ""),
 ]
 
 
-def main() -> int:
-    caught, survived = 0, []
-    for name, fname, now, old in MUTATIONS:
-        with tempfile.TemporaryDirectory() as tmp:
-            copy = Path(tmp) / "pipelines"
-            shutil.copytree(PIPELINES, copy, ignore=shutil.ignore_patterns("__pycache__"))
-            screen = Path(tmp) / "screen-check.js"
-            shutil.copy(SCREEN_CHECK, screen)
-            stale = Path(tmp) / "staleness.js"
-            shutil.copy(STALENESS, stale)
+WORKERS = min(4, max(1, (os.cpu_count() or 2) // 2))   # 동시에 돌리는 수 (v3.2.2 — 한 줄로 돌리면 몇 분씩 걸림)
+
+
+def _run_tests(edit=None) -> tuple[bool, str]:
+    """코드 복사본에서 자동 시험을 돌린다. edit=(파일, 지금 코드, 옛 코드). 반환: (시험 통과 여부, 위치 문제 설명)."""
+    with tempfile.TemporaryDirectory() as tmp:
+        copy = Path(tmp) / "backend" / "pipelines"   # 실제와 같은 깊이 — 코드가 만드는 폴더가 이 임시 폴더 안에만 생기게
+        shutil.copytree(PIPELINES, copy, ignore=shutil.ignore_patterns("__pycache__"))
+        screen = Path(tmp) / "screen-check.js"
+        shutil.copy(SCREEN_CHECK, screen)
+        stale = Path(tmp) / "staleness.js"
+        shutil.copy(STALENESS, stale)
+        if edit:
+            fname, now, old = edit
             f = {"screen-check.js": screen, "staleness.js": stale}.get(fname, copy / fname)
             src = f.read_text()
             n = src.count(now)
             if n != 1:
                 # 여러 곳이면 엉뚱한 곳을 바꿀 수 있다(v2.6.2: 새 코드의 같은 문장이 후퇴 방지 대신 바뀌던 문제) → 앞뒤 문맥을 넣어 한 곳으로
-                print(f"  ⚠️ {name}: 되살릴 위치가 {n}곳(정확히 1곳이어야 함) — 목록 갱신 필요")
-                survived.append(name + f" (위치 {n}곳)")
-                continue
+                return True, f"위치 {n}곳"
             f.write_text(src.replace(now, old))
-            r = subprocess.run([sys.executable, "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider", str(BACKEND / "tests")],
-                               env={**os.environ, "SIXSENSE_PIPELINES": str(copy), "SIXSENSE_SCREEN_CHECK": str(screen), "SIXSENSE_STALENESS": str(stale)},
-                               capture_output=True, text=True, cwd=BACKEND)
-            if r.returncode != 0:
+        r = subprocess.run([sys.executable, "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider", str(BACKEND / "tests")],
+                           env={**os.environ, "SIXSENSE_PIPELINES": str(copy), "SIXSENSE_SCREEN_CHECK": str(screen), "SIXSENSE_STALENESS": str(stale)},
+                           capture_output=True, text=True, cwd=BACKEND)
+        return r.returncode == 0, ""
+
+
+def main() -> int:
+    caught = 0
+    with ThreadPoolExecutor(WORKERS) as pool:
+        # 버그를 넣지 않은 복사본도 섞어 돌린다 — 동시 실행 부하 때문에 시험이 실패한 것을 '잡음'으로 세지 않기 위해 (v3.2.2)
+        jobs, controls = [], []
+        for i, m in enumerate(MUTATIONS):
+            if i % 10 == 0:
+                controls.append(pool.submit(_run_tests))
+            jobs.append(pool.submit(_run_tests, m[1:]))
+        for (name, *_), job in zip(MUTATIONS, jobs):
+            passed, where = job.result()
+            if where:
+                print(f"  ⚠️ {name}: 되살릴 {where}(정확히 1곳이어야 함) — 목록 갱신 필요")
+            elif passed:
+                print(f"  ❌ 놓침: {name} — 이 버그를 막는 시험이 없음")
+            else:
                 caught += 1
                 print(f"  ✅ 잡음: {name}")
-            else:
-                survived.append(name)
-                print(f"  ❌ 놓침: {name} — 이 버그를 막는 시험이 없음")
+        broken = sum(not c.result()[0] for c in controls)
     total = len(MUTATIONS)
-    print(f"[돌연변이 시험] 되살린 과거 버그 {total}개 중 시험이 잡은 것 {caught}개")
-    return 0 if caught == total else 1
+    print(f"[돌연변이 시험] 되살린 과거 버그 {total}개 중 시험이 잡은 것 {caught}개 · 버그 없는 복사본 {len(controls)}개 중 실패 {broken}개")
+    if broken:
+        # v3.2~v3.2.1 에서 복사본에 없는 파일을 읽는 시험 하나가 항상 실패해, 모든 버그를 '잡음'으로 잘못 센 사고가 있었다
+        print("  ❌ 버그가 없는 코드에서도 시험이 실패 — '잡음' 결과를 믿을 수 없음")
+    return 0 if caught == total and not broken else 1
 
 
 if __name__ == "__main__":
