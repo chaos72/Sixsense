@@ -365,7 +365,7 @@ function S014({ onClose }) {
   const c = D3.collection;
   const items = tab === "A" ? c.groupA : c.groupB;
   const stale = [...c.groupA, ...c.groupB].filter(r => r.status !== "ok");
-  const label = (st) => (st === "ok" ? "✓ 정상" : st === "stale" ? "⚠ 갱신 중단" : st === "invalid" ? "⛔ 제외 (데이터 오류)" : "✕ 실패");
+  const label = (st) => (st === "ok" ? "✓ 정상" : st === "kept" ? "⚠ 이번 수집 실패 · 이전 값 사용" : st === "stale" ? "⚠ 갱신 중단" : st === "invalid" ? "⛔ 제외 (데이터 오류)" : "✕ 실패");
 
   return (
     <div className="content">
@@ -374,9 +374,10 @@ function S014({ onClose }) {
           <div className="chips">
             <span className="chip">전체 <span className="n">{c.summary.total}</span></span>
             <span className="chip" style={{ background: "var(--sig-pos-bg)", borderColor: "var(--sig-pos-bg)", color: "var(--sig-pos)" }}>정상 <span className="n">{c.summary.success}</span></span>
+            {c.summary.kept > 0 && <span className="chip">이번 수집 실패 <span className="n">{c.summary.kept}</span></span>}
             <span className="chip">갱신 중단 <span className="n">{c.summary.stale}</span></span>
             {c.summary.invalid > 0 && <span className="chip">제외 <span className="n">{c.summary.invalid}</span></span>}
-            <span className="chip">실패 <span className="n">{c.summary.fail}</span></span>
+            <span className="chip">값 없음 <span className="n">{c.summary.fail}</span></span>
           </div>
         }
       />
@@ -419,14 +420,17 @@ function S014({ onClose }) {
           <div className="muted" style={{ fontSize: 12, marginTop: 6 }}>매주 화요일 06:00 — 신호 수집 · 예측 검증 · AI 요약 · 배포.</div>
         </div>
         <div className="card" style={{ flex: "1 1 240px" }}>
-          <div className="dlabel">수집이 멈춘 신호</div>
+          <div className="dlabel">최신이 아닌 신호</div>
           <div className="num" style={{ fontSize: 18, fontWeight: 600, marginTop: 4, color: stale.length ? "var(--sig-alert)" : "var(--sig-pos)" }}>
             {stale.length ? `${stale.length}개` : "없음"}
           </div>
           <div className="muted" style={{ fontSize: 12, marginTop: 6 }}>
-            {stale.length ? stale.map(r => `${r.id} ${r.name}`).join(" · ") : "모든 신호가 최신입니다."}
-            {" "}수집에 실패하면 자동 재시도 없이 직전 값을 유지합니다.
+            {stale.length ? stale.map(r => `${r.id} ${r.name}`).join(" · ") + "." : "모든 신호가 최신입니다."}
+            {" "}수집에 실패하면 직전 값을 유지하고, 다음 자동 수집 때 다시 받습니다.
           </div>
+          {(c.otherFailed || []).map(r => (
+            <div key={r.id} className="muted" style={{ fontSize: 12, marginTop: 6 }}>⚠ {r.name}: {r.time} 에 받은 값 사용 · {r.reason}</div>
+          ))}
         </div>
       </div>
     </div>

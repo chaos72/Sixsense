@@ -364,10 +364,14 @@ function Dashboard({ onNav }) {
         <div className="foot-bar">
           <div><span className="label">정상</span><span className="num">{D.collection.summary.success}개</span></div>
           <div className="sep"></div>
+          {(D.collection.summary.kept > 0 || (D.collection.otherFailed || []).length > 0) && <>
+            <div><span className="label">이번 수집 실패</span><span className="num">{D.collection.summary.kept + (D.collection.otherFailed || []).length}개</span><span className="muted"> ({[...D.collection.groupA, ...D.collection.groupB].filter(r => r.status === "kept").concat(D.collection.otherFailed || []).map(r => r.name).join(", ")} — 이전 값 사용)</span></div>
+            <div className="sep"></div>
+          </>}
           <div><span className="label">갱신 중단</span><span className="num">{D.collection.summary.stale}개</span><span className="muted"> (수집 중단 또는 값 정체)</span></div>
           <div className="sep"></div>
           {D.collection.summary.invalid > 0 && <div><span className="label">제외</span><span className="num">{D.collection.summary.invalid}개</span><span className="muted"> (값이 그 신호가 아님 — 수집 현황에 사유)</span></div>}
-          <div><span className="label">수집 실패</span><span className="num">{D.collection.summary.fail}개</span><span className="muted"> / 전체 {D.collection.summary.total}개</span></div>
+          <div><span className="label">값 없음</span><span className="num">{D.collection.summary.fail}개</span><span className="muted"> / 전체 {D.collection.summary.total}개</span></div>
           <div className="sep"></div>
           <div><span className="label">사이클</span><span className="num">매주 화요일 06:00 KST</span></div>
           <div style={{ marginLeft: "auto" }}>

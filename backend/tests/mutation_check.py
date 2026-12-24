@@ -113,6 +113,10 @@ MUTATIONS = [
     ("v3.2.2 분류별로 번갈아 뽑지 않고 점수순으로만 자름 (국내 반도체·기타가 후보에서 사라짐)", "collect_news_events.py",
      "    ranked = {c: pre_rank(g) for c, g in groups.items()}\n",
      '    ranked = {"물리적 충돌": pre_rank([e for g in groups.values() for e in g])}\n'),
+    ("v3.2.2 이번 수집에 실패한 신호를 '정상'으로 표시", "build_frontend_data.py",
+     '"kept" if sid in failed else "ok")', '"ok")'),
+    ("v3.2.2 공개되는 실패 기록에서 주소·키를 지우지 않음", "auto_collectors.py",
+     '_public_reason(r.get("reason") or r["status"])', '(r.get("reason") or r["status"])'),
     ("v2.3.1 신선도: 기준금리도 같은 값 검사", "build_frontend_data.py",
      "    if sid in NO_FROZEN_CHECK:\n        return None\n", ""),
 ]

@@ -135,7 +135,7 @@ def check_frontend_data(path: Path = FRONT) -> list[str]:
         problems.append(f"화면 이벤트 {len(evs)}건이 모두 자리 채움 문구 — 실제 기사 0건")
     for grp in ("groupA", "groupB"):
         for r in (d.get("collection") or {}).get(grp, []):
-            if r.get("status") not in ("ok", "stale", "fail", "invalid"):
+            if r.get("status") not in ("ok", "kept", "stale", "fail", "invalid"):
                 problems.append(f"수집 상태 값 이상: {r.get('id')}={r.get('status')}")
     return problems
 

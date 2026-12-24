@@ -1341,3 +1341,5 @@ a.inline:hover { text-decoration-color: var(--text); }
   overflow-wrap: anywhere;
 }
 [data-theme="dark"] .stale-banner { background: #3a2f0b; color: #ffe08a; border-color: #8a6d1d; }
+
+.foot-bar .label { white-space: nowrap; }   /* 항목이 늘어도 이름이 두 줄로 쪼개지지 않게 (v3.2.2) */

@@ -17,6 +17,7 @@ def ac(tmp_path, monkeypatch):
     """auto_collectors 모듈 — 신호 파일 폴더를 임시 폴더로 바꿔 실제 데이터를 건드리지 않는다."""
     import auto_collectors
     monkeypatch.setattr(auto_collectors, "HIST_DIR", tmp_path)
+    monkeypatch.setattr(auto_collectors, "STATUS_FILE", tmp_path / "checks" / "collect_status.json")
     return auto_collectors
 
 

@@ -1080,3 +1080,101 @@ def test_v322_main이_AI에_보내는_이벤트_후보에_날씨가_없음(monke
         cne.main()
     cats = _cats(cne, sent["events"])
     assert "기상이변" not in cats and set(cats) == set(cne.SHOWN_EVENT_CATS)
+
+
+# ───────────── v3.2.2 · 관세청(A-3) 수집이 3회 연속 실패했는데 화면은 '정상 12 · 실패 0' 이던 사고 (12/8~12/22) ─────────────
+@pytest.fixture
+def status_file(ac):
+    return ac.STATUS_FILE          # conftest 가 임시 폴더로 바꿔 둔다
+
+
+def _collection(monkeypatch, tmp_path, status, collected="2026-12-08", ref="2026-12-22", invalid=None, rows=None):
+    import build_frontend_data as bfd
+    f = tmp_path / "status.json"
+    if status is not None:
+        f.write_text(json.dumps({"signals": status}))
+    monkeypatch.setattr(bfd, "COLLECT_STATUS", f, raising=False)
+    monkeypatch.setattr(bfd, "invalid_signals", lambda: invalid or {})
+    rows = [{"week": "2026-11-30", "value": 1.0}, {"week": "2026-12-07", "value": 2.0}] if rows is None else rows
+    monkeypatch.setattr(bfd, "load_signal", lambda sid: {"data": rows, "collectedAt": collected, "source": "시험"})
+    return {r["id"]: r for r in bfd.build_collection("A", ref)}
+
+
+FAILED_A3 = {"A-3": {"ok": False, "at": "2026-12-22T02:35:00Z", "reason": "관세청 연결 실패 5개월", "failStreak": 3}}
+
+
+def test_v322_이번에_실패한_신호는_정상이_아니라_이전_값_사용으로_표시(monkeypatch, tmp_path):
+    rows = _collection(monkeypatch, tmp_path, FAILED_A3)
+    assert rows["A-3"]["status"] == "kept" and rows["A-1"]["status"] == "ok"
+    why = rows["A-3"]["reason"]
+    assert "연속 3회" in why and "2026-12-08" in why and "관세청 연결 실패 5개월" in why
+
+
+@pytest.mark.parametrize("status, kw, expected", [
+    (None, {}, "ok"),                                                                        # 기록 파일 없음 → 기존 판정
+    ({"A-3": {"ok": True, "at": "2026-12-22T02:35:00Z", "failStreak": 0}}, {}, "ok"),          # 다시 성공
+    (FAILED_A3, {"ref": "2026-12-23"}, "stale"),                                             # 14일 초과
+    (FAILED_A3, {"invalid": {"A-3": "값 이상"}}, "invalid"),                                   # 제외가 우선
+    (FAILED_A3, {"rows": []}, "fail"),                                                       # 쓸 값이 아예 없음
+])
+def test_v322_수집_상태_우선순위(monkeypatch, tmp_path, status, kw, expected):
+    assert _collection(monkeypatch, tmp_path, status, **kw)["A-3"]["status"] == expected
+
+
+def test_v322_깨진_기록_파일이_있어도_화면_데이터는_만들어짐(monkeypatch, tmp_path):
+    import build_frontend_data as bfd
+    f = tmp_path / "status.json"
+    monkeypatch.setattr(bfd, "COLLECT_STATUS", f)
+    for broken in ("{깨짐", "[]", '{"signals": []}', '{"signals": {"A-3": "x"}}'):
+        f.write_text(broken)
+        assert bfd.failed_signals() == {}
+
+
+def test_v322_신호_14개_밖의_실패도_목록에_나옴(monkeypatch, tmp_path):
+    import build_frontend_data as bfd
+    f = tmp_path / "status.json"
+    f.write_text(json.dumps({"signals": {**FAILED_A3, "target-dram": {"ok": False, "reason": "주가 수집 실패", "failStreak": 1},
+                                         "macro-fed": {"ok": True, "failStreak": 0}}}))
+    monkeypatch.setattr(bfd, "COLLECT_STATUS", f)
+    other = bfd.other_failed()
+    assert [o["id"] for o in other] == ["target-dram"] and other[0]["name"] == "메모리 3사 주가지수"
+
+
+def test_v322_수집_결과_기록_연속_실패와_한_신호만_실행(ac, status_file, monkeypatch):
+    results = {"A-3": {"signalId": "A-3", "status": "failed", "reason": "끊김"}, "A-1": {"signalId": "A-1", "status": "ok", "weeks": 1, "source": "s"}}
+    monkeypatch.setattr(ac, "COLLECTORS", {"A-3": None, "A-1": None})
+    monkeypatch.setattr(ac, "run_one", lambda sid: results[sid])
+
+    def run(*args):
+        monkeypatch.setattr("sys.argv", ["auto_collectors.py", *args])
+        ac.main()
+        return json.loads(status_file.read_text())["signals"]
+    run("--all")
+    got = run("--all")
+    assert got["A-3"]["ok"] is False and got["A-3"]["failStreak"] == 2 and got["A-1"]["ok"] is True
+    before = got["A-1"]
+    results["A-3"] = {"signalId": "A-3", "status": "ok", "weeks": 1, "source": "s"}
+    got = run("A-3")
+    assert got["A-3"]["ok"] is True and got["A-3"]["failStreak"] == 0 and got["A-1"] == before
+
+
+def test_v322_공개되는_기록에_키나_주소가_남지_않음(ac, status_file, monkeypatch):
+    monkeypatch.setenv("KCS_API_KEY", "abc+SECRET/key==")
+    for reason in (
+        "HTTPSConnectionPool(host='apis.data.go.kr', port=443): Max retries exceeded with url: /1220000/x?serviceKey=abc%2BSECRET%2Fkey%3D%3D&strtYymm=202612",
+        "401 Client Error for url: https://apis.data.go.kr/x?serviceKey=abc%2BSECRET%2Fkey%3D%3D",
+        "키 오류: abc+SECRET/key== 는 잘못된 키",
+        "키 오류: abc%2BSECRET%2Fkey%3D%3D",
+    ):
+        ac.record_result({"signalId": "A-3", "status": "failed", "reason": reason})
+        text = status_file.read_text()
+        assert "SECRET" not in text and "serviceKey" not in text and "http" not in text.lower().replace("httpsconnectionpool", ""), text
+
+
+def test_v322_데이터_검사가_이전_값_사용_상태를_정상으로_인정(tmp_path):
+    from data_checks import check_frontend_data
+    f = tmp_path / "data.js"
+    d = {"collection": {"groupA": [{"id": "A-3", "status": "kept"}, {"id": "A-1", "status": "이상한값"}]}}
+    f.write_text(f"export const SIXSENSE_DATA = {json.dumps(d, ensure_ascii=False)};\n")
+    hits = [p for p in check_frontend_data(f) if "수집 상태" in p]
+    assert len(hits) == 1 and "A-1" in hits[0]

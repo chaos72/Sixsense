@@ -32,7 +32,8 @@ def main() -> int:
     D = json.loads(_run(["node", "-e", "import('./frontend/src/mocks/data.js').then(m=>{const D=m.SIXSENSE_DATA;"
                          "console.log(JSON.stringify({c:D.collection.summary,h:D.history.slice(-1)[0],t:D.trend}))})"]))
     tests = re.search(r"(\d+) passed", _run([PY, "-m", "pytest", "tests", "-q", "-p", "no:cacheprovider"], ROOT / "backend"))
-    mut = re.search(r"(\d+)개 중 시험이 잡은 것 (\d+)개", _run([PY, "tests/mutation_check.py"], ROOT / "backend"))
+    # 버그 없는 복사본까지 통과해야 믿을 수 있는 결과 (v3.2.2)
+    mut = re.search(r"(\d+)개 중 시험이 잡은 것 (\d+)개 .*실패 0개", _run([PY, "tests/mutation_check.py"], ROOT / "backend"))
     commits = _run(["git", "rev-list", "--count", "HEAD"]).strip()
 
     expect = [   # (이름, 발표에 있어야 할 문자열)
@@ -45,6 +46,7 @@ def main() -> int:
         ("현재 지수", f"{round(D['h']['value'], 1)} pt"), ("4주 변화", f"{_signed(D['t']['change4w'])}%"),
         ("신호 수", f"{D['c']['total']}개 신호"), ("정상 신호", f"정상 {D['c']['success']}"),
         ("제외 신호", f"제외 {D['c']['invalid']}"),
+        *([("이번 수집 실패 신호", f"이번 수집 실패 {D['c']['kept']}")] if D["c"].get("kept") else []),
         ("자동 시험 수", f"자동 시험 {tests.group(1)}개" if tests else "(시험 실행 실패)"),
         ("돌연변이 적발", f"{mut.group(2)}개 모두 적발" if mut else "(돌연변이 실행 실패)"),
         ("데이터 기간", f"{v['dataWeeks']}주 ({v['dataRange'][0]} ~ {v['dataRange'][1]})"),

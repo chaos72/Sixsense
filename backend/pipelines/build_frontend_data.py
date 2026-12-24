@@ -10,6 +10,7 @@ from datetime import datetime, timedelta, timezone
 
 ROOT = Path(__file__).resolve().parents[2]
 HIST = ROOT / "backend/data/historical"
+COLLECT_STATUS = ROOT / "backend/data/checks/collect_status.json"   # 이번 수집 성공·실패 (auto_collectors 가 기록, v3.2.2)
 VALIDATION = ROOT / "backend/data/validation/latest.json"
 OUT = ROOT / "frontend/src/mocks/data.js"
 
@@ -294,16 +295,42 @@ def freshness(rows: list[dict], collected: str | None, ref_date: str, sid: str) 
     return {"stale": reason is not None, "reason": reason, "dataSince": since, "frozenWeeks": run}
 
 
+def failed_signals() -> dict[str, dict]:
+    """가장 최근 수집에 실패한 신호 → 기록. 기록 파일이 없거나 깨졌으면 빈 값(예전과 같은 판정)."""
+    try:
+        signals = json.loads(COLLECT_STATUS.read_text())["signals"]
+        return {k: v for k, v in signals.items() if isinstance(v, dict) and v.get("ok") is False}
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return {}
+
+
+def _fail_text(rec: dict) -> str:
+    n = rec.get("failStreak") or 1
+    return f"이번 수집 실패{f'(연속 {n}회)' if n > 1 else ''} — {rec.get('reason') or '이유 기록 없음'}"
+
+
+def other_failed() -> list[dict]:
+    """수집 현황 표(신호 14개)에 없는 주가지수·거시 지표 중 이번 수집에 실패한 것."""
+    names = {"target-dram": UNIT_LABEL, **{k: m["name"] for k, m in MACRO_META.items()}}
+    return [{"id": sid, "name": names.get(sid, sid), "reason": _fail_text(rec), "time": load_signal(sid).get("collectedAt") or "-"}
+            for sid, rec in failed_signals().items() if sid not in SIGNAL_META]
+
+
 def build_collection(group: str, ref_date: str) -> list[dict]:
-    """신호별 수집 상태 — 마지막 수집일이 기준일보다 STALE_DAYS 넘게 오래되면 '갱신 중단'."""
+    """신호별 수집 상태 — 마지막 수집일이 기준일보다 STALE_DAYS 넘게 오래되면 '갱신 중단'.
+    그 전이라도 이번 수집에 실패했으면 'kept'(이전 값 사용) — 예전엔 14일 동안 '정상'으로 보였다 (v3.2.2)."""
     invalid = invalid_signals()
+    failed = failed_signals()
     rows = []
     for sid in (f"{group}-{i}" for i in range(1, 8)):
         sig = load_signal(sid)
         collected = sig.get("collectedAt")
         fr = freshness(sig.get("data", []), collected, ref_date, sid)
         status = ("invalid" if sid in invalid else "fail" if not sig.get("data")
-                  else "stale" if fr["stale"] else "ok")
+                  else "stale" if fr["stale"] else "kept" if sid in failed else "ok")
+        reason = invalid.get(sid) or fr["reason"]
+        if status == "kept":
+            reason = f"{collected} 에 받은 값 사용 · {_fail_text(failed[sid])}"
         rows.append({
             "id": sid,
             "name": SIGNAL_META.get(sid, {"name": sid})["name"],
@@ -311,7 +338,7 @@ def build_collection(group: str, ref_date: str) -> list[dict]:
             "time": collected or "-",
             "weeks": len(sig.get("data", [])),
             "dataSince": fr["dataSince"],
-            "reason": invalid.get(sid) or fr["reason"],
+            "reason": reason,
             "status": status,
         })
     return rows
@@ -419,11 +446,13 @@ def main():
             "total": len(rows),
             "success": sum(r["status"] == "ok" for r in rows),
             "stale": sum(r["status"] == "stale" for r in rows),
+            "kept": sum(r["status"] == "kept" for r in rows),
             "fail": sum(r["status"] == "fail" for r in rows),
             "invalid": sum(r["status"] == "invalid" for r in rows),
         },
         "week": ref_date,
         "staleDays": STALE_DAYS,
+        "otherFailed": other_failed(),
         "groupA": groupA,
         "groupB": groupB,
     }
@@ -468,7 +497,10 @@ export const SIXSENSE_DATA = {json.dumps(payload, ensure_ascii=False, indent=2)}
     print(f"   - {UNIT_LABEL}: {current:.2f} pt  (지난주 대비 {payload['meta']['currentChange']})")
     print(f"   - 예측 검증: {v.get('verdict', '결과 없음')} ({v.get('runAt', '-')})")
     print(f"   - 수집: 정상 {collection['summary']['success']} · 갱신중단 {collection['summary']['stale']} · "
-          f"제외 {collection['summary']['invalid']} · 실패 {collection['summary']['fail']} / {collection['summary']['total']}")
+          f"이번 실패(이전 값 사용) {collection['summary']['kept']} · "
+          f"제외 {collection['summary']['invalid']} · 값 없음 {collection['summary']['fail']} / {collection['summary']['total']}")
+    if failed := failed_signals():
+        print("   - ⚠️ 이번 수집에 실패한 항목: " + ", ".join(f"{sid}(연속 {r.get('failStreak') or 1}회)" for sid, r in failed.items()))
     print(f"   - history: {len(history)}주, signalsA: {len(signalsA)}, signalsB: {len(signalsB)}, macro: {len(macro)}")
 
 

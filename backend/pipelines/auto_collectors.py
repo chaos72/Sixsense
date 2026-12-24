@@ -20,6 +20,7 @@ import os
 import re
 import sys
 import time
+import urllib.parse
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -32,6 +33,7 @@ from gemini_client import BULK_MODELS, gemini_generate
 ROOT = Path(__file__).parent.parent
 HIST_DIR = ROOT / "data" / "historical"
 HIST_DIR.mkdir(parents=True, exist_ok=True)
+STATUS_FILE = ROOT / "data" / "checks" / "collect_status.json"   # 이번 수집 성공·실패 기록 → 화면 (v3.2.2)
 
 
 def _load_dotenv(env_path: Path):
@@ -1031,6 +1033,37 @@ def run_one(sid: str) -> dict:
         return {"signalId": sid, "status": "failed", "reason": str(e)}
 
 
+def _public_reason(reason: str) -> str:
+    """실패 이유에서 키·주소를 지운다 — 기록 파일은 공개 저장소와 화면에 그대로 나간다 (v3.2.2)."""
+    text = " ".join(str(reason).split())
+    for name, val in os.environ.items():
+        if len(val) >= 6 and re.search(r"KEY|TOKEN|SECRET|PASSWORD|_URL$", name):
+            for form in {val, urllib.parse.quote(val, safe=""), urllib.parse.quote_plus(val), urllib.parse.unquote(val)}:
+                text = text.replace(form, "(가림)")
+    text = re.sub(r"https?://\S+", "(주소 생략)", text)
+    text = re.sub(r"\S*[?&]\S*=\S*", "(주소 생략)", text)      # 'url: /x?serviceKey=…' 처럼 앞부분이 없는 주소
+    return text[:160]
+
+
+def record_result(r: dict) -> None:
+    """신호 하나의 이번 수집 결과를 기록 — 실패해도 예전 값이 남아 화면이 최대 14일 '정상'으로 보이던 문제 (v3.2.2).
+    신호마다 바로 저장해, 도중에 멈춰도 그때까지의 결과가 남는다."""
+    try:
+        signals = json.loads(STATUS_FILE.read_text())["signals"]
+        signals = {k: v for k, v in signals.items() if isinstance(v, dict) and k in COLLECTORS}   # 없어진 수집기 기록은 정리
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        signals = {}
+    sid, ok = r["signalId"], r["status"] == "ok"
+    signals[sid] = {
+        "ok": ok,
+        "at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "reason": None if ok else _public_reason(r.get("reason") or r["status"]),
+        "failStreak": 0 if ok else int(signals.get(sid, {}).get("failStreak") or 0) + 1,
+    }
+    STATUS_FILE.parent.mkdir(parents=True, exist_ok=True)
+    STATUS_FILE.write_text(json.dumps({"signals": dict(sorted(signals.items()))}, ensure_ascii=False, indent=2))
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("signal_id", nargs="?")
@@ -1043,13 +1076,15 @@ def main():
     print(f"\n{'═'*72}\n  Phase 5e Auto-collectors\n{'═'*72}\n")
     for sid in targets:
         r = run_one(sid)
+        if sid in COLLECTORS:
+            record_result(r)
         if r["status"] == "ok":
             print(f"  ✅ {sid:5} {r['weeks']:3}주  | {r['source'][:60]}")
         elif r["status"] == "needs_setup":
             first_line = r["reason"].split("\n")[0]
             print(f"  ⏸  {sid:5} 설정 필요 | {first_line[:60]}")
         else:
-            print(f"  ❌ {sid:5} 실패     | {r['reason'][:200]}")   # 이유가 잘리지 않게 (v3.2)
+            print(f"  ❌ {sid:5} 실패     | {(r.get('reason') or r['status'])[:200]}")   # 이유가 잘리지 않게 (v3.2)
     print()
 
 
